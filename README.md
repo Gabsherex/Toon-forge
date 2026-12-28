@@ -1,5 +1,7 @@
 # Toon Forge — padrão de criação e revisão
 
+**Referência aprovada pela direção do projeto** — [O aro e o amigo](Aro.mp4), versão `a00c7d7`. Use esta versão para avaliar a continuidade do desenho, das proporções, dos movimentos e da perspectiva. Quem cria a cena deve identificar e corrigir falhas antes de apresentá-la para aprovação.
+
 Estas regras valem para toda animação do projeto, seja desenhada à mão, por código ou com IA. Aplicam-se ao planejamento, às poses novas, aos quadros intermediários e à exportação.
 
 **A identidade visual do personagem tem prioridade sobre a imagem ilustrativa.** A referência de cena orienta a ação, a expressão e o enquadramento. Se ela deformar o personagem, reconstrua a pose a partir do modelo do Forge. Só altere o desenho-base quando a direção do projeto pedir uma mudança de identidade.
