@@ -1,0 +1,14 @@
+O aro e o amigo • Toon Forge
+13 segundos, 25 quadros por segundo, 960 × 640.
+
+O-Aro.html toca a cena usando os desenhos vetoriais e seis faixas de áudio locais. Abra no navegador e clique em Assistir. Os botões de cena posicionam o cursor. Os ajustes de volume são temporários. O MP4 usa a mixagem original em WAV.
+
+Arquivos de produção
+Corrida.toon.json contém o menino e o aro. cena.js contém as poses, a corrida, o cachorro, a nuvem e a coreografia final. No console do navegador, ToonForge.seek(224) exibe uma pose. O índice começa em zero.
+render.py gera os quadros pelo Chromium. mix.py combina os efeitos e cria as seis faixas numeradas. Para ajustar volumes no MP4, altere o terceiro argumento de add em mix.py ou multiplique x pelo ganho desejado no laço de stems antes da soma.
+Em Linux, use Python com numpy, scipy, soundfile e playwright, Chromium em /usr/bin/chromium, FFmpeg e bash. Dentro da pasta, bash montar.sh produz Aro.mp4 e python player.py recompila o HTML. A renderização substitui os arquivos de saída locais.
+As amostras já estão incluídas. Para regenerar com o Stable Audio 3 sm-sfx, instale o runtime TFLite oficial e defina a variável SA3 com o caminho completo de optimized/tflite. Use o ambiente Python da instalação ao chamar bash efeitos.sh. Pesos e runtime não fazem parte do ZIP.
+
+Revisão 2 • Modelo de personagem
+modelo.js é compartilhado entre o renderizador e o player. Edite ali as funções de pose. A compilação injeta o módulo em cena.js. As duas rotinas de montagem fazem essa inclusão automaticamente.
+ToonForge.rig.ficha traz as medidas locais aproximadas do personagem. ToonForge.rig.braco(x,y,u,v,dir) desenha dois segmentos com limite de alcance e escolhe o lado do cotovelo por dir (+1 ou -1). perna(x,y,fase,longe) controla o chute. marin(tempo,empurrao,chute) reúne a pose deitada com o rosto do quadro zero e a boca recortada. A língua usa transformações locais para localizar a bochecha, e as patas de trás usam alvos no chão. Os controles são específicos desta cena. A corrida do menino permanece desenhada quadro a quadro.
