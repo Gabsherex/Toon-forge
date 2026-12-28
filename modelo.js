@@ -78,3 +78,69 @@ l('M'+(u+9)+' '+(v-1)+'q-1 -7 4 -9',I,1.6)
 })
 }
 let floorMatrix
+
+// Projeção do plano do chão em coordenadas da câmera.
+const plano={
+ inclinacao:.36,
+ solo(x){return {x,y:493+(x-535)*this.inclinacao,s:1+(x-535)*.00056}},
+ atores(t){
+ const menino=this.solo(373+78*ease(t/2.48)+116*ease((t-3)/2.1)-31*ease((t-5.65)/.8))
+ const distancia=692-306*ease((t-3.1)/1.66)-95*ease((t-4.76)/1.14)-230*ease((t-5.9)/.57)
+ return {menino,cao:this.solo(menino.x-distancia)}
+ },
+ guia(t){
+ const {menino,cao}=this.atores(t)
+ c.save();c.setLineDash([9,7])
+ l('M0 '+this.solo(0).y+'L960 '+this.solo(960).y,'#00817c',2)
+ c.setLineDash([])
+ for(let pt of [menino,cao]){o(pt.x,pt.y,6,6,'#00817c');l('M'+pt.x+' '+pt.y+'v-'+(110*pt.s),'#00817c',2)}
+ c.restore()
+ }
+}
+function galope(t,jump){
+ const phase=t*18,h=sin(phase),k=cos(phase),s=plano.inclinacao
+ const rise=12*(1-cos(2*phase))+jump
+ // Coordenadas locais na linha de apoio. A pata distante aparece mais alta.
+ function pata(front,near){
+ let q=phase+(near?0:.72)+(front?0:pi),u=sin(q)
+ let x=(front?41:-54)+(near?-19:19),y=-81+s*x-rise+(near?18:-16)
+ let dx=61*u+22*(front?1:-1)*jump/90
+ let lift=42*Math.max(0,cos(q))+14*u*u
+ let dy=81+s*dx-lift+rise*.62-jump*.47
+ let bend=(front?-1:1)*(16+12*cos(q))
+ let col=near?F:'#efbd95'
+ g(x,y,0,near?1:.90,()=>{
+ let qx=dx*.48+bend,qy=dy*.59
+ d('M-18 -4 Q'+(qx-18)+' '+qy+' '+(dx-12)+' '+(dy-8)+' q-2 17 28 9 q17 -6 -3 -18 Q'+(qx+17)+' '+qy+' 16 -5',col,2.6)
+ l('M'+(dx+5)+' '+(dy+2)+'q0 -6 4 -8 M'+(dx+13)+' '+(dy-1)+'q0 -4 3 -6',I,1.6)
+ })}
+ g(-79,-112-rise,.38*sin(phase-.7)+.2,1,()=>{
+ d('M8 11 Q-60 8 -76 -69 Q-66 -55 -55 -65 Q-45 -21 13 -10',B,3)
+ d('M-72 -63L-56 -61L-46 -37L-56 -43L-61 -33Z',F)})
+ pata(false,false);pata(true,false)
+ g(0,-94-rise,.045*h,1,()=>{
+ d('M-88 -6 C-102 -68 -45 -80 13 -49 L70 -56 C117 -9 84 74 21 63 Q-73 44 -88 -6',F,3)
+ d('M-77 -42Q-58 -73 0 -52 C2 -14 -28 -7 -41 -30 Q-57 -19 -77 -42',B)
+ })
+ pata(false,true);pata(true,true)
+ g(0,-94-rise,0,1,()=>{
+ d('M-8 -30 Q28 12 108 -4 L102 12 Q24 32 -8 -13Z',N,2)
+ g(74,11,.37*k,1,()=>d('M0 0Q-14 42 -28 24 Q-34 13 0 0Q30 6 24 24Q12 33 0 0',N,2))
+ g(63+6*h,-76+8*k+.13*jump,.08+.068*k,1,()=>{
+ function ear(x,y,r){g(x,y,r,.84,()=>d('M8 15 C-22 -60 -63 0 -122 -37 C-162 -60 -158 27 -94 23 C-42 19 -35 -23 8 15',B,3))}
+ ear(57,-55,.47+.37*sin(phase-.5))
+ d('M-103 -4 C-92 -111 71 -115 96 -27 C146 48 65 96 -12 76 Q-105 67 -103 -4',F,3)
+ d('M-101 4 Q-98 -74 -31 -82 C24 -55 4 39 -101 4',B)
+ ear(-67,-45,-.08+.44*sin(phase-1))
+ o(-42,9,16,8,'#f3966b')
+ for(let x of [-21,34]){o(x,-22,6,9,I);l('M'+(x-11)+' -41l20 10',I,4)}
+ const mouth=new Path2D('M-24 19Q12 46 58 31 C43 89 -19 76 -24 19')
+ c.save();c.fillStyle=I;c.fill(mouth);c.clip(mouth)
+ o(8,58+4*k,17,12,T);o(-6,30,6,10,W);o(10,32,6,10,W);c.restore()
+ d('M-24 19 Q-3 49 34 30 Q78 48 87 9',F,3)
+ d('M23 3C18 -14 82 -14 76 4Q53 35 23 3',I)
+ o(51,-6,10,2.5,W)
+ for(let x of [9,16,22])o(x,18+4*sin(x),1.65,1.65,I)
+ })
+ })
+}

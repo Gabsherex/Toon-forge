@@ -54,3 +54,16 @@ Para poses inéditas ou imagens apenas ilustrativas, confira a ficha e as regras
 - [ ] README, fontes, modelos, efeitos e instruções de produção incluídos no repositório e no pacote publicado.
 
 Consulte o [guia de produção](LEIA-ME.txt) para renderizar o episódio e recompilar o player.
+
+## Perspectiva e direção de movimento
+
+Antes de animar uma interação, estabeleça o plano do chão, a posição da câmera e o sentido de deslocamento. Observe em conjunto o rosto, o peito, as passadas, os contatos e as sombras. Registre a direção escolhida e confira os personagens lado a lado, inclusive entre poses principais.
+
+- Em uma perseguição pelo mesmo caminho, todos seguem o mesmo eixo projetado. Se alguém mudar de direção, mostre a curva ou a virada no corpo.
+- Desenhe o ângulo na cabeça, no tronco e nos membros. Diferencie o lado próximo do distante pelo tamanho, pela posição e pelas sobreposições. Girar um perfil inteiro não resolve uma vista em três quartos.
+- Calcule o tamanho e os apoios pela profundidade. Nos saltos, separe a altura do corpo da trajetória da sombra. Alinhe os rastros com a direção do movimento.
+- Antes da entrega, verifique entrada, aproximação, ultrapassagem ou contato e saída, quadro a quadro e em velocidade normal. Corrija incoerências no modelo e na cena.
+
+No episódio do aro, o menino avança para a direita e em direção à câmera. A inclinação adotada no desenho é de 0,36 px para baixo por pixel à direita, cerca de 20° na tela. Essa é uma estimativa para esta cena. Reavalie a projeção quando a câmera mudar.
+
+No player, marque **Mostrar eixo de corrida e apoios**. A linha indica o plano de deslocamento e os pontos indicam as origens projetadas dos personagens. Use a guia para revisar a perspectiva junto com a silhueta e os pés. Ela não aparece no MP4.

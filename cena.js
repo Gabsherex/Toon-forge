@@ -90,16 +90,19 @@ g(258+16*sin(16*t+i),0,7*t,.9,()=>d('M0 -28L7 -8L28 -5L12 7L17 27L0 16L-19 27L-1
 let tempo=0;function draw(f){tempo=f/25;
 let t=f/25;c.lineCap=c.lineJoin='round';c.fillStyle=bg;c.fillRect(0,0,960,640)
 if(t<6.55){c.save();c.globalAlpha=1-ease((t-6.33)/.20);
-let scare=t>=2.48,v=ease((t-3.02)/1.5),x=84+100*ease(t/2.4)+200*v-70*ease((t-5.6)/.85),j=(f+Math.floor(Math.max(0,t-3.1)*15))%48
-if(scare)for(let i=0;i<8;i++)g(940-(t*1030+i*398)%1090,111+i*54,0,v,()=>l('M0 0h84',i%3?sh:'#e9c6ab',3))
-g(x,38-48*sin(pi*clamp((t-2.48)/.54)),0,1,()=>{boy(j,scare?1:0)
+let scare=t>=2.48,v=ease((t-3.02)/1.5),{menino:m,cao:q}=plano.atores(t),j=(f+Math.floor(Math.max(0,t-3.1)*15))%48
+if(scare)for(let i=0;i<8;i++)g(940-(t*1030+i*398)%1090,55+i*62,Math.atan(plano.inclinacao),v,()=>l('M0 0h84',i%3?sh:'#e9c6ab',3))
+g(m.x,m.y,0,m.s,()=>{c.translate(-205,-463-48*sin(pi*clamp((t-2.48)/.54)));boy(j,scare?1:0)
 if(scare&&t<3.25)g(73,170,-.35,1,()=>{l('M0 0V-49M-30 6L-45 -32M29 3L43 -37',red,8)})})
 if(t>3.13){
-let j=t-3.13,X=-210+357*ease(j/1.58)+311*ease((t-5.78)/.68),Y=423+24*cos(36*j)-110*sin(pi*clamp((t-5.8)/.8))
-o(X,518,101+14*cos(36*j),14,sh)
-for(let i=t>5.8?5:0;i>=0;i--)g(X-i*29,Y,.10*sin(18*j),.81,()=>{c.globalAlpha*=i?.11:1;pup(j,true,0,0)})
-if(t>5.8)for(let i=0;i<9;i++)g(X-220+sin(24*t+i)*76,Y-146+i*22,0,1,()=>l('M-190 0H40',i%3?F:B,8))
+let u=t-3.13,jump=108*sin(pi*clamp((t-5.85)/.73))
+g(q.x,q.y,Math.atan(plano.inclinacao),q.s,()=>o(0,0,93+9*cos(36*u)-jump*.16,15,sh))
+for(let i=jump>10?4:0;i>=0;i--){
+ let pt=plano.solo(q.x-i*24)
+ g(pt.x,pt.y,0,.81*pt.s,()=>{c.globalAlpha*=i?.09:1;galope(u,jump)})
+}
+if(jump>10)for(let i=0;i<8;i++)g(q.x-100+sin(24*t+i)*45,q.y-218-jump+i*19,Math.atan(plano.inclinacao),1,()=>l('M-144 0H12',i%3?F:B,7))
 }}
 if(t<6.55)c.restore();if(t>=8.25)g(480-12*ease((t-8.5)/3),320,0,.94+.06*ease((t-8.25)/.4)+.05*ease((t-8.65)/3),()=>{c.translate(-480,-320);end(t-8.25)})
-if(t>=6.31&&t<8.66){cloud(t-6.31);let h=t-6.51;if(h>=0){o(792+365*h,540-224*sin(pi*clamp(h/.8)),54,64,N);o(792+365*h,540-224*sin(pi*clamp(h/.8)),49,59,bg)}}
+if(t>=6.31&&t<8.66){cloud(t-6.31);let h=t-6.51;if(h>=0){o(792+365*h,515-224*sin(pi*clamp(h/.8)),54,64,N);o(792+365*h,515-224*sin(pi*clamp(h/.8)),49,59,bg)}}
 }
