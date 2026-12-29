@@ -146,6 +146,6 @@ No episódio do aro, o menino avança para a direita e em direção à câmera. 
 
 No player, marque **Mostrar eixo de corrida e apoios**. A linha indica o plano de deslocamento e os pontos indicam as origens projetadas dos personagens. Use a guia para revisar a perspectiva junto com a silhueta e os pés. Ela não aparece no MP4.
 
-## Piloto C++
+## Núcleo C++
 
 [Como alternar os motores e reproduzir o teste](cpp/README.md)

@@ -1,7 +1,9 @@
 """Uso na raiz: python efeitos/extrair.py fogo.mp4 agua.mp4"""
 import cv2 as cv,numpy as np,sys,struct,base64,json,csv,subprocess
 from pathlib import Path
-from skimage.metrics import structural_similarity
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import metrica
 folder=Path('camadas')
 folder.mkdir(exist_ok=True)
 def read(path):
@@ -19,8 +21,8 @@ def encode(img):
 def score(a,b,bg):
  mask=np.maximum(abs(a.astype(float)-bg),abs(b.astype(float)-bg)).max(2)>32
  if not mask.any():return None
- _,m=structural_similarity(cv.cvtColor(a,cv.COLOR_BGR2GRAY),cv.cvtColor(b,cv.COLOR_BGR2GRAY),full=True)
- return round(100*m[mask].mean(),3)
+ value=metrica.score(cv.cvtColor(a,cv.COLOR_BGR2GRAY),cv.cvtColor(b,cv.COLOR_BGR2GRAY),mask)
+ return round(value,3)
 for kind,path in zip(['fogo','agua'],sys.argv[1:]):
  fire=kind=='fogo'
  bg=94 if fire else 0

@@ -10,8 +10,12 @@ with sync_playwright() as pw:
  page.set_content((ROOT/'ToonForge.html').read_text())
  assert page.evaluate('!!Forge.cpp')
  report={'chromium':b.version}
- for name,kind in [('Água • Impacto','agua'),('Fogo • Feitiço','fogo')]:
-  page.select_option('#projectList',name)
+ for name,kind in [('Água • Impacto','agua'),('Fogo • Feitiço','fogo'),(None,'camada-agua'),(None,'camada-fogo')]:
+  if name:page.select_option('#projectList',name)
+  else:
+   assert page.evaluate('!!Uint8Array.fromBase64')
+   page.evaluate('p=>ToonForge.load(p)',json.loads((ROOT/'camadas'/(kind[7:]+'.toon.json')).read_text()))
+  page.select_option('#backend','js')
   page.select_option('#backend','cpp')
   assert page.evaluate("ToonForge.project.backend==='cpp'")
   report[kind]=page.evaluate("""()=>{
@@ -37,5 +41,6 @@ with sync_playwright() as pw:
    }
    return {differences,js:ms[0],cpp:ms[1]}
   }""")
+  assert not any(report[kind]['differences'])
   print(kind,max(report[kind]['differences']),report[kind]['js'],report[kind]['cpp'],flush=True)
  (ROOT/'cpp/results.json').write_text(json.dumps(report,indent=2))

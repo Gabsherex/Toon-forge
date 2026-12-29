@@ -1,8 +1,9 @@
 """Compara dois vídeos com o mesmo enquadramento e tempo. 0 = aprovado na métrica, 1 = abaixo do limite."""
 from pathlib import Path
 import argparse,csv,cv2 as cv,numpy as np
-from skimage.metrics import structural_similarity
+import metrica
 parser=argparse.ArgumentParser()
+parser.add_argument("--motor",choices=["auto","python","cpp"],default="auto")
 parser.add_argument('referencia')
 parser.add_argument('resultado')
 parser.add_argument('pasta',type=Path)
@@ -29,8 +30,7 @@ while True:
     if args.inteiro:mask=np.ones(x.shape[:2],bool)
     if args.fundo:mask=np.maximum(abs(x-color),abs(y-color)).max(axis=2)>args.tolerancia
     if mask.shape!=x.shape[:2] or not mask.any():raise SystemExit('Região inválida no quadro '+str(len(scores)))
-    _,local=structural_similarity(cv.cvtColor(x,cv.COLOR_BGR2GRAY),cv.cvtColor(y,cv.COLOR_BGR2GRAY),full=True)
-    score=float(local[mask].mean())*100
+    score=metrica.score(cv.cvtColor(x,cv.COLOR_BGR2GRAY),cv.cvtColor(y,cv.COLOR_BGR2GRAY),mask,args.motor)
     i=len(scores);scores.append(score)
     if len(worst)<3 or score<worst[-1][0]:
         delta=cv.convertScaleAbs(cv.absdiff(x,y),alpha=4)

@@ -1,6 +1,6 @@
 set -eu
 cd "$(dirname "$0")"
-"${ZIG:-zig}" c++ -target wasm32-freestanding -nostdlib -ffp-contract=off -O3 -Wl,--no-entry -Wl,--export=fire -Wl,--export=input -Wl,--export=water -Wl,--export-memory fx.cpp -o fx.wasm
+"${ZIG:-zig}" c++ -target wasm32-freestanding -nostdlib -mbulk-memory -ffp-contract=off -O3 -Wl,--no-entry -Wl,--export=decode -Wl,--export=buffer -Wl,--export=palette -Wl,--export=fire -Wl,--export=input -Wl,--export=water -Wl,--export-memory fx.cpp -o fx.wasm
 python - <<'PY'
 from pathlib import Path
 import base64

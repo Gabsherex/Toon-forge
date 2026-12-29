@@ -7,7 +7,7 @@
 <div id="stage"><canvas id="cv"></canvas><video id="ref" muted hidden playsinline></video></div>
 <nav><button id="prev">◀</button><button id="play" class="primary">▶ Reproduzir</button><button id="next">▶</button><output id="frameInfo"></output><input type=range min=0 id="bar"><select id="rate"><option value="1">100%</option><option value=".5">50%</option><option value=".25">25%</option></select><label><input type=checkbox id="repeat"> Loop</label></nav><div id="ticks"></div></article>
 <aside><h4 id="sectionTitle">PERSONAGEM</h4>
-<div id="fxPanel"><label>Motor<select id="backend"><option value="js">JavaScript</option><option value="cpp">C++ · WebAssembly</option></select></label><label>Intensidade<input id="force" type="range" min=".6" max="1.1" step=".02"></label></div><div id="walk"><label>Movimento<select id="gait"></select></label>
+<div id="fxPanel"><label>Motor<select id="backend"><option value="js">JavaScript</option><option value="cpp">C++ · WebAssembly</option></select></label><div><label>Intensidade<input id="force" type="range" min=".6" max="1.1" step=".02"></label></div></div><div id="walk"><label>Movimento<select id="gait"></select></label>
 <label>Passada<input type=range id="pace" min=".65" max="1.1" step=".01"></label>
 <label>Oscilação<input type=range id="bounce" min=".5" max="1.1" step=".01"></label></div>
 <label id="flexPanel">Flexão máxima<input type=range min="0" max="150" id="flex"></label><select id="actor"></select>
@@ -54,8 +54,10 @@ function load(p,reset=true){
  $('general').hidden=nose()||anatomy()
  $('actor').hidden=anatomy()
  $('sectionTitle').textContent=anatomy()?'ACADEMIA  /  '+p.name:'PERSONAGEM'
- $('fxPanel').hidden=p.adapter!=='fx'
- $('backend').value=Forge.cpp&&p.backend==='cpp'?'cpp':'js'
+ $('fxPanel').hidden=!effects()
+ $('force').parentElement.parentElement.hidden=p.adapter!=='fx'
+ $('backend').options[1].disabled=!Forge.cpp||(p.adapter==='camada'&&!Uint8Array.fromBase64)
+ $('backend').value=!$('backend').options[1].disabled&&p.backend!=='js'?'cpp':'js'
  $('force').value=p.force??1
  $('walk').hidden=p.kind!=='perfil'
  $('flexPanel').hidden=p.flex==null

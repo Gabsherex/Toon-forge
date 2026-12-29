@@ -16,9 +16,26 @@ extern "C" float* fire(int first,int last,int frames,double force){
    ay[j]=117+72*cosseno(t*3+j*1.9);
   }
   for(int x=1;x<W-1;x++)vy[x]=-4.6+1.6*seno(.085*x+9*t);
+  // Cada vórtice desloca no máximo 245/(2*sqrt(500)) pixels.
+  // Com deriva e interpolação, 48*força+2 cobre todo o domínio de origem.
+  int left=W,right=0,top=H,bottom=0;
+  for(int i=0;i<W*H;i++)if(src[i]>0){
+   int x=i%W,y=i/W;
+   if(x<left)left=x;
+   if(x>right)right=x;
+   if(y<top)top=y;
+   if(y>bottom)bottom=y;
+  }
+  int margin=int(48*force)+2;
+  left-=margin; right+=margin; top-=margin; bottom+=margin;
   for(int y=1;y<H-1;y++){
    double drift=2.6*seno(.089*y+12*t)+1.4*cosseno(.145*y+18*t);
    for(int x=1;x<W-1;x++){
+    if(x<left||x>right||y<top||y>bottom){
+     double r=(x-cx)*(x-cx)+(y-cy)*(y-cy);
+     dst[y*W+x]=r<heat?1-r/heat:0;
+     continue;
+    }
     double u=-3+drift,v=vy[x];
     for(int j=0;j<7;j++){
      double dx=x-ax[j],dy=y-ay[j],q=(j%2?245.:-245.)/(dx*dx+dy*dy+500);
@@ -54,4 +71,32 @@ extern "C" double* water(double t,double force,double radius){
   }
  }
  return rim[0][0][0];
+}
+
+// Scratch compartilhado. A saída é copiada antes da próxima chamada síncrona.
+constexpr unsigned capacity=1920*1080*4;
+static unsigned char pixels[capacity], lines[1024*1024];
+extern "C" unsigned char* buffer(){return lines;}
+extern "C" unsigned char* decode(unsigned bytes,unsigned w,unsigned h){
+ if(bytes>sizeof lines||!w||!h||w>capacity/4||h>capacity/(4*w))return nullptr;
+ for(unsigned i=0;i<w*h*4;i++)pixels[i]=0;
+ unsigned i=0;
+ auto word=[&](){unsigned v=lines[i]+256*lines[i+1];i+=2;return v;};
+ while(i<bytes){
+  if(bytes-i<6)return nullptr;
+  unsigned x=word(),y=word(),n=word();
+  if(!n||x+n>w||y>=h||4*n>bytes-i)return nullptr;
+  unsigned offset=4*(x+y*w);
+  for(unsigned j=0;j<4*n;j++)pixels[offset+j]=lines[i++];
+ }
+ return pixels;
+}
+extern "C" unsigned char* palette(int index){
+ const float *src=fields[index==1];
+ for(int i=0;i<W*H;i++){
+  double v=src[i]*(i/W<22?(i/W)/22.:1.);
+  int offset=v>.68?8:v>.38?4:0;
+  for(int j=0;j<4;j++)pixels[4*i+j]=v<.115?0:lines[offset+j];
+ }
+ return pixels;
 }
