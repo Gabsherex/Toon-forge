@@ -78,3 +78,7 @@ Antes de animar uma interação, estabeleça o plano do chão, a posição da c�
 No episódio do aro, o menino avança para a direita e em direção à câmera. A inclinação adotada no desenho é de 0,36 px para baixo por pixel à direita, cerca de 20° na tela. Essa é uma estimativa para esta cena. Reavalie a projeção quando a câmera mudar.
 
 No player, marque **Mostrar eixo de corrida e apoios**. A linha indica o plano de deslocamento e os pontos indicam as origens projetadas dos personagens. Use a guia para revisar a perspectiva junto com a silhueta e os pés. Ela não aparece no MP4.
+
+## Moça do buquê
+
+Projeto de 31 quadros a 25 fps, em vetor. O desenho fica em `avatar/buque.js` e o traçado de cada quadro em `avatar/buque-dados.js`; rode `python montar-forge.py` depois de editar. No JSON do projeto, `cores` troca a cor de uma parte (`{"vestido":"#3f7fd0"}`) e `esconder` desliga partes (`["abelhas"]`). SSIM local de luminância na figura e nos objetos: pior quadro 0,904 (quadro 29), melhor 0,928.
