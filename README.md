@@ -1,6 +1,8 @@
-# Toon Forge 3.0
+# Toon Forge 4.0
 
-Abra [ToonForge.html](ToonForge.html) em um navegador atualizado. O arquivo funciona localmente e inclui três projetos. Para mudar uma pose, pause, marque **Editar articulações**, escolha um personagem e uma peça. Arraste o ponto laranja para girar ou o verde para deslocar o personagem. Use **Salvar projeto** antes de trocar de cena. A edição altera a cópia em memória.
+Confira a [Academia](academia/README.md) e a [prancha da Nina](academia/Nina.png). Para ciclos bípedes novos, revise contatos, passagens, continuidade do contorno e emenda antes de aprovar.
+
+Abra [ToonForge.html](ToonForge.html) em um navegador atualizado. O arquivo funciona localmente e inclui nove projetos. No projeto Três saltos, para mudar uma pose, pause, marque **Editar articulações**, escolha um personagem e uma peça. Arraste o ponto laranja para girar ou o verde para deslocar o personagem. Use **Salvar projeto** antes de trocar de cena. A edição altera a cópia em memória.
 
 | Projeto | O que experimentar |
 |---|---|

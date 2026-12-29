@@ -1,12 +1,16 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toon Forge 3</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toon Forge 4</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#141619;color:#eeeae1;font:14px system-ui;--hot:#ffae70;accent-color:var(--hot)}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 22px;background:#212327}header{border-bottom:1px solid #393b40}strong{font-size:22px;letter-spacing:-1px}b{color:var(--hot)}small,p{color:#bbbcc3;line-height:1.6}button,select,.btn{cursor:pointer;color:inherit;background:#303238;border:1px solid #44464d;border-radius:7px;padding:9px 12px;font:inherit}button:hover,.btn:hover{border-color:var(--hot)}.primary{color:#321c10;background:var(--hot);font-weight:650}.push{margin-left:auto}main{display:grid;grid-template-columns:minmax(0,1fr) 256px}aside{padding:20px;background:#212327;border-left:1px solid #393b40}h4{font-size:11px;letter-spacing:1.8px;color:#c1c2cb;margin:0 0 14px}hr{border:0;border-top:1px solid #41434b;margin:20px 0}aside select,aside input,aside button{width:100%;margin:6px 0}label{display:block;color:#cccfd4}#stage{display:flex;align-items:center;justify-content:center;gap:10px;padding:20px;height:clamp(375px,63vh,860px);background:radial-gradient(#303238 1px,transparent 1px) 0 0/18px 18px}canvas,video{min-width:0;max-width:100%;max-height:100%;touch-action:none}canvas{cursor:crosshair}#stage.dual>*{max-width:49%}#bar{flex:1;min-width:100px}output{font:14px monospace}#msg{white-space:pre-wrap;max-height:190px;overflow:auto}footer{border-top:1px solid #393b40}#ticks{display:flex;gap:2px;padding:10px 20px;background:#222428}#ticks button{flex:1;padding:0;height:26px;border-radius:2px;border:none;min-width:1px}#ticks .key{background:#7fbda9}#ticks .now{background:var(--hot)}#ticks button:nth-child(5n+1){border-top:3px solid #787d87}input[type=file]{display:none}input[type=number]{padding:7px;background:#141619;border:0;color:white} @media(max-width:780px){main{display:block}header,nav{padding:9px}#stage{height:42vh;padding:6px}aside{padding:12px}#ticks{overflow:auto}}
 </style>
-<header><strong><b>◈</b> Toon Forge</strong><small>3.0</small><select id="projectList"></select><label class="btn push">Abrir JSON<input id="file" type=file accept=".json"></label><button id="save">Salvar projeto</button><button id="png">PNG</button><button class="primary" id="exportBtn">↓ Exportar MP4</button></header>
+<header><strong><b>◈</b> Toon Forge</strong><small>4.0</small><select id="projectList"></select><label class="btn push">Abrir JSON<input id="file" type=file accept=".json"></label><button id="save">Salvar projeto</button><button id="png">PNG</button><button class="primary" id="exportBtn">↓ Exportar MP4</button></header>
 <main><article><nav><span id="details"></span><label class="btn push">Comparar vídeo<input id="refFile" type=file accept="video/*"></label><button id="closeRef" hidden>Fechar comparação</button></nav>
 <div id="stage"><canvas id="cv"></canvas><video id="ref" muted hidden playsinline></video></div>
 <nav><button id="prev">◀</button><button id="play" class="primary">▶ Reproduzir</button><button id="next">▶</button><output id="frameInfo"></output><input type=range min=0 id="bar"><select id="rate"><option value="1">100%</option><option value=".5">50%</option><option value=".25">25%</option></select><label><input type=checkbox id="repeat"> Loop</label></nav><div id="ticks"></div></article>
-<aside><h4>PERSONAGEM</h4><select id="actor"></select>
+<aside><h4 id="sectionTitle">PERSONAGEM</h4>
+<div id="walk"><label>Movimento<select id="gait"></select></label>
+<label>Passada<input type=range id="pace" min=".65" max="1.1" step=".01"></label>
+<label>Oscilação<input type=range id="bounce" min=".5" max="1.1" step=".01"></label></div>
+<label id="flexPanel">Flexão máxima<input type=range min="0" max="150" id="flex"></label><select id="actor"></select>
 <div id="general"><label>Peça<select id="bone"></select></label><label>Movimento<select id="action"></select></label>
 <label>Início em quadros<input id="startAt" type=number min=0></label><label>Duração em quadros<input id="duration" type=number min=1></label><label>Peso<input id="weight" type=range min=0 max=1.5 step=.05></label><label>Altura do pulo<input id="heightInput" type=range min=0 max=240></label><label>Elasticidade<input id="elastic" type=range min=0 max=1.6 step=.05></label>
 <label>Giro em graus<input type=number id="angle" step=1></label><button id="key">＋ Fixar pose</button><button id="remove">Remover giro e posição</button></div>
@@ -17,6 +21,19 @@ const examples=/*EXAMPLES*/
 let project,render,f=0,playing=false,start,raf,historyList=[],pins=[],drag=null
 const $=id=>document.getElementById(id),canvas=$('cv'),ctx=canvas.getContext('2d')
 const selected=()=>project.actors?.find(a=>a.id===$('actor').value)
+const anatomy=()=>project.adapter==='anatomia'
+for(const [id,[name]] of Object.entries(Forge.anatomia.styles))$('gait').add(new Option(name,id))
+$('gait').onchange=()=>{
+ remember()
+ project.style=$('gait').value
+ project.period=Forge.anatomia.periods[$('gait').selectedIndex]
+ project.frames=project.period*3
+ load(project,false)
+}
+for(const k of ['pace','bounce','flex']){
+ $(k).onpointerdown=remember
+ $(k).oninput=()=>{project[k]=+$(k).value;seek(f)}
+}
 const nose=()=>project.adapter==='nariz'
 const statusText=s=>$('msg').textContent=s
 function options(el,items){el.replaceChildren(...items.map(i=>new Option(i,i)))}
@@ -29,15 +46,25 @@ function load(p,reset=true){
  if(reset)historyList=[]
  $('bar').max=p.frames-1;$('repeat').checked=!!p.loop
  $('details').textContent=p.width+' × '+p.height+'　 ·　'+p.fps+' fps　 ·　'+(p.frames/p.fps).toFixed(2)+' s'
- $('general').hidden=nose()
- $('help').textContent=nose()?'Arraste os pontos da perna. A pose se repete a cada 32 quadros.':'Arraste o ponto laranja para girar a peça ou o verde para deslocar o personagem. O giro cria uma chave no quadro atual.'
- options($('actor'),nose()?['Perna F','Perna G']:p.actors.map(a=>a.id))
+ $('general').hidden=nose()||anatomy()
+ $('actor').hidden=anatomy()
+ $('sectionTitle').textContent=anatomy()?'ACADEMIA  /  '+p.name:'PERSONAGEM'
+ $('walk').hidden=p.kind!=='perfil'
+ $('flexPanel').hidden=p.flex==null
+ $('handles').parentElement.hidden=['painel','estudos'].includes(p.kind)
+ $('handles').nextSibling.textContent=anatomy()?' Exibir esqueleto':' Editar articulações'
+ if(anatomy()){
+ $('gait').value=p.style
+ for(const k of ['pace','bounce','flex'])$(k).value=p[k]??1
+ }
+ $('help').textContent=anatomy()?'Escolha Caminhada • Nina para testar os dez ciclos ou abra uma articulação para ajustar a flexão.':nose()?'Arraste os pontos da perna. A pose se repete a cada 32 quadros.':'Arraste o ponto laranja para girar a peça ou o verde para deslocar o personagem. O giro cria uma chave no quadro atual.'
+ options($('actor'),nose()?['Perna F','Perna G']:(p.actors||[]).map(a=>a.id))
  $('ticks').replaceChildren()
  if(p.frames<=400)for(let i=0;i<p.frames;i++){const item=document.createElement('button');item.title='Quadro '+i;item.onclick=()=>seek(i);$('ticks').append(item)}
  statusText('');updateActor()
 }
 function updateActor(){
- if(!nose()){
+ if(!nose()&&!anatomy()){
  const a=selected();options($('bone'),project.characters[a.model].parts.map(p=>p.id))
  const clip=a.clips?.[0]||{};$('startAt').value=clip.start??0;$('duration').value=clip.length??project.frames;$('weight').value=clip.weight??1;$('action').value=clip.move||'parado';$('heightInput').value=clip.height??130;$('elastic').value=clip.elasticity??1
  }
@@ -46,7 +73,15 @@ function updateActor(){
 function show(){
  let state=render(f);pins=[]
  $('frameInfo').textContent=f+' / '+(project.frames-1);$('bar').value=f
- if(nose()){
+ if(anatomy()){
+ if($('handles').checked&&!playing)for(const chain of state.chains){
+ ctx.save();ctx.strokeStyle='#63245e';ctx.lineWidth=3;ctx.beginPath()
+ for(const point of chain)ctx.lineTo(...point)
+ ctx.stroke()
+ for(const point of chain){ctx.beginPath();ctx.arc(...point,7,0,Math.PI*2);ctx.fillStyle='#64ffe1';ctx.fill();ctx.stroke()}
+ ctx.restore()
+ }
+ }else if(nose()){
  const leg=project.model[$('actor').value.slice(-1)][f%32],k=canvas.width/project.size
  for(let i=0;i<leg.length;i+=2)pins.push({x:leg[i]*k,y:leg[i+1]*k,leg,i,k})
  }else{
@@ -112,7 +147,7 @@ for(const [id,k] of [['action','move'],['duration','length'],['weight','weight']
  stop();remember();let a=selected();a.clips??=[];let clip=a.clips[0]??={move:'parado'};clip[k]=k==='move'?e.target.value:Math.max(k==='length'?1:0,+e.target.value)
  if(clip.move==='expressao')clip.value='feliz';show()
 }
-$('audit').onclick=()=>{stop();try{const issues=nose()?Forge.auditNose(project):Forge.validate(project);statusText(issues.length?issues.length+' avisos\n'+issues.slice(0,20).map(v=>Object.values(v).join(' · ')).join('\n'):'Sem alertas automáticos. Revise o movimento e o traço.')}catch(e){statusText(e.message)}}
+$('audit').onclick=()=>{stop();try{const issues=anatomy()?Forge.anatomia.audit(project):nose()?Forge.auditNose(project):Forge.validate(project);statusText(issues.length?issues.length+' avisos\n'+issues.slice(0,20).map(v=>Object.values(v).join(' · ')).join('\n'):'Sem alertas automáticos. Revise o movimento e o traço.')}catch(e){statusText(e.message)}}
 function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('save').onclick=()=>download(new Blob([JSON.stringify(project)]),project.name+'.toon.json')
 $('png').onclick=()=>{stop();render(f);canvas.toBlob(blob=>download(blob,project.name+'-'+f+'.png'));show()}

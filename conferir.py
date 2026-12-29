@@ -8,6 +8,6 @@ if p.get('adapter')=='aro':raise SystemExit('Execute python teste_aro.py para a 
 with sync_playwright() as pw:
     page=browser(pw).new_page()
     page.set_content('<canvas id="cv"></canvas>')
-    warnings=page.evaluate('()=>{'+src+';return projeto.adapter?Forge.auditNose(projeto):Forge.validate(projeto)}')
+    warnings=page.evaluate('()=>{'+src+';return projeto.adapter==="anatomia"?Forge.anatomia.audit(projeto):projeto.adapter?Forge.auditNose(projeto):Forge.validate(projeto)}')
     print(json.dumps(warnings,ensure_ascii=False,indent=2))
     sys.exit(int(bool(warnings)))

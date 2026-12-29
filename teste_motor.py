@@ -6,6 +6,7 @@ with sync_playwright() as pw:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.set_content((ROOT/'ToonForge.html').read_text())
     page.set_default_timeout(8000)
+    page.select_option('#projectList','Três saltos')
     print(page.evaluate("""()=>{
       const p=ToonForge.project
       if(p.actors.length!==3||new Set(p.actors.map(a=>JSON.stringify(a.clips[0]))).size!==1)throw Error('Clipes diferentes')

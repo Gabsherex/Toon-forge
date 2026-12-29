@@ -1,0 +1,23 @@
+{
+  "adapter": "anatomia",
+  "kind": "joelho",
+  "name": "Dobra do joelho",
+  "width": 960,
+  "height": 600,
+  "fps": 24,
+  "frames": 72,
+  "loop": true,
+  "background": "#faf5e8",
+  "lengths": [
+    175,
+    155
+  ],
+  "radii": [
+    40,
+    28,
+    18
+  ],
+  "color": "#fffdf6",
+  "flex": 132,
+  "keys": []
+}

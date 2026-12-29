@@ -1,0 +1,42 @@
+{
+  "adapter": "anatomia",
+  "kind": "perfil",
+  "name": "Caminhada • Nina",
+  "width": 960,
+  "height": 600,
+  "fps": 24,
+  "frames": 72,
+  "loop": true,
+  "background": "#faf5e8",
+  "style": "andar",
+  "size": 1.06,
+  "ground": 510,
+  "period": 24,
+  "leg": [
+    75,
+    73
+  ],
+  "arm": [
+    59,
+    52
+  ],
+  "pace": 1,
+  "bounce": 1,
+  "legRadii": [
+    19,
+    13,
+    10
+  ],
+  "armRadii": [
+    16,
+    12,
+    10
+  ],
+  "palette": {
+    "hair": "#c84430",
+    "shirt": "#f69b36",
+    "cap": "#176b71",
+    "shoe": "#ec5540",
+    "skin": "#ffc29c"
+  }
+}

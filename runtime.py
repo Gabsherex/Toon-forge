@@ -7,7 +7,7 @@ def browser(pw):
     return pw.chromium.launch(executable_path=path)
 def scene(path):
     p=json.loads(path.read_text(encoding='utf8'))
-    src=(ROOT/'motor.js').read_text(encoding='utf8')
+    src=(ROOT/'motor.js').read_text(encoding='utf8')+'\n'+(ROOT/'anatomia.js').read_text(encoding='utf8')
     if p.get('adapter')=='aro':
         if path.resolve()!=(ROOT/'cenas/aro/projeto.json').resolve():raise ValueError('Adaptador local reservado ao episódio')
         from cenas.aro.montar_player import code
