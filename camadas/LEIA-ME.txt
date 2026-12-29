@@ -1,0 +1,8 @@
+Abra ToonForge.html e clique em Abrir JSON. Escolha fogo.toon.json ou agua.toon.json. Para obter PNG transparente, troque a cor de background por null. Na água a transparência remove o preto com limiar de 6 e pode deixar bordas escuras em fundos claros.
+
+As pranchas mostram referência, simulação inicial e camada extraída, da esquerda para a direita. A camada preserva os pixels da fonte. Não é simulação independente.
+
+Notas por quadro a partir de zero. SSIM local de luminância multiplicado por 100, média sobre a união dos pixels com diferença acima de 32 em algum canal em relação ao fundo. Pode ser negativo. Os MP4 renderizados foram decodificados antes da medição.
+Fogo em WA3155 usa x de 32 a 223 e y de 0 a 95. Descartamos tons abaixo do cinza 94 para remover a varinha. Redimensionamos uma órbita de 36 quadros da simulação para a região e mapeamos sua duração para 16 quadros.
+Água em WA6973 usa imagem inteira e tempo original desde zero, sem realinhamento do impacto. Na simulação mantemos o último quadro ao final. A camada a 25 fps preenche quatro intervalos com repetição para preservar os tempos dos 72 quadros. Só os 72 originais entram na média.
+Para reproduzir na raiz do Forge atualizado, execute python efeitos/extrair.py caminho/WA3155.mp4 caminho/WA6973.mp4 com os nomes reais. O recorte e os limiares foram ajustados para estes arquivos.
