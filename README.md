@@ -6,6 +6,14 @@ Estas regras valem para toda animação do projeto, seja desenhada à mão, por 
 
 **A identidade visual do personagem tem prioridade sobre a imagem ilustrativa.** A referência de cena orienta a ação, a expressão e o enquadramento. Se ela deformar o personagem, reconstrua a pose a partir do modelo do Forge. Só altere o desenho-base quando a direção do projeto pedir uma mudança de identidade.
 
+## Programa e guias
+
+- [Toon-Forge.html](Toon-Forge.html): o editor, versão 4.1. Abra no navegador.
+- [Guia de silhueta](GUIA-SILHUETA.md) e [guia dos 12 princípios](GUIA-12-PRINCIPIOS.md): leia antes de criar poses.
+- [Valentino.mp4](Valentino.mp4) e [folha de poses](Valentino-poses.png): exemplo dos dois guias aplicados. O ato original continua no programa, em **Valentino • Showman**.
+
+Edite `avatar/valentino-atos.js` (poses e tempos), `avatar/showman.js` (desenho) ou `revisao.js` (ferramentas) e rode `python montar-forge.py`. Para gravar, use `python gravar.py "Valentino • Grande número" Valentino.mp4`.
+
 ## Antes de animar
 
 1. Identifique o desenho-base e separe as referências de ação. Para o menino do aro, use o [ciclo de corrida](Corrida.toon.json) como referência de proporção e traço.
@@ -49,6 +57,7 @@ Para poses inéditas ou imagens apenas ilustrativas, confira a ficha e as regras
 ## Checklist de publicação
 
 - [ ] Identidade, proporções e traço conferidos em todas as poses.
+- [ ] Poses-chave aprovadas em silhueta, paradas e em movimento.
 - [ ] Boca, dentes, articulações, contornos e sobreposições revisados quadro a quadro.
 - [ ] Movimento, apoios, contatos, transições e sincronização de áudio verificados no arquivo final.
 - [ ] Comparação por quadro registrada quando aplicável, com mínimo de 90% em cada quadro.

@@ -12,3 +12,6 @@ As amostras já estão incluídas. Para regenerar com o Stable Audio 3 sm-sfx, i
 Revisão 2 • Modelo de personagem
 modelo.js é compartilhado entre o renderizador e o player. Edite ali as funções de pose. A compilação injeta o módulo em cena.js. As duas rotinas de montagem fazem essa inclusão automaticamente.
 ToonForge.rig.ficha traz as medidas locais aproximadas do personagem. ToonForge.rig.braco(x,y,u,v,dir) desenha dois segmentos com limite de alcance e escolhe o lado do cotovelo por dir (+1 ou -1). perna(x,y,fase,longe) controla o chute. marin(tempo,empurrao,chute) reúne a pose deitada com o rosto do quadro zero e a boca recortada. A língua usa transformações locais para localizar a bochecha, e as patas de trás usam alvos no chão. Os controles são específicos desta cena. A corrida do menino permanece desenhada quadro a quadro.
+
+Toon Forge 4.1 • Editor
+Toon-Forge.html reúne os projetos e as ferramentas de revisão: Silhueta, Quadros vizinhos, Trajetórias e Folha de poses. montar-forge.py recompila o arquivo com avatar/valentino-atos.js, avatar/showman.js e revisao.js. gravar.py exige playwright para Python e FFmpeg; a variável CHROMIUM indica o navegador. Com --silhueta grava a versão em preto e com --folha salva as poses-chave.
