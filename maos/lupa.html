@@ -1,0 +1,115 @@
+<style>
+#estudo{background:#192b34;color:#fcf7ea;border:1px solid #456374;padding:12px;border-radius:14px;width:min(97vw,129vh);max-height:98vh;max-width:1600px}
+#estudo::backdrop{background:#08121bea}
+#estudo canvas{width:100%;height:auto;display:block;max-width:none;max-height:none;border-radius:6px}
+#estudo div{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+#estudo input{flex:1;min-width:80px}
+#estudo button{background:#284554;border-color:#416170;color:#fff}
+#estudo button:hover,#estudo button:focus-visible,#estudo button.atual,#estudo #rodar{background:#ffce63;color:#253946}
+#estudo #voltar{margin-left:auto}
+#lupa{background:#ffce63;color:#183746}
+#vistas{display:flex;gap:8px;align-items:center}
+#estudo [hidden]{display:none!important}
+#tipoBox{white-space:nowrap}
+#estudo #controlesModelo{gap:14px}
+#estudo #controlesModelo input{flex:1;max-width:380px}
+#estudo select,#tipoMao{background:#274553;color:white;border:1px solid #68818b;border-radius:7px;padding:6px 10px}
+</style>
+<dialog id="estudo">
+<div id="vistas"><button id="individual">Ver no personagem</button><select id="seletor" aria-label="Modelo da mão"></select><button id="comparar">Comparar as quatro</button><button id="girar">Girar e flexionar</button><button id="voltar">Voltar ao editor ×</button></div>
+<div id="transporte"><button id="rodar">Reproduzir</button><button id="recuar" aria-label="Quadro anterior">◀</button><input id="tempoGiro" aria-label="Quadro" type="range" min="0" max="143"><button id="avancar" aria-label="Quadro seguinte">▶</button><select aria-label="Velocidade" id="ritmo"><option value="1">100%</option><option value=".5" selected>50%</option><option value=".25">25%</option></select></div>
+<canvas id="detalhe" width="1600" height="900"></canvas>
+<div id="saltos">Ir para</div>
+<div id="controlesModelo" hidden><button id="palma">Palma</button><button id="perfil">Perfil</button><button id="dorso">Dorso</button><label for="angulo">Giro</label><input id="angulo" type="range" min="-180" max="180" value="0"><label for="flexao">Flexão</label><input type="range" min="0" max="100" id="flexao" value="0"><button id="abrir">Abrir</button><button id="fechar">Fechar</button></div>
+</dialog>
+<script>
+(()=>{
+const dialog=$('estudo'),out=$('detalhe'),c=out.getContext('2d'),film=document.createElement('canvas');
+film.width=film.height=2160;
+const source=film.getContext('2d'),{cos,sin,abs,round}=Math;
+const navy='#193948',cream='#f5f0e5',accent='#ffcd57';
+function rect(x,y,w,h,color){ c.fillStyle=color;c.fillRect(x,y,w,h) }
+function textAt(str,x,y,size,color,align='left',bold=true){
+ c.fillStyle=color;c.font=(bold?'bold ':'')+size+'px Arial,sans-serif';c.textAlign=align;c.fillText(str,x,y)
+}
+function crop(x,y,w,h,u,v,cw){
+ const ch=cw*h/w;
+ rect(x,y,w,h,cream);
+ c.drawImage(film,u-cw/2,v-ch/2,cw,ch,x,y,w,h)
+}
+function draw(frame){
+ const p=ToonForge.project,s=Forge.showman.draw(source,{...p,quality:2},frame);
+ const face=abs(s.rightYaw);
+ const label=s.tchau?'Tchau · palma':s.k>.97?'Pinça na aba':face>145?'Dorso':face>108?'Dorso em ¾':face>72?'Perfil':face>32?'Palma em ¾':'Palma';
+ c.imageSmoothingQuality='high';rect(0,0,1600,900,navy);
+ c.drawImage(film,0,0,894,894);
+ textAt('VALENTINO   /   '+(Forge.hands3D.perfil(p.modeloMao)?.nome||'Original'),36,51,28,navy);
+ textAt('TOON FORGE    /    ACENO E APOIO',36,80,16,'#a4472e');
+ textAt('Q '+String(frame).padStart(3,'0'),856,51,24,navy,'right');
+ const span=s.k>.93?80:75;
+ crop(900,65,700,379,s.focus[0]+span*cos(s.ma),s.focus[1]+span*sin(s.ma),546);
+ crop(900,515,700,379,s.support[0]-20,s.support[1]-46,463);
+ for(const [y,title,caption,angle] of [[0,'DIREITA',label,s.rightYaw],[450,'ESQUERDA','Apoio na bengala',s.leftYaw]]){
+  textAt(title,930,y+42,22,accent);
+  textAt(caption,1100,y+43,29,'#fff9e9');
+  textAt(round(angle)+'°',1570,y+43,28,'#fff9e9','right');
+ }
+ rect(0,894,1600*(frame+1)/144,6,accent);
+ return s
+}
+/* PAINEL */
+const painel=comparador(null,out);
+window.ValentinoGiro={draw,film,...painel};
+let modo='comparar';
+function atualizar(){
+ if(modo==='comparar')painel.comparar(frame);
+ else if(modo==='girar')painel.estudo(+$('angulo').value,+$('flexao').value/100);
+ else draw(frame)
+}
+function mudar(nome){
+ pause();modo=nome;
+ for(const key of ['individual','comparar','girar'])$(key).classList.toggle('atual',key===modo);
+ $('controlesModelo').hidden=modo!=='girar';$('transporte').hidden=$('saltos').hidden=modo==='girar';
+ atualizar()
+}
+for(const key of ['individual','comparar','girar'])$(key).onclick=()=>mudar(key);
+for(const [key,a] of [['palma',0],['perfil',-90],['dorso',-180]])$(key).onclick=()=>{$('angulo').value=a;atualizar()};
+for(const [key,a] of [['abrir',0],['fechar',100]])$(key).onclick=()=>{$('flexao').value=a;atualizar()};
+for(const key of ['angulo','flexao'])$(key).oninput=atualizar;
+$('seletor').innerHTML=$('tipoMao').innerHTML;
+$('seletor').onchange=()=>{remember();project.modeloMao=$('tipoMao').value=$('seletor').value;mudar('individual')};
+
+let frame=0,animation=null;
+function pause(){cancelAnimationFrame(animation);animation=null;$('rodar').textContent='Reproduzir'}
+function showFrame(i){frame=(144+i)%144;$('tempoGiro').value=frame;atualizar();
+ for(const b of $('saltos').querySelectorAll('button'))b.classList.toggle('atual',+b.value===frame)
+}
+function go(i){pause();showFrame(i)}
+function play(){
+ if(animation!==null)return pause();
+ const dt=1000/(24*+$('ritmo').value);
+ let next=performance.now()+dt;
+ $('rodar').textContent='Pausar';
+ const tick=now=>{
+   if(now>=next){
+    showFrame(frame+1);
+    next=Math.max(now,next+dt)
+   }
+   animation=requestAnimationFrame(tick)
+ };
+ animation=requestAnimationFrame(tick)
+}
+for(const [i,name] of [[0,'Repouso'],[32,'Pinça'],[43,'Lançamento'],[53,'Tchau 1'],[62,'Tchau 2'],[70,'Tchau 3'],[78,'Tchau 4'],[98,'Retomada'],[115,'Vitória']]){
+ const button=document.createElement('button');button.textContent=name;button.value=i;button.onclick=()=>go(i);$('saltos').append(button)
+}
+$('rodar').onclick=play;$('ritmo').onchange=()=>{if(animation!==null){pause();play()}};
+$('tempoGiro').oninput=e=>go(+e.target.value);$('recuar').onclick=()=>go(frame-1);$('avancar').onclick=()=>go(frame+1);
+$('voltar').onclick=()=>dialog.close();dialog.onclose=()=>{pause();ToonForge.seek(frame)};
+dialog.addEventListener('keydown',e=>{
+ e.stopPropagation();if(modo==='girar'||e.target.tagName==='SELECT')return;
+ if(['ArrowRight','ArrowLeft',' '].includes(e.key)){e.preventDefault();if(e.key===' ')play();else go(frame+(e.key==='ArrowRight'?1:-1))}
+});
+$('lupa').onclick=()=>{stop();dialog.showModal();$('seletor').value=$('tipoMao').value;frame=f;$('tempoGiro').value=f;mudar('individual')};
+$('variacoes').onclick=()=>{stop();dialog.showModal();$('seletor').value=$('tipoMao').value;frame=57;$('tempoGiro').value=frame;mudar('comparar')};
+})();
+</script>

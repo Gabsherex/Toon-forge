@@ -258,6 +258,7 @@ function hand(c,v,skin=null,pinch=0){
       d("M-15 -17C-4 -11 8 -12 17 -18C26 -10 46 -14 56 -4C60 0 58 2 53 2H-13C-20 -2 -19 -11 -15 -17Z", i ? "#3a2325" : K); });
   }
   function draw(ctx, p, f0) {
+    if(p.ato==="anatomias")return Forge.atoMaos.draw(ctx,p,f0);
     usar(p.ato); c = ctx; const f = tempo(((f0 % F) + F) % F); c.resetTransform(); c.lineCap = c.lineJoin = "round";
     c.fillStyle = p.background; c.fillRect(0, 0, p.width, p.height);
     const s = corpo(f), e = p.scale || 1.2, z = ch(A.amassa, f);
@@ -330,6 +331,7 @@ function hand(c,v,skin=null,pinch=0){
   Forge.adapters.set("showman", (canvas, p) => (f) => draw(canvas.getContext("2d"), p, f));
   // Só o que é mensurável. Leitura, peso e graça continuam sendo revisão visual.
   function audit(p) {
+    if(p.ato==="anatomias")return Forge.atoMaos.audit(p);
     usar(p.ato); const avisos = [];
     if (p.frames !== F) avisos.push({ erro: `O ato tem ${F} quadros` });
     const dist = (a, b) => hypot(a[0] - b[0], a[1] - b[1]);

@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#141619;color:#eeeae1;font:14px system-ui;--hot:#ffae70;accent-color:var(--hot)}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 22px;background:#212327}header{border-bottom:1px solid #393b40}strong{font-size:22px;letter-spacing:-1px}b{color:var(--hot)}small,p{color:#bbbcc3;line-height:1.6}button,select,.btn{cursor:pointer;color:inherit;background:#303238;border:1px solid #44464d;border-radius:7px;padding:9px 12px;font:inherit}button:hover,.btn:hover{border-color:var(--hot)}.primary{color:#321c10;background:var(--hot);font-weight:650}.push{margin-left:auto}main{display:grid;grid-template-columns:minmax(0,1fr) 256px}aside{padding:20px;background:#212327;border-left:1px solid #393b40}h4{font-size:11px;letter-spacing:1.8px;color:#c1c2cb;margin:0 0 14px}hr{border:0;border-top:1px solid #41434b;margin:20px 0}aside select,aside input,aside button{width:100%;margin:6px 0}label{display:block;color:#cccfd4}#stage{display:flex;align-items:center;justify-content:center;gap:10px;padding:20px;height:clamp(375px,63vh,860px);background:radial-gradient(#303238 1px,transparent 1px) 0 0/18px 18px}canvas,video{min-width:0;max-width:100%;max-height:100%;touch-action:none}canvas{cursor:crosshair}#stage.dual>*{max-width:49%}#bar{flex:1;min-width:100px}output{font:14px monospace}#msg{white-space:pre-wrap;max-height:190px;overflow:auto}footer{border-top:1px solid #393b40}#ticks{display:flex;gap:2px;padding:10px 20px;background:#222428}#ticks button{flex:1;padding:0;height:26px;border-radius:2px;border:none;min-width:1px}#ticks .key{background:#7fbda9}#ticks .now{background:var(--hot)}#ticks button:nth-child(5n+1){border-top:3px solid #787d87}input[type=file]{display:none}input[type=number]{padding:7px;background:#141619;border:0;color:white} @media(max-width:780px){main{display:block}header,nav{padding:9px}#stage{height:42vh;padding:6px}aside{padding:12px}#ticks{overflow:auto}}
 </style>
-<header><strong><b>◈</b> Toon Forge</strong><small>4.1</small><select id="projectList"></select><label class="btn push">Abrir JSON<input id="file" type=file accept=".json"></label><button id="save">Salvar projeto</button><button id="png">PNG</button><button id="sheet">Folha de poses</button><button class="primary" id="exportBtn">↓ Exportar MP4</button></header>
+<header><strong><b>◈</b> Toon Forge</strong><small>4.1</small><select id="projectList"></select><label id="tipoBox">Mãos <select id="tipoMao" aria-label="Anatomia das mãos"></select></label><button id="variacoes">Anatomias</button><button id="lupa">Ampliar mãos</button><label class="btn push">Abrir JSON<input id="file" type=file accept=".json"></label><button id="save">Salvar projeto</button><button id="png">PNG</button><button id="sheet">Folha de poses</button><button class="primary" id="exportBtn">↓ Exportar MP4</button></header>
 <main><article><nav><span id="details"></span><label class="btn push">Comparar vídeo<input id="refFile" type=file accept="video/*"></label><button id="closeRef" hidden>Fechar comparação</button></nav>
 <div id="stage"><canvas id="cv"></canvas><video id="ref" muted hidden playsinline></video></div>
 <nav><button id="prev">◀</button><button id="play" class="primary">▶ Reproduzir</button><button id="next">▶</button><output id="frameInfo"></output><input type=range min=0 id="bar"><select id="rate"><option value="1">100%</option><option value=".5">50%</option><option value=".25">25%</option></select><label><input type=checkbox id="repeat"> Loop</label></nav><div id="ticks"></div></article>
@@ -4172,6 +4172,7 @@ function hand(c,v,skin=null,pinch=0){
       d("M-15 -17C-4 -11 8 -12 17 -18C26 -10 46 -14 56 -4C60 0 58 2 53 2H-13C-20 -2 -19 -11 -15 -17Z", i ? "#3a2325" : K); });
   }
   function draw(ctx, p, f0) {
+    if(p.ato==="anatomias")return Forge.atoMaos.draw(ctx,p,f0);
     usar(p.ato); c = ctx; const f = tempo(((f0 % F) + F) % F); c.resetTransform(); c.lineCap = c.lineJoin = "round";
     c.fillStyle = p.background; c.fillRect(0, 0, p.width, p.height);
     const s = corpo(f), e = p.scale || 1.2, z = ch(A.amassa, f);
@@ -4244,6 +4245,7 @@ function hand(c,v,skin=null,pinch=0){
   Forge.adapters.set("showman", (canvas, p) => (f) => draw(canvas.getContext("2d"), p, f));
   // Só o que é mensurável. Leitura, peso e graça continuam sendo revisão visual.
   function audit(p) {
+    if(p.ato==="anatomias")return Forge.atoMaos.audit(p);
     usar(p.ato); const avisos = [];
     if (p.frames !== F) avisos.push({ erro: `O ato tem ${F} quadros` });
     const dist = (a, b) => hypot(a[0] - b[0], a[1] - b[1]);
@@ -4339,6 +4341,1160 @@ Forge.revisao = (() => {
   }
   return { silhueta, fantasmas, trajetorias, folha, chaves };
 })();
+// Profundidade local ortográfica. As duas mãos compartilham o rasterizador.
+Forge.hands3D = (() => {
+  const { sin, cos, sqrt, hypot, min, max, PI, round, abs } = Math,
+    rad = PI / 180;
+  const W = 600,
+    H = 600,
+    surface = document.createElement("canvas");
+  surface.width = W;
+  surface.height = H;
+  const ctx = surface.getContext("2d"),
+    image = ctx.createImageData(W, H),
+    depth = new Float32Array(W * H),
+    id = new Uint8Array(W * H);
+  let scale, yaw, ox, oy;
+  function start(degrees, zoom, x, y) {
+    yaw = degrees * rad;
+    scale = zoom;
+    ox = x;
+    oy = y;
+    id.fill(0);
+    depth.fill(-10000);
+  }
+  function project([x, y, z]) {
+    return [
+      ox + scale * (x * cos(yaw) + z * sin(yaw)),
+      oy + y * scale,
+      scale * (z * cos(yaw) - x * sin(yaw)),
+    ];
+  }
+  function dot(p, r, k) {
+    const [x, y, z] = project(p);
+    r *= scale;
+    for (let j = max(0, Math.ceil(y - r)); j <= min(H - 1, y + r); j++) {
+      let b = j - y,
+        h = r * r - b * b,
+        q = sqrt(h);
+      for (let i = max(0, Math.ceil(x - q)); i <= min(W - 1, x + q); i++) {
+        const a = i - x,
+          d = sqrt(max(0, h - a * a)),
+          n = j * W + i;
+        if (z + d > depth[n]) {
+          depth[n] = z + d;
+          id[n] = k;
+        }
+      }
+    }
+  }
+
+  function tube(a, b, r, s, k = 1) {
+    // Máximo de profundidade ao longo de uma cápsula de raio variável.
+    const [x, y, z] = project(a),
+      [X, Y, Z] = project(b);
+    const dx = X - x,
+      dy = Y - y,
+      dz = Z - z,
+      R = r * scale,
+      S = s * scale,
+      dr = S - R;
+    const h = dx * dx + dy * dy - dr * dr;
+    if (h < 0.001) {
+      dot(a, r, k);
+      dot(b, s, k);
+      return;
+    }
+    const q = dz / sqrt(h * (h + dz * dz));
+    const from = max(0, Math.ceil(min(x - R, X - S))),
+      to = min(W - 1, max(x + R, X + S));
+    for (
+      let j = max(0, Math.ceil(min(y - R, Y - S)));
+      j <= min(H - 1, max(y + R, Y + S));
+      j++
+    ) {
+      const py = j - y;
+      for (let i = from; i <= to; i++) {
+        const px = i - x,
+          base = R * R - px * px - py * py,
+          u = (px * dx + py * dy + R * dr) / h;
+        const top = base + h * u * u;
+        if (top < 0) continue;
+        const v = min(1, max(0, u + q * sqrt(top))),
+          d = top - h * (v - u) * (v - u);
+        if (d < 0) continue;
+        const zz = z + v * dz + sqrt(d),
+          n = j * W + i;
+        if (zz > depth[n]) {
+          depth[n] = zz;
+          id[n] = k;
+        }
+      }
+    }
+  }
+  const skin = [247, 203, 178],
+    ink = [75, 44, 46],
+    shadow = [239, 169, 136],
+    nail = [255, 224, 204],
+    gold = [255, 202, 73];
+  function paint(c, w) {
+    const bytes = image.data,
+      w2 = round(w * 0.7),
+      offsets = [
+        w,
+        -w,
+        w * W,
+        -w * W,
+        w2 * (W + 1),
+        -w2 * (W + 1),
+        w2 * (W - 1),
+        -w2 * (W - 1),
+      ];
+    for (let i = 0; i < id.length; i++) {
+      const k = id[i];
+      bytes[i * 4 + 3] = k ? 255 : 0;
+      if (!k) continue;
+      const z = depth[i];
+      let line = false;
+      for (const d of offsets) {
+        const other = id[i + d];
+        if (
+          !other ||
+          (other !== 2 && z - depth[i + d] > w * (scale > 3 ? 7 : 4.8)) ||
+          (k === 2 && other !== 2)
+        ) {
+          line = true;
+          break;
+        }
+      }
+      if (!line && k >= 4) {
+        const l = round(w * 0.42);
+        for (const d of [l, -l, l * W, -l * W]) {
+          const m = id[i + d];
+          if (m >= 4 && k !== m && (scale < 3 || (i / W - oy) / scale > -19)) {
+            line = true;
+            break;
+          }
+        }
+      }
+      const slope =
+        depth[i - 3] - depth[i + 3] + depth[i - 3 * W] - depth[i + 3 * W];
+      const color = line
+        ? ink
+        : k === 2
+          ? gold
+          : k === 3
+            ? nail
+            : slope > 9
+              ? shadow
+              : skin;
+      for (let j = 0; j < 3; j++) bytes[i * 4 + j] = color[j];
+    }
+    // Retirar fragmentos de linha menores que a espessura do traço.
+    for (let i = 0; i < id.length; i++) {
+      if (id[i] === 0 || bytes[i * 4] !== ink[0]) continue;
+      let count = 0;
+      for (let j = i - 2 * W; j <= i + 2 * W; j += W)
+        for (let d = -2; d <= 2; d++)
+          if (id[j + d] && bytes[(j + d) * 4] === ink[0]) count++;
+      if (count < 9) bytes[i * 4 + 1] = 0;
+    }
+    for (let i = 0; i < id.length; i++)
+      if (id[i] && bytes[i * 4 + 1] === 0) {
+        const rgb = id[i] === 2 ? gold : skin;
+        for (let j = 0; j < 3; j++) bytes[i * 4 + j] = rgb[j];
+      }
+    ctx.putImageData(image, 0, 0);
+    c.save();
+    c.imageSmoothingQuality = "high";
+    c.drawImage(surface, -ox / scale, -oy / scale, W / scale, H / scale);
+    c.restore();
+  }
+  function blend(a, b, t) {
+    return a.map((v, i) => v + t * (b[i] - v));
+  }
+  function chain(points, widths, part = 1) {
+    for (let j = 1; j < points.length; j++)
+      tube(points[j - 1], points[j], widths[j - 1], widths[j], part);
+  }
+  function unha(a, b, normal, r) {
+    const offset = (t) => blend(a, b, t).map((v, i) => v + normal[i] * r * 0.6);
+    tube(offset(0.55), offset(0.94), r * 0.52, r * 0.54, 3);
+  }
+  // Extensão do punho na tangente do antebraço. Corte sob o tecido.
+  function wrist(point, arm, r, unit) {
+    const [x, y, z] = project(point),
+      dx = cos(arm),
+      dy = sin(arm);
+    const length = unit * scale * 13;
+    r *= scale;
+    for (let j = round(y - length - r); j < y + length + r; j++)
+      for (let i = round(x - length - r); i < x + length + r; i++) {
+        const u = (x - i) * dx + (y - j) * dy,
+          v = (y - j) * dx - (x - i) * dy;
+        if (u > length || u < 0 || abs(v) > r) continue;
+        const n = j * W + i,
+          top = z + sqrt(r * r - v * v);
+        if (top > depth[n]) {
+          id[n] = 1;
+          depth[n] = top;
+        }
+      }
+  }
+  function free(c, deg, pose, arm,tipo) {
+    if(perfil(tipo))return variante(c,deg,pose,arm,tipo);
+    start(deg, 1.88, 300, 489);
+    const [, , , , thumb, v, pinch] = pose;
+    tube([0, 0, 0], [0, -49, 0], 31, 38);
+    wrist([0, 0, 0], arm, 31, 1 / 0.305);
+    for (let i = -4; i <= 4; i++) {
+      tube(
+        [i * 5, -37 - abs(i) * 3, 0],
+        [i * 10.6, -91 + abs(i) * 1.6, 0],
+        25,
+        25 - abs(i) * 0.85,
+      );
+    }
+    for (let i = 0; i < 4; i++) {
+      const root = [
+          [-46, -87, 0],
+          [-16, -98, 0],
+          [15, -101, 0],
+          [46, -94, 0],
+        ][i],
+        r = [14.4, 15.9, 16.4, 15.6][i];
+      const bend = pose[i],
+        fan = ([-18, -6, 5, 15][i] + [0, 0, -18, 2][i] * v) * (1 - bend) * rad;
+      let p = root,
+        angle = 0;
+      const path = [p];
+      for (let j = 0; j < 3; j++) {
+        const length = [78, 98, 108, 96][i] * [0.43, 0.32, 0.25][j];
+        angle = rad * ([5, 11, 19][j] + bend * [73, 151, 217][j]);
+        p = [
+          p[0] + sin(fan * (1.18 - 0.28 * j)) * length * cos(angle),
+          p[1] - cos(fan) * length * cos(angle),
+          p[2] + sin(angle) * length,
+        ];
+        if (i === 3)
+          p = blend(
+            p,
+            [
+              [36, -135, -9],
+              [10, -161, -4],
+              [-15, -151, 0],
+            ][j],
+            pinch,
+          );
+        path.push(p);
+      }
+      chain(path, [r * 1.04, r, r * 0.94, r * 0.9], 4 + i);
+      unha(path[2], path[3], [0, -sin(angle), -cos(angle)], r * 0.87);
+    }
+    const thumbPath = [
+      [32, -35, 6],
+      [56, -57, 20],
+      [85, -73, 28],
+      [110, -81, 33],
+    ].map((p, i) =>
+      blend(
+        blend(
+          p,
+          [
+            [29, -37, 11],
+            [52, -59, 46],
+            [28, -75, 80],
+            [-3, -82, 83],
+          ][i],
+          thumb,
+        ),
+        [
+          [32, -37, 10],
+          [73, -68, 32],
+          [72, -106, 47],
+          [48, -139, 50],
+        ][i],
+        pinch,
+      ),
+    );
+    chain(thumbPath, [26, 21, 18, 16]);
+    unha(
+      thumbPath[2],
+      thumbPath[3],
+      blend(
+        blend([0.25, 0.55, -0.8], [0.15, 0.15, 0.95], thumb),
+        [0.45, -0.2, 0.86],
+        pinch,
+      ),
+      16,
+    );
+    paint(c, 8);
+    // As dobras pertencem à face palmar.
+    if (cos(yaw) > 0.25) {
+      c.save();
+      c.globalAlpha =
+        min(1, (cos(yaw) - 0.25) * 1.6) * (1 - thumb) * (1 - pinch);
+      c.scale(cos(yaw), 1);
+      c.translate(22 * Math.tan(yaw), 0);
+      c.lineWidth = 5;
+      c.strokeStyle = "#b36551";
+      c.lineCap = "round";
+      c.stroke(new Path2D("M26 -71 Q9 -66 9 -44 M-37 -86 Q-23 -89 -9 -83"));
+      c.restore();
+    }
+  }
+  function cane(c, deg, arm,tipo) {
+    start(deg, 5.65, 297, 380);
+    // A cabeça de metal permanece no eixo da haste.
+    const r = 23.25 * scale;
+    for (let j = round(oy - 22 * scale); j < oy + 6 * scale; j++) {
+      const y = ((j - oy) / scale + 8) / 13.75;
+      for (let i = round(ox - r); i < ox + r; i++) {
+        const top = 1 - y * y - ((i - ox) / r) ** 2;
+        if (top > 0) {
+          id[j * W + i] = 2;
+          depth[j * W + i] = r * sqrt(top);
+        }
+      }
+    }
+    if(perfil(tipo))return apoio(c,tipo,arm);
+    tube([-28, -32, 0], [-14, -30, 0], 10.4, 11);
+    wrist([-28, -32, 0], arm, 10.4, 1);
+    for (let i = -3; i <= 3; i++)
+      tube([-17, -29, i * 2.3], [11 - abs(i), -26, i * 3.35], 9.3, 8.2);
+    chain(
+      [
+        [-21, -27, -3],
+        [-25, -17, -11],
+        [-20, -6, -14],
+        [-15, -4, -13],
+      ],
+      [8, 7, 6, 5.4],
+    );
+    for (let i = 0; i < 4; i++) {
+      const x = (i - 1.5) * 11.5,
+        dy = [-3, 1, 0, -5][i],
+        z = [16, 23, 23, 16][i];
+      const path = [
+        [x * 0.82 - 1, -26, 5],
+        [x, -23, z - 4],
+        [x + 1, -14, z + 2],
+        [x, -5 + dy, z + 3],
+      ];
+      chain(path, [6.35, 6.25, 6.1, 5.7], 4 + i);
+      unha(path[2], path[3], [0, 0, 1], 5.4);
+    }
+    paint(c, 10);
+  }
+  // Os canais da pose são semânticos e continuam válidos com três dedos longos.
+const perfis = {
+  "bebe": {
+    "nome": "Bebê", "descricao": "Falanges curtas", "alcance": 34,
+    "pulso": 30, "palma": [41,80,29,42], "falanges": [0.42,0.31,0.27],
+    "dedos": [[0,-44,-72,42,15,-26,14],[1,-15,-80,54,16,-9,9],[2,15,-82,59,16.7,7,7],[3,45,-77,54,16.4,22,5]],
+    "raios": [1.03,1.01,0.97,0.97], "junta": 1, "polegar": [[29,-32,6],[53,-46,22],[72,-54,27],[86,-62,32]], "raiosPolegar": [27,22,19,18],
+    "apoio": [10,8.7,-1,6.5,6.2,5.8], "traco": 8
+  },
+  "forte": {
+    "nome": "Forte", "descricao": "Palma larga", "alcance": 44,
+    "pulso": 38, "palma": [54,101,33,49], "falanges": [0.45,0.31,0.24],
+    "dedos": [[0,-57,-91,75,18.5,-14,8],[1,-19,-103,93,20.4,-4,5],[2,20,-109,103,21,4,3],[3,59,-102,96,20,14,2]],
+    "raios": [1.08,1,0.91,0.84], "junta": 1.04, "polegar": [[36,-38,10],[69,-56,24],[98,-80,29],[124,-96,32]], "raiosPolegar": [33,27,23,21],
+    "apoio": [13.2,11.6,0,8,7.4,6.6], "traco": 9
+  },
+  "idosa": {
+    "nome": "Idosa", "descricao": "Juntas marcadas", "alcance": 40,
+    "pulso": 25, "palma": [38,96,21,29], "falanges": [0.46,0.3,0.24],
+    "dedos": [[0,-41,-89,84,11.4,-19,16],[1,-14,-99,104,12.5,-5,11],[2,14,-103,115,13,7,7],[3,42,-97,104,12.5,20,6]],
+    "raios": [1.09,0.95,0.84,0.77], "junta": 1.17, "polegar": [[27,-32,7],[49,-56,18],[78,-80,27],[101,-91,34]], "raiosPolegar": [22,15.5,15.1,12.5],
+    "apoio": [10,7.6,-0.8,5.1,4.9,4.2], "traco": 7
+  },
+  "cartoon": {
+    "nome": "Cartoon", "descricao": "Quatro dedos", "alcance": 40,
+    "pulso": 30, "palma": [43,84,32,42], "falanges": [0.36,0.34,0.30],
+    "dedos": [[0,-45,-81,77,21,-29,5],[2,0,-93,101,23,0,4],[3,44,-84,89,22,26,3]],
+    "raios": [1,0.94,0.92,1.02], "junta": 0.96, "polegar": [[30,-30,8],[57,-46,20],[88,-59,32],[110,-68,38]], "raiosPolegar": [32,26,23,22],
+    "apoio": [14.8,10,0,8.7,8.2,7.9], "traco": 10
+  }
+};
+function perfil(id) {
+  return Object.hasOwn(perfis, id) ? perfis[id] : null;
+}
+function estrutura(tipo, pose) {
+  const h = perfil(tipo);
+  if (!h) throw Error("Perfil desconhecido");
+  const [, , , , thumb, v, pinch] = pose;
+  const alcance = h.alcance / 40;
+  const dedos = h.dedos.map(
+    ([canal, x, y, comprimento, r, abertura, repouso], i) => {
+      let p = [x, y, 0],
+        angle = 0;
+      const path = [p],
+        bend = pose[canal],
+        direcao = abertura + (canal === 2 ? -17 : canal === 3 ? 2 : 0) * v;
+      for (let j = 0; j < 3; j++) {
+        const l = comprimento * h.falanges[j];
+        const fan = rad * direcao * (1 - bend) * [1.15, 1, 0.62][j];
+        angle =
+          rad *
+          ((1 - bend) * ([1, 2.25, 3.8][j] * repouso) * (1 - 0.7 * v) +
+            bend * [78, 161, 230][j]);
+        const dx = l * cos(angle) * sin(fan);
+        p = [
+          p[0] + dx,
+          p[1] - l * cos(angle) * cos(fan),
+          p[2] + l * sin(angle),
+        ];
+        if (canal === 3) {
+          const target = [
+            [x * 0.77, -135 * alcance, -9],
+            [10, -161 * alcance, -4],
+            [-15, -151 * alcance, 0],
+          ][j];
+          p = blend(p, target, pinch);
+        }
+        path.push(p);
+      }
+      return { canal, path, r, angle, larguras: h.raios.map((k) => k * r) };
+    },
+  );
+  const altura = h.palma[1],
+    topo = h.dedos.at(-1)[3] * 0.57 + h.dedos.at(-1)[4] * 1.55;
+  const closed = [
+    [29, -37, 11],
+    [50, -0.59 * altura, topo * 0.53],
+    [28, -0.76 * altura, topo * 0.94],
+    [-3, -0.87 * altura, topo],
+  ];
+  const tip = [
+    [32, -37, 10],
+    [73, -68, 32],
+    [72, -106, 47],
+    [48, -139, 50],
+  ];
+  const polegar = h.polegar.map((a, j) => {
+    const b = closed[j].map((u, k) => (k === 0 ? u * alcance : u));
+    const d = tip[j].map((u, k) => u * (k === 1 ? alcance : 1));
+    const result = blend(blend(a, b, thumb), d, pinch);
+    // O polegar descreve um arco para passar à frente das falanges.
+    if (thumb > 0.12 && thumb < 1) {
+      const t = (thumb - 0.12) / 0.88;
+      result[2] += sin(PI * t) * (1 - pinch) * [0, 7, 23, 36][j] * alcance;
+      result[1] += sin(PI * t) * (1 - pinch) * [0, 3, 9, 12][j];
+    }
+    return result;
+  });
+  return { dedos, polegar, alcance: h.alcance };
+}
+function vinco(c, path, w, opacity = 1) {
+  c.save();
+  c.lineCap = "round";
+  c.lineJoin = "round";
+  c.lineWidth = w;
+  c.strokeStyle = "#ac5e47";
+  c.globalAlpha *= opacity;
+  c.stroke(new Path2D(path));
+  c.restore();
+}
+function detalhes(c, tipo, h, modelo, pose) {
+  const [, , , , thumb, v, pinch] = pose;
+  const a = cos(yaw),
+    open = 1 - max(thumb, pinch, ...pose.slice(0, 4));
+  if (a < -0.49 && thumb > 0.4 && pinch < 0.12 && v < 0.4) {
+    c.save();
+    c.globalAlpha *= (min(1, (-a - 0.49) * 3) * (thumb - 0.4)) / 0.6;
+    for (const { path, r } of modelo.dedos) {
+      const [u, v] = project(blend(path[0], path[1], 0.22));
+      c.save();
+      c.translate((u - ox) / scale, (v - oy) / scale + 3);
+      const l = r * 0.36;
+      vinco(
+        c,
+        "M" + -l + " 1 Q0 -3 " + l + " 1",
+        tipo === "cartoon" ? 3.9 : 3.3,
+        0.76,
+      );
+      c.restore();
+    }
+    c.restore();
+  }
+  if (abs(a) < 0.27 || open < 0.02) return;
+  const [x, y] = h.palma;
+  c.save();
+  c.globalAlpha *= min(1, (abs(a) - 0.27) * 1.8) * min(1, open * 1.3);
+  c.save();
+  c.translate((a > 0 ? 1 : -1) * h.palma[2] * sin(yaw), 0);
+  c.scale((a * x) / 42, y / 91);
+  if (a > 0) {
+    if (tipo === "bebe")
+      vinco(c, "M29 -56 Q14 -51 15 -36 M-22 -17 Q0 -10 21 -16", 4.5, 0.61);
+    if (tipo === "forte")
+      vinco(
+        c,
+        "M43 -66 Q21 -63 13 -31 M-41 -79 Q-24 -76 -8 -67 M-21 -51 L-7 -44 M-20 -19 Q-4 -14 11 -17",
+        4.2,
+        0.78,
+      );
+    if (tipo === "idosa")
+      vinco(
+        c,
+        "M33 -76 C10 -66 16 -41 1 -32 M24 -75 Q12 -68 10 -59 M-38 -85 Q-21 -86 -3 -75 M-34 -67 Q-7 -72 2 -52 M-12 -34 L-15 -42 M-22 -17 Q-9 -13 10 -14 M-16 -10 Q-1 -8 6 -9",
+        3,
+        0.77,
+      );
+    if (tipo === "cartoon") vinco(c, "M24 -64 Q6 -55 10 -36", 6, 0.95);
+  } else {
+    if (tipo === "idosa")
+      vinco(
+        c,
+        "M-32 -79 Q-16 -57 -13 -29 M-8 -79 Q-5 -65 -2 -39 M17 -83 L7 -45 M35 -81 Q18 -58 18 -42 M-19 -14 Q-2 -10 14 -14",
+        3,
+        0.58,
+      );
+    if (tipo === "forte")
+      vinco(c, "M-31 -73 L-19 -52 M-9 -77 L-6 -56 M16 -80 L9 -54", 4, 0.55);
+    if (tipo === "bebe")
+      vinco(
+        c,
+        "M-29 -78 L-26 -76 M-7 -86 L-4 -84 M15 -84 L18 -82 M34 -76 L37 -74",
+        5,
+        0.56,
+      );
+  }
+  c.restore();
+  if ((tipo === "idosa" || tipo === "forte") && abs(a) > 0.72) {
+    c.globalAlpha *= min(1, (abs(a) - 0.72) * 4);
+    for (const { path, r } of modelo.dedos) {
+      for (const j of tipo === "idosa" ? [1, 2] : [1]) {
+        const [u, v] = project(path[j]),
+          [b, d] = project(path[j - 1]);
+        c.save();
+        c.translate((u - ox) / scale, (v - oy) / scale);
+        c.rotate(Math.atan2(v - d, u - b) + PI / 2);
+        const l = r * 0.43;
+        vinco(
+          c,
+          "M" + -l + " 0 Q0 2 " + l + " -1",
+          tipo === "idosa" ? 2.65 : 3.4,
+          0.72,
+        );
+        if (tipo === "idosa")
+          vinco(c, "M" + -l * 0.7 + " 5 Q0 6 " + l * 0.66 + " 4", 1.95, 0.65);
+        c.restore();
+      }
+    }
+  }
+  c.restore();
+}
+function variante(c, deg, pose, arm, tipo) {
+  const h = perfil(tipo),
+    modelo = estrutura(tipo, pose);
+  const [w, y, raio, base] = h.palma;
+  start(deg, 1.78, 300, 490);
+  tube([0, 0, 0], [0, -y * 0.56, 0], h.pulso, base);
+  wrist([0, 0, 0], arm, h.pulso, 1 / 0.305);
+  for (let j = -5; j <= 5; j++) {
+    const t = j / 5;
+    tube(
+      [t * base * 0.52, -y * (0.42 + 0.12 * abs(t)), 0],
+      [t * w, -y + abs(t) * 7, 0],
+      raio,
+      raio * (1 - 0.12 * abs(t)),
+    );
+  }
+  for (const { path, canal, r, angle, larguras } of modelo.dedos) {
+    chain(path, larguras, 4 + canal);
+    if (tipo === "idosa" || tipo === "forte") {
+      dot(path[1], r * h.junta, 4 + canal);
+      dot(path[2], r * h.junta * 0.84, 4 + canal);
+    }
+    if (tipo !== "cartoon")
+      unha(path[2], path[3], [0, -sin(angle), -cos(angle)], larguras[3] * 0.97);
+  }
+  // A eminência tenar ganha relevo quando o polegar se opõe aos dedos dobrados.
+  const oposicao = pose[4] * pose[3];
+  if (oposicao > 0) {
+    const pad = h.dedos.at(-1)[4];
+    tube(
+      [w * 0.61, -y * 0.51, 10],
+      [w * 0.74, -y * (0.67 + 0.19 * oposicao), 7 + oposicao * 26],
+      pad * 1.32,
+      pad * 1.31,
+    );
+  }
+  const q = modelo.polegar;
+  chain(q, h.raiosPolegar);
+  if (tipo !== "cartoon")
+    unha(
+      q[2],
+      q[3],
+      blend(
+        blend([0.25, 0.55, -0.8], [0.15, 0.15, 0.95], pose[4]),
+        [0.45, -0.2, 0.86],
+        pose[6],
+      ),
+      h.raiosPolegar[3],
+    );
+  paint(c, h.traco);
+  detalhes(c, tipo, h, modelo, pose);
+  return modelo;
+}
+function apoio(c, tipo, arm) {
+  const h = perfil(tipo),
+    [gap, largura, offset, prox, meio, ponta] = h.apoio;
+  const radius = h.pulso * 0.305;
+  tube([-28, -32, 0], [-12, -30, 0], radius, largura + 1);
+  wrist([-28, -32, 0], arm, radius, 1);
+  const n = h.dedos.length;
+  for (let j = -3; j <= 3; j++) {
+    tube(
+      [-17, -29, j * 2.3],
+      [gap * (n - 1) * 0.34 - abs(j), -26 + offset, j * 3.35],
+      largura,
+      largura * 0.9,
+    );
+  }
+  chain(
+    [
+      [-21, -27, -3],
+      [-25, -17, -11],
+      [-20, -6, -14],
+      [-15, -4, -13],
+    ],
+    [prox + 1, prox, meio, ponta],
+  );
+  for (let i = 0; i < n; i++) {
+    const t = i - (n - 1) / 2,
+      x = t * gap;
+    const z = 23.25 * sqrt(max(0.08, 1 - (x / 23.25) ** 2));
+    const dy =
+      tipo === "bebe" ? 5 : tipo === "idosa" ? -1 : tipo === "cartoon" ? 4 : 2;
+    const y = Math.max(-11.6, -5 - dy - abs(t) * 2.6 - (i === n - 1 ? 1 : 0));
+    const path = [
+      [x * 0.8, -26, 5],
+      [x, -22 + offset, z * 0.81],
+      [x + 1, -14, z + meio * 0.42],
+      [x, y, z + ponta * 0.58],
+    ];
+    chain(path, [prox, prox, meio, ponta], 4 + i);
+    if (tipo === "idosa") dot(path[2], meio * 1.1, 4 + i);
+    if (tipo !== "cartoon") unha(path[2], path[3], [0, 0, 1], ponta);
+  }
+  paint(c, round(h.traco * 1.18));
+  return { dedos: n + 1 };
+}
+ return {free,cane,perfis,perfil,estrutura};
+})();
+// Ângulos em graus. A referência de desvio é o eixo do antebraço projetado.
+Forge.limitesPulso = (() => {
+  const rad = Math.PI / 180;
+  const eixo = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) / rad;
+  const somar = (p, r, g) => [
+    p[0] + r * Math.cos(rad * g),
+    p[1] + r * Math.sin(rad * g),
+  ];
+  const curto = (g) => ((((g + 180) % 360) + 360) % 360) - 180;
+  const limitar = (x, a, b) => Math.min(b, Math.max(a, x));
+  const padrao = Object.freeze({
+    desvio: 18,
+    giroMin: -155,
+    giroMax: 20,
+    giroPorSegundo: 240,
+    desvioPorSegundo: 168,
+  });
+  // Resolve o ciclo inteiro, incluindo a emenda, antes de tocar ou buscar um quadro.
+  function resolver(amostras, fps, perfil = {}, excecoes = []) {
+    const p = { ...padrao, ...perfil },
+      n = amostras.length;
+    if (!n || !(fps > 0) || p.desvio < 0 || p.giroMax < p.giroMin)
+      throw Error("Perfil de pulso inválido");
+    const livre = amostras.map((_, i) =>
+      excecoes.some(
+        (e) =>
+          e.intencional === true &&
+          Number.isInteger(e.inicio) &&
+          Number.isInteger(e.fim) &&
+          i >= e.inicio &&
+          i <= e.fim,
+      ),
+    );
+    function curva(nome, min, max, taxa) {
+      const passo = taxa / fps;
+      if (!Number.isFinite(passo) || passo < 0)
+        throw Error("Velocidade inválida");
+      const pontos = amostras.map((a, i) => {
+        if (!Number.isFinite(a[nome])) throw Error("Ângulo inválido");
+        return livre[i] ? a[nome] : limitar(a[nome], min, max);
+      });
+      // Envelopes de velocidade nos dois sentidos, sem estado de reprodução.
+      const baixo = pontos.slice(),
+        alto = pontos.slice();
+      for (const dir of [1, -1])
+        for (let t = 0; t < 2 * n; t++) {
+          const i = (dir * t + 2 * n) % n,
+            j = (i - dir + n) % n;
+          if (livre[i] || livre[j]) continue;
+          baixo[i] = Math.min(baixo[i], baixo[j] + passo);
+          alto[i] = Math.max(alto[i], alto[j] - passo);
+        }
+      return pontos.map((_, i) => (baixo[i] + alto[i]) / 2);
+    }
+    const giro = curva("giro", p.giroMin, p.giroMax, p.giroPorSegundo);
+    const desvio = curva("desvio", -p.desvio, p.desvio, p.desvioPorSegundo);
+    return amostras.map((a, i) => ({
+      giro: giro[i],
+      desvio: desvio[i],
+      intencional: livre[i],
+    }));
+  }
+  return { padrao, resolver, eixo, somar, curto };
+})();
+Forge.atoMaos = (() => {
+  const { sin, cos, atan2, hypot, PI, abs, min, max } = Math, R = PI / 180;
+  const N = "#2b5a74", N2 = "#214759", B = "#d55233", B2 = "#b43f26", Y = "#ffca49", W = "#fffdf4",
+    S = "#f7cbb2", S2 = "#f0a987", K = "#4b2c2e", H = "#4b2c2e", H2 = "#7a4a45", T = "#ef7a72", SH = "#dbdfcd";
+  let c;
+  const g = (x, y, r, sx, sy, fn) => { c.save(); c.translate(x, y); c.rotate(r); c.scale(sx, sy); fn(); c.restore(); };
+  const d = (p, f, w, k = K) => { const a = p instanceof Path2D ? p : new Path2D(p); if (f) { c.fillStyle = f; c.fill(a); } if (w) { c.strokeStyle = k; c.lineWidth = w; c.stroke(a); } };
+  const o = (x, y, a, b, f, r = 0) => { c.beginPath(); c.ellipse(x, y, a, b, r, 0, 7); c.fillStyle = f; c.fill(); };
+  const mix = (a, b, t) => a + (b - a) * t, rot = (x, y, a) => [x * cos(a) - y * sin(a), x * sin(a) + y * cos(a)];
+  function ch(keys, f) { // [quadro, valor, tipo]; tipo 1 = chega rápido, 2 = sai devagar e dispara
+    if (f <= keys[0][0]) return keys[0][1];
+    for (let i = 1; i < keys.length; i++) if (f <= keys[i][0]) {
+      const [a, v] = keys[i - 1], [b, w, e] = keys[i]; let t = (f - a) / (b - a);
+      t = e === 1 ? 1 - (1 - t) ** 3 : e === 2 ? t * t * t : t * t * (3 - 2 * t); return mix(v, w, t); }
+    return keys.at(-1)[1];
+  }
+  const st = (keys, f) => { let v = keys[0][1]; for (const k of keys) if (k[0] <= f) v = k[1]; return v; };
+  // Membro: uma curva só, do ombro ao punho, com a dobra arredondada e largura contínua.
+  function fita(a, m, b, r, k = 0.5, extra = 0) {
+    const p = [mix(m[0], a[0], k), mix(m[1], a[1], k)], q = [mix(m[0], b[0], k), mix(m[1], b[1], k)], pts = [];
+    for (let i = 0; i < 9; i++) pts.push([mix(a[0], p[0], i / 9), mix(a[1], p[1], i / 9), (i / 9) * 0.5 * (1 - k)]);
+    for (let i = 0; i <= 16; i++) { const t = i / 16, u = 1 - t; pts.push([u * u * p[0] + 2 * u * t * m[0] + t * t * q[0], u * u * p[1] + 2 * u * t * m[1] + t * t * q[1], 0.5 * (1 - k) + t * k]); }
+    for (let i = 1; i <= 9; i++) pts.push([mix(q[0], b[0], i / 9), mix(q[1], b[1], i / 9), 0.5 * (1 + k) + (i / 9) * 0.5 * (1 - k)]);
+    if(r[2]===11) {
+      // Terminar a manga dentro do punho branco.
+      const ang=atan2(b[1]-m[1],b[0]-m[0]);
+      while(pts.length>2 && hypot(pts.at(-1)[0]-b[0],pts.at(-1)[1]-b[1])<16)pts.pop();
+      pts.push([b[0]-16*cos(ang),b[1]-16*sin(ang),1]);
+    }
+    const L = [], Q = []; let ang = 0;
+    pts.forEach(([x, y, t], i) => { const u = pts[max(0, i - 1)], v = pts[min(pts.length - 1, i + 1)]; ang = atan2(v[1] - u[1], v[0] - u[0]);
+      const w = (t < 0.5 ? mix(r[0], r[1], t * 2) : mix(r[1], r[2], t * 2 - 1)) + extra; L.push([x - sin(ang) * w, y + cos(ang) * w]); Q.unshift([x + sin(ang) * w, y - cos(ang) * w]); });
+    const z = new Path2D();
+    const pth = new Path2D(); L.concat(Q).forEach((v, i) => (i ? pth.lineTo(...v) : pth.moveTo(...v))); pth.closePath(); z.addPath(pth);
+    const cap = new Path2D(); cap.arc(a[0], a[1], r[0] + extra, 0, 7); return { path: z, cap };
+  }
+  function ik(a, b, l, m, lado) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], D = min(l + m - 0.5, max(abs(l - m) + 1, hypot(dx, dy))), t = atan2(dy, dx) + lado * Math.acos((l * l + D * D - m * m) / (2 * l * D)), t0 = atan2(dy, dx);
+    return [[a[0] + l * cos(t), a[1] + l * sin(t)], [a[0] + D * cos(t0), a[1] + D * sin(t0)]];
+  }
+const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>clamp(x)**2*(3-2*clamp(x))
+  // Coordenadas locais a partir do punho. Valores de flexão de 0 a 1.
+  const manual = [
+    [0,1,1,1,1,1,0,0], [13,1,1,1,1,1,0,0],
+    [20,0,0,0,0,0,0,0], [25,.26,.18,.1,.03,0,0,.14],
+    [29,1,.86,.62,.33,0,0,1],[40,1,.86,.62,.33,0,0,1],
+    [43,.05,.02,0,0,0,.18,0],[49,.25,.16,.09,.04,.04,.14,0],
+    [62,0,0,0,0,0,0,0],[70,.35,.24,.13,.005,0,0,0],[78,.02,.01,0,0,0,0,0],[82,.12,.08,.04,0,.03,0,0],
+    [87,0,0,0,0,0,.12,0],[94,1,.86,.62,.33,0,0,1],
+    [103,1,.86,.62,.33,0,0,1],[108,1,1,0,0,1,1,0],
+    [124,1,1,0,0,1,1,0],[134,0,0,0,0,0,0,0],
+    [141,1,1,1,1,1,0,0],[144,1,1,1,1,1,0,0]
+  ]
+  function gesto(f){
+    const n=manual.findIndex(row=>row[0]>f)
+    const l=manual[n-1],r=manual[n]
+    return l.slice(1).map((v,j)=>{
+      const dt=r[0]-l[0],delay=(j<4?(r[j+1]>v?j:3-j):0)*.17
+      return v+(r[j+1]-v)*ease((f-l[0]-delay)/(dt-delay))
+    })
+  }
+  // Punho recuado no eixo do antebraço. A extremidade da manga encontra a mão.
+  function punhoCam(p,a){
+    g(p[0],p[1],a,1,1,()=>{
+      d("M-24 -13 Q-17 -15 -11 -13 Q-8 0 -11 13 Q-17 15 -24 13 Q-21 0 -24 -13Z",W,1.9);
+    });
+  }
+
+  // ---------------- atuação, 144 quadros
+  const F = 144;
+  const A = {
+    alt: [[0, 0], [10, 5], [20, 0], [32, 34], [37, 34], [42, -12, 1], [49, 5], [56, 0], [83, 0], [86, 40, 1], [90, -6], [94, 4], [98, 12], [103, -8, 1], [109, 2], [126, 2], [136, 4], [F, 0]],
+    amassa: [[0, 1], [20, 1], [33, 0.94], [37, 0.93], [41, 1.08, 1], [47, 0.98], [53, 1], [83, 1.01], [86, 0.84, 1], [89, 1.06], [92, 0.98], [96, 1], [100, 0.97], [103, 1.04], [108, 1], [F, 1]],
+    hx: [[0, 12], [10, 8], [20, 13], [34, -2], [42, -8], [56, 8], [66, 14], [82, 10], [86, 0], [100, -8], [106, 10], [122, 12], [F, 12]],
+    tronco: [[0, -5], [10, -3], [20, -5], [34, 7], [42, -9, 1], [54, -5], [64, -8], [82, -6], [85, 2], [98, 3], [105, -9], [122, -8], [F, -5]],
+    cab: [[0, 5], [9, -3], [18, 5], [26, -6], [35, -13], [42, -8], [52, -10], [63, 9, 1], [80, 7], [84, 0], [89, -5], [97, -11], [104, 8, 1], [122, 9], [134, 3], [F, 5]],
+    cy: [[0, 0], [20, 0], [35, 6], [42, -8], [50, 0], [83, 0], [86, 20, 1], [90, -9], [94, 0], [F, 0]],
+    giro: [[0, 0.1], [22, 0.1], [32, -0.55], [50, -0.35], [57, 0, 1], [82, 0.05], [98, -0.4], [104, 0.12], [F, 0.1]],
+    pitch: [[0, 0], [24, 0], [33, -0.25], [42, -0.75, 1], [52, -0.8], [58, 0.12, 1], [82, 0], [85, 0.35], [92, 0.1], [104, -0.05], [F, 0]],
+    chy: [[0, 0], [41, 0], [83, 30], [85, 92], [88, 80], [92, 88], [97, 87], [102, -12, 1], [107, 5], [112, 0], [F, 0]],
+    cha: [[0, -9], [28, -9], [36, -7], [41, -13], [84, 0], [90, 3], [97, 0], [102, -20, 1], [108, -7], [113, -11], [128, -10], [F, -9]],
+    chs: [[0, 1], [83, 1], [85, 0.82, 1], [89, 1.08], [93, 0.98], [98, 1], [102, 1.05], [108, 1], [F, 1]],
+    mx: [[0, -52], [10, -54], [19, -54], [24, -296, 1], [30, -215], [45, -205, 1], [54, -196], [63, -232, 1], [70, -226], [82, -228], [86, -205], [91, -214], [104, -150], [110, -236, 1], [115, -226], [124, -236], [131, -300], [137, -56], [F, -52]],
+    my: [[0, -238], [10, -231], [19, -230], [24, -330, 1], [30, -480], [45, -560, 1], [54, -520], [63, -372, 1], [70, -362], [82, -366], [86, -318], [91, -440], [104, -545], [110, -500, 1], [115, -488], [124, -496], [131, -330], [137, -232], [F, -238]],
+    aba: [[0, 0], [24, 0], [29, 1], [40, 1], [43, 0], [90, 0], [95, 1], [103, 1], [107, 0], [F, 0]],
+    ma: [[0, 40], [19, 38], [24, 178, 1], [29, 294], [31, 298], [40, 294], [46, 262], [54, 256], [63, 192, 1], [82, 194], [86, 174], [91, 250], [95, 296], [97, 300], [103, 294], [109, 236, 1], [115, 248], [124, 244], [131, 178], [137, 40], [F, 40]],
+    apoio: [[0,-12],[17,-14],[32,9],[44,29],[53,23],[66,4],[80,-16],[87,-22],[101,18],[110,24],[124,13],[138,-9],[144,-12]],
+    pulso: [[0,-151],[17,-151],[23,-89],[29,-30],[40,-30],[48,0],[82,0],[96,-30],[103,-30],[113,3],[121,1],[130,-78],[137,-151],[144,-151]],
+    beng: [[0,9],[20,9],[34,4],[42,4],[56,8],[66,10],[82,10],[86,9],[98,4],[106,10],[122,10],[F,9]],
+    se: [[0, 0], [5, -12], [10, 0], [16, 0], [34, 5], [42, -22], [54, -20], [60, -20], [82, -20], [86, 4], [101, 0], [105, -7, 1], [126, -7], [136, 0], [F, 0]],
+    sd: [[0, 0], [8, 0], [13, -12], [18, 0], [34, 5], [42, -22], [54, -20], [60, 3], [82, 3], [86, 4], [101, 0], [105, 7, 1], [126, 7], [136, 0], [F, 0]],
+    bw: [[0, 60], [30, 62], [39, 58], [43, 21, 1], [55, 21], [60, 46], [82, 46], [85, 50, 1], [98, 50], [104, 70, 1], [124, 68], [F, 60]],
+    bh: [[0, 34], [10, 40], [20, 34], [34, 30], [39, 34], [43, 46, 1], [55, 42], [60, 5], [82, 5], [85, 21, 1], [98, 20], [104, 54, 1], [112, 48], [124, 48], [F, 34]],
+    bc: [[0, 17], [36, 16], [43, -4, 1], [55, -4], [60, 15], [82, 15], [85, 0, 1], [98, 0], [104, 22, 1], [124, 20], [F, 17]],
+    pe: [[0, 0], [3, 13], [6, 0], [12, 0], [15, 13], [18, 0], [58, 0], [62, 12], [66, 0], [70, 12], [74, 0], [130, 0], [135, 13], [138, 0], [F, 0]],
+  };
+  const E = {
+    mao: [[0, "punho"], [23, "aberta"], [27, "pinca"], [42, "aberta"], [88, "pinca"], [105, "dois"], [128, "aberta"], [134, "punho"]],
+    olho: [[0, "ponto"], [24, "lado"], [42, "cima"], [57, "fecha"], [59, "esperto"], [84, "fecha"], [98, "lado"], [105, "pisca"], [127, "ponto"]],
+    dentes: [[0, 0], [85, 1], [98, 0]],
+  };
+  const VOO = [41, 84, 820];
+  // Partes soltas: mola amortecida que persegue o corpo.
+  function mola(alvo, k, amort) { let x = alvo(0), v = 0; const out = []; for (let i = 0; i < F * 3; i++) { v += (alvo(i % F) - x) * k; v *= amort; x += v; if (i >= 2 * F) out.push(x); } return out; }
+  const M = {
+    topete: mola((f) => ch(A.cab, f) * 0.6 + ch(A.alt, f) * -0.5, 0.2, 0.74),
+    big: mola((f) => ch(A.cy, f) * -1 + ch(A.alt, f) * -0.55, 0.28, 0.7),
+    aba: mola((f) => ch(A.tronco, f) * 1.6 + ch(A.alt, f) * 0.7, 0.12, 0.8),
+  };
+  const rapido = (f) => (f >= 36 && f < 48) || (f >= 76 && f < 94) || (f >= 98 && f < 112) || (f >= 18 && f < 31) || (f >= 126 && f < 139);
+  const tempo = f => f; // cadência em dois, e em um nas ações rápidas
+
+  function boca(q, f) {
+    const w = ch(A.bw, f), h = ch(A.bh, f), k = ch(A.bc, f), grit = st(E.dentes, f), x = q.x + 4, y = q.y + 44;
+    g(x, y, -0.05, 1, 1, () => {
+      if (h < 8) { d(`M${-w * 0.8} 6Q${w * 0.15} ${k * 1.7 + 16} ${w * 1.15} ${-k * 0.5}`, null, 6); d(`M${w * 1.15 - 5} ${-k * 0.5 - 8}q11 5 8 15`, null, 4.5); return; }
+      const p = new Path2D(`M${-w} ${-k * 0.55}Q0 ${k * 0.9} ${w} ${-k * 0.8}C${w * 1.12} ${h * 0.45} ${w * 0.5} ${h + k * 0.5} ${w * 0.02} ${h + k * 0.5}C${-w * 0.6} ${h + k * 0.5} ${-w * 1.1} ${h * 0.45} ${-w} ${-k * 0.55}Z`);
+      d(p, K); c.save(); c.clip(p);
+      if (grit) { d(p, W); d(`M${-w} ${h * 0.5}H${w}M${-w * 0.5} -9V${h + 9}M0 -9V${h + 9}M${w * 0.5} -9V${h + 9}`, null, 3); }
+      else { o(w * 0.1, h + k * 0.5, w * 0.52, h * 0.42, T); if (k > 5) d(`M${-w - 5} ${-k * 0.55 - 9}Q0 ${k * 0.9 - 6} ${w + 5} ${-k * 0.8 - 9}L${w} ${h * 0.06}Q0 ${h * 0.3 + k * 0.85} ${-w} ${h * 0.12}Z`, W); }
+      c.restore(); if (grit) d(p, null, 3.5);
+    });
+  }
+  function olhos(q, f) {
+    const m = st(E.olho, f), a = [q.x - 36 + q.g * 5, q.y - 47], b = [q.x + 36 + q.g * 2, q.y - 50];
+    const arco = (p, s = 1) => d(`M${p[0] - 15} ${p[1] + 5}q15 ${-19 * s} 30 0`, null, 5.5);
+    if (m === "fecha") { arco(a); arco(b); }
+    else if (m === "cima" || m === "lado") for (const p of [a, b]) { o(p[0], p[1] - 3, 19, 24, W); o(p[0] + (m === "cima" ? -4 : -8), p[1] + (m === "cima" ? -15 : -10), 7.5, 9.5, K); }
+    else if (m === "esperto") for (const p of [a, b]) { o(p[0] + 2, p[1] + 2, 8.8, 10, K); d(`M${p[0] - 17} ${p[1] - 6}q17 -7 35 1`, null, 5.5); o(p[0] + 4, p[1] - 1, 2.2, 2.8, W); }
+    else { o(a[0], a[1], 9.2, 14.5, K); o(a[0] + 2.5, a[1] - 5, 2.9, 3.9, W);
+      if (m === "pisca") d(`M${b[0] - 13} ${b[1] - 7}Q${b[0] + 4} ${b[1] + 1} ${b[0] + 21} ${b[1] - 5}M${b[0] - 13} ${b[1] - 7}Q${b[0] + 1} ${b[1] + 8} ${b[0] + 17} ${b[1] + 8}`, null, 5);
+      else { o(b[0], b[1], 9.2, 14.5, K); o(b[0] + 2.5, b[1] - 5, 2.9, 3.9, W); } }
+    const se = ch(A.se, f), sd = ch(A.sd, f);
+    g(a[0], a[1] - 32 + se, -0.12 - (se < -5 ? 0.1 : 0), 1, 1, () => d("M-24 6C-14 -10 8 -13 23 -4C26 1 21 5 16 3C2 -2 -8 2 -19 12C-24 13 -27 10 -24 6Z", H));
+    g(b[0] + 2, b[1] - 32 + sd, 0.06 + (sd > 2 ? 0.16 : 0), 1, 1, () => d("M-21 -3C-8 -13 13 -10 24 5C27 10 23 13 18 11C8 1 -4 -2 -16 4C-22 5 -25 0 -21 -3Z", H));
+  }
+  function chapeu(cv) { // cv: curvatura da aba conforme a inclinação da cabeça
+    d(`M-74 -4C-70 -48 -78 -92 -88 -124C-52 -142 46 -146 86 -128C78 -92 74 -48 76 -4Q0 ${20 * cv} -74 -4Z`, N);
+    d(`M-75 -36Q0 ${-36 + 25 * cv} 75 -38L76 -4Q0 ${20 * cv} -74 -4Z`, B);
+    d("M-62 -112Q-54 -78 -56 -50", null, 6, "#5f8ea3");
+    d(`M-134 -18C-118 -27 -96 -10 -74 -4Q0 ${20 * cv} 76 -4C98 -12 122 -30 138 -20C146 -4 78 ${24 * cv + 4} 2 ${25 * cv + 4}C-76 ${24 * cv + 4} -146 0 -134 -18Z`, N2);
+  }
+  function cabeca(f, livre) {
+    const gi = ch(A.giro, f), pi = ch(A.pitch, f), q = { x: 30 + gi * 34, y: 14 + pi * 26, g: gi };
+    d("M-142 -30C-148 -130 -78 -160 4 -160C94 -160 138 -112 141 -44C143 -4 152 34 143 74C131 126 84 160 30 162C-32 164 -86 138 -113 88C-132 52 -140 14 -142 -30Z", S);
+    // cabelo atrás, costeleta e orelha
+    const ex = -96 + gi * 14, ey = 12 - pi * 18;
+    d(`M-150 -20C-158 -112 -92 -170 2 -168C74 -168 118 -140 136 -80C112 -112 66 -108 34 -112C-22 -112 -70 -96 -82 -48C-86 -28 -84 -6 -92 ${10 - pi * 10}C-98 26 -112 30 -120 22L-126 52C-142 32 -148 4 -150 -20Z`, H);
+    g(ex, ey, 0, 1, 1, () => { d("M10 -25C-8 -42 -35 -22 -27 6C-21 30 0 37 13 24L44 30L44 -22Z", S); d("M10 -25C-8 -42 -35 -22 -27 6C-21 30 0 37 13 24", null, 3.4); d("M4 -12C-8 -20 -18 -8 -12 4M-4 14Q2 4 -6 -2", null, 2.8); });
+    o(q.x - 84, q.y + 14, 20, 11, S2, -0.1); o(q.x + 84 - gi * 10, q.y + 6, 14, 9, S2, -0.15);
+    d(`M${q.x - 4} ${140 + pi * 6}q8 5 15 -2`, null, 3);
+    olhos(q, f); boca(q, f);
+    // bigode: duas pontas elásticas em uma só forma
+    const u = M.big[f] * 0.55, bx = q.x + 6, by = q.y + 27;
+    g(bx, by, -0.05, 1, 1, () => d(`M0 -8C-18 -20 -42 -12 -60 ${2 - u * 0.4}C-76 ${13 - u} -96 ${8 - u} -92 ${-9 - u}C-89 ${-23 - u} -72 ${-19 - u} -76 ${-9 - u}C-98 ${-34 - u} -114 ${4 - u} -94 ${17 - u}C-72 ${30 - u * 0.6} -28 24 2 8C30 22 70 ${25 - u * 0.6} 88 ${11 - u}C106 ${-4 - u} 90 ${-37 - u} 70 ${-14 - u}C68 ${-24 - u} 86 ${-25 - u} 86 ${-10 - u}C86 ${5 - u} 68 ${9 - u} 54 ${-1 - u * 0.4}C38 -14 16 -20 0 -8Z`, H));
+    // nariz de traço aberto
+    d(`M${q.x - 6} ${q.y - 20}C${q.x + 6} ${q.y - 37} ${q.x + 47} ${q.y - 29} ${q.x + 45} ${q.y - 1}C${q.x + 43} ${q.y + 29} ${q.x - 5} ${q.y + 31} ${q.x - 12} ${q.y + 5}`, S, 3.6);
+    if (livre) { const t = M.topete[f] * R * 1.5; g(-6, -126, t, 1, 1, () => {
+      o(100, -32, 34, 24, H);
+      d("M-108 34C-146 -14 -112 -66 -52 -78C4 -112 104 -112 138 -70C168 -32 146 14 108 14C82 13 76 -14 95 -22C114 -29 111 -47 91 -46C58 -43 62 8 18 16C-30 8 -66 14 -108 34Z", H);
+      d("M-84 -20C-62 -52 -22 -64 24 -68M-50 -8C-34 -28 -8 -40 20 -44M52 -84C84 -88 116 -76 122 -50", null, 4, H2); }); }
+    return q;
+  }
+  function voo(f) { const [a, b, h] = VOO; if (f <= a || f >= b) return null; const u = (f - a) / (b - a); return { y: -h * 4 * u * (1 - u), u }; }
+
+const { resolver, eixo, somar, curto } = Forge.limitesPulso;
+const apoioPerfil = {
+  desvio: 25,
+  giroMin: -28,
+  giroMax: 32,
+  giroPorSegundo: 110,
+  desvioPorSegundo: 144,
+};
+// Ângulos do braço e antebraço na projeção. Estender antes de trocar o lado da dobra.
+function dirigir(s, f, alcance) {
+  const { omb } = s;
+  let inferior = eixo(s.cot, s.pun),
+    flex = curto(s.ma / R - inferior);
+  let ombro, braco;
+  if ((f >= 15 && f <= 29) || (f >= 123 && f <= 140)) {
+    const entrada = f <= 29,
+      a = entrada ? 15 : 123,
+      b = entrada ? 29 : 140;
+    const antes = poseBase(a, alcance),
+      depois = poseBase(b, alcance);
+    const u = (f - a) / (b - a),
+      t = u * u * (3 - 2 * u);
+    const ang = (q) => eixo(q.omb, q.cot),
+      ante = (q) => eixo(q.cot, q.pun);
+    const angAntes = ang(antes),
+      angDepois = ang(depois);
+    const abertura = (q) => curto(q.ma / R - ante(q));
+    ombro = angAntes + curto(angDepois - angAntes) * t - 11 * sin(PI * u) ** 2;
+    braco = mix(
+      ante(antes) + (entrada ? 0 : 360),
+      ante(depois) + (entrada ? 360 : 0),
+      t * 0.55 + u * 0.45,
+    );
+    flex =
+      mix(abertura(antes), abertura(depois), t) +
+      (entrada ? -4 : 4) * sin(2 * PI * u);
+  } else if (f >= 40 && f <= 95) {
+    // O ombro sustenta o gesto. O antebraço conduz e a mão termina o arco.
+    const a = poseBase(40, alcance),
+      b = poseBase(95, alcance);
+    ombro = ch(
+      [
+        [40, 180 + curto(eixo(a.omb, a.cot) - 180)],
+        [44, 211],
+        [50, 192],
+        [58, 180],
+        [66, 184],
+        [75, 180],
+        [81, 167],
+        [86, 153],
+        [91, 169],
+        [95, 180 + curto(eixo(b.omb, b.cot) - 180)],
+      ],
+      f,
+    );
+    braco = ch(
+      [
+        [40, eixo(a.cot, a.pun)],
+        [45, -105],
+        [50, -105],
+        [80, -103],
+        [86, -122],
+        [91, -97],
+        [95, eixo(b.cot, b.pun)],
+      ],
+      f,
+    );
+    const onda = (g) => Math.sin(((g - 49) * PI) / 8);
+    const forca = ch(
+      [
+        [44, 0],
+        [51, 1],
+        [76, 1],
+        [84, 0],
+      ],
+      f,
+    );
+    braco += 11 * onda(f) * forca;
+    flex =
+      ch(
+        [
+          [40, curto(a.ma / R - eixo(a.cot, a.pun))],
+          [44, 12],
+          [49, 5],
+          [80, 5],
+          [86, -6],
+          [91, -9],
+          [95, curto(b.ma / R - eixo(b.cot, b.pun))],
+        ],
+        f,
+      ) +
+      13 * onda(f - 0.9) * forca;
+  } else if (f > 103 && f < 112) {
+    const a = poseBase(103, alcance),
+      b = poseBase(112, alcance),
+      t = ch(
+        [
+          [103, 0],
+          [112, 1],
+        ],
+        f,
+      );
+    ombro =
+      eixo(a.omb, a.cot) + curto(eixo(b.omb, b.cot) - eixo(a.omb, a.cot)) * t;
+    braco = mix(eixo(a.cot, a.pun), eixo(b.cot, b.pun), t);
+    flex = mix(
+      curto(a.ma / R - eixo(a.cot, a.pun)),
+      curto(b.ma / R - eixo(b.cot, b.pun)),
+      t,
+    );
+  }
+  if (ombro !== undefined) {
+    s.cot = somar(omb, 126, ombro);
+    s.pun = somar(s.cot, 122, braco);
+    s.alvo = s.pun.slice();
+  }
+  return { desvio: flex, giro: ch(A.pulso, f) };
+}
+function preparar(p = {}) {
+  const alcance = Forge.hands3D.perfil(p.modeloMao)?.alcance ?? 40;
+  const dados = Array.from({ length: F }, (_, f) => {
+    const s = poseBase(f, alcance),
+      direita = dirigir(s, f, alcance);
+    const esquerda = {
+      desvio: curto(eixo(s.cotL, s.punL) + s.ba / R - 90),
+      giro: s.leftYaw,
+    };
+    return { s, direita, esquerda };
+  });
+  const fps = p.fps || 24,
+    livre = p.exagerosPulso || {};
+  const dir = resolver(
+    dados.map((q) => q.direita),
+    fps,
+    {},
+    livre.direita,
+  );
+  const esq = resolver(
+    dados.map((q) => q.esquerda),
+    fps,
+    apoioPerfil,
+    livre.esquerda,
+  );
+  return dados.map(({ s }, i) => {
+    s.alcance = alcance;
+    s.rightYaw = dir[i].giro;
+    s.ma = (eixo(s.cot, s.pun) + dir[i].desvio) * R;
+    s.leftYaw = esq[i].giro;
+    const reach = 28 * cos(s.leftYaw * R);
+    const delta = rot(-reach, -32, -s.ba);
+    s.punL = s.topo.map((v, k) => v + delta[k]);
+    s.cotL = somar(s.punL, -96, 90 - s.ba / R + esq[i].desvio);
+    s.tchau = i >= 49 && i <= 81;
+    s.limites = { direita: dir[i], esquerda: esq[i] };
+    return s;
+  });
+}
+const caches = new Map();
+function corpo(f, p = {}) {
+  const id = JSON.stringify([p.fps || 24, p.exagerosPulso, A]);
+  const tipo = p.modeloMao || "original";
+  if (caches.get(tipo)?.id !== id) caches.set(tipo, { id, poses: preparar(p) });
+  return { ...caches.get(tipo).poses[((f % F) + F) % F] };
+}
+  function poseBase(f,alcance=40) { // esqueleto do quadro; também serve ao verificador
+    const alt = ch(A.alt, f), hip = [ch(A.hx, f), -232 + alt], tr = ch(A.tronco, f) * R;
+    const at = (x, y) => { const v = rot(x, y, tr); return [hip[0] + v[0], hip[1] + v[1]]; };
+    const omb = at(-42, -112), ombL = at(38, -110), ca = ch(A.cab, f) * R;
+    const pesc = at(2, -140), cen = [pesc[0], pesc[1] - 117 + 0.6 * ch(A.cy, f)];
+    const hc = 0.672, v = voo(f), hat = { x: -6, y: -112 + ch(A.chy, f), a: ch(A.cha, f) * R, s: ch(A.chs, f) };
+    // ponto da aba que a mão segura
+    let [bx, by] = rot(-137 / hat.s, 2, hat.a); [bx, by] = rot((bx + hat.x) * hc, (by + hat.y) * hc, ca); bx += cen[0]; by += cen[1];
+    const ma = ch(A.ma, f) * R, k = ch(A.aba, f), grip = [bx - alcance * cos(ma), by - alcance * sin(ma)];
+    const alvo = [mix(ch(A.mx, f), grip[0], k), mix(ch(A.my, f), grip[1], k)];
+    const [cot, pun] = ik(omb, alvo, 126, 122, f < 24 || f > 131 ? 1 : -1);
+    // bengala apoiada sempre no mesmo ponto
+    const ba = ch(A.beng, f) * R, ponta = [186, 0], topo = [ponta[0] - 236 * sin(ba), -236 * cos(ba)];
+    const leftYaw=ch(A.apoio,f),reach=28*cos(leftYaw*R);
+    const [cotL, punL] = ik(ombL, [topo[0]-reach*cos(ba)-32*sin(ba),topo[1]+reach*sin(ba)-32*cos(ba)], 100, 96, -1);
+    const pes = [[-62, -22], [62, -22]], q = [at(-17, 4), at(19, 4)];
+    const pernas = pes.map((p, i) => ({ a: q[i], pts: ik(q[i], p, 112, 108, i ? -1 : 1) }));
+    return { leftYaw, hip, tr, omb, ombL, cen, ca, hc, hat, v, ma, cot, pun, cotL, punL, topo, ponta, ba, pes, pernas, alvo, k, brim: [bx, by] };
+  }
+  function perna(z, pe, cor, i, tap) {
+    d(fita(z.a, z.pts[0], z.pts[1], [21, 15, 11], 0.55).path, cor);
+    g(pe[0], 0, 0, i ? 1 : -1, 1, () => { c.translate(-12, 0); c.rotate(-tap * R); c.translate(12, 0);
+      d("M-13 -31Q0 -36 14 -31L17 -14Q0 -8 -15 -14Z", W);
+      d("M-15 -17C-4 -11 8 -12 17 -18C26 -10 46 -14 56 -4C60 0 58 2 53 2H-13C-20 -2 -19 -11 -15 -17Z", i ? "#3a2325" : K); });
+  }
+  function draw(ctx, p, f0) {
+    c = ctx; const f = tempo(((f0 % F) + F) % F); c.resetTransform(); c.scale(p.quality||1,p.quality||1); c.lineCap = c.lineJoin = "round";
+    c.fillStyle = p.background; c.fillRect(0, 0, p.width, p.height);
+    const tipo=p.modeloMao||'original',s = corpo(f,p), e = p.scale || 1.2, z = ch(A.amassa, f);
+    c.translate(p.width / 2 + 8, p.ground); c.scale(e, e);
+    o(18, 2, 186 - ch(A.alt, f) * -0.5, 19, SH);
+    c.save(); c.scale(1 / z, z);
+    const view=c.getTransform();
+    const project=([x,y])=>[view.a*x+view.c*y+view.e,view.b*x+view.d*y+view.f];
+    s.support=project(s.topo); s.focus=project(s.pun); s.caneWrist=project(s.punL); s.brimView=project(s.brim);
+    s.pontos={mão:s.focus,cabeça:project(s.cen),bengala:project(s.ponta),pé:project([s.pes[1][0],s.pes[1][1]+22])};
+    s.chains=[[s.omb,s.cot,s.pun],[s.ombL,s.cotL,s.punL],...s.pernas.map(q=>[q.a,...q.pts])].map(q=>q.map(project));
+    // braço distante e bengala
+    d(fita(s.ombL, s.cotL, s.punL, [17, 14, 11], 0.55).path, B2);
+
+    // A palma repousa na curva dourada. O polegar fica atrás do pomo.
+    g(s.ponta[0],s.ponta[1],-s.ba,1,1,()=>{
+      c.translate(0,-236);
+      d("M0 236V-5",null,8,K); d("M0 235V222",null,9,Y);
+      d("M-6 3H6V14Q0 17 -6 14Z",Y,2);
+      Forge.hands3D.cane(c,s.leftYaw,atan2(s.punL[1]-s.cotL[1],s.punL[0]-s.cotL[0])+s.ba,tipo);
+      d("M-8 10H8",null,1.7,W);
+    });
+    punhoCam(s.punL,atan2(s.punL[1]-s.cotL[1],s.punL[0]-s.cotL[0]));
+    // abas do fraque, com atraso
+    const ab = (M.aba[f] - 0) * R * 1.2;
+    g(s.hip[0], s.hip[1] - 6, s.tr * 0.5 + ab, 1, 1, () => d("M-38 -20C-62 34 -66 84 -78 128C-60 124 -44 116 -36 104C-32 114 -22 122 -10 122C2 82 14 40 34 -10Z", B2));
+    perna(s.pernas[1], s.pes[1], N2, 1, ch(A.pe, f)); perna(s.pernas[0], s.pes[0], N, 0, 0);
+    // tronco
+    g(s.hip[0], s.hip[1], s.tr, 1, 1, () => {
+      d("M-38 -8Q0 -16 41 -8C44 10 42 24 30 28Q4 34 -24 26C-38 20 -40 6 -38 -8Z", N);
+      const t = new Path2D("M-28 -146C-54 -142 -66 -122 -58 -98C-48 -66 -44 -38 -46 6Q-22 14 0 0Q24 12 46 2C42 -36 46 -66 55 -96C62 -122 50 -142 26 -146Z");
+      d(t, B); c.save(); c.clip(t);
+      d("M-24 -150L6 4L36 -150Z", W); d("M-12 8C-14 -40 -8 -66 6 -84C20 -66 26 -40 26 8Z", Y);
+      d("M-30 -150C-40 -118 -28 -70 4 -8C-6 -60 -12 -104 -10 -150ZM42 -150C52 -118 42 -70 12 -8C20 -60 26 -104 24 -150Z", N); c.restore();
+      for (const y of [-50, -30]) o(7, y, 3.6, 3.6, K);
+      d("M-13 -186L-14 -128Q6 -116 25 -128L23 -186Z", S2);
+    });
+    // braço próximo: superfície única que nasce do paletó
+    const br = fita(s.omb, s.cot, s.pun, [19, 14, 11], 0.55); d(br.cap, B); d(br.path, B);
+    const u1 = atan2(s.cot[1] - s.omb[1], s.cot[0] - s.omb[0]), u2 = atan2(s.pun[1] - s.cot[1], s.pun[0] - s.cot[0]);
+    // gravata borboleta
+    const gv = [s.hip[0] + rot(8, -124, s.tr)[0], s.hip[1] + rot(8, -124, s.tr)[1]];
+    g(gv[0], gv[1] + 5, s.tr + M.big[f] * 0.005, 1, 1, () => { d("M0 0C-14 -20 -34 -24 -42 -17C-48 -4 -46 12 -40 20C-30 22 -14 14 0 0C14 -20 34 -24 42 -17C48 -4 46 12 40 20C30 22 14 14 0 0Z", N2); o(0, 1, 9, 11, N); });
+    // cabeça
+    g(s.cen[0], s.cen[1], s.ca, s.hc, s.hc, () => {
+      c.save();
+      if (!s.v) { // dentro da cartola o cabelo não aparece acima da aba
+        const m = c.getTransform(); c.translate(s.hat.x, s.hat.y); c.rotate(s.hat.a); c.beginPath(); c.rect(-400, -8, 800, 900); c.setTransform(m); c.clip(); }
+      cabeca(f, f > 40 && f < 84); c.restore(); if (!s.v) g(s.hat.x, s.hat.y, s.hat.a, 1.14 / s.hat.s, 1.1 * s.hat.s, () => chapeu(1 + ch(A.pitch, f) * 0.8)); });
+    const pose=gesto(f);
+    if(f>=46 && f<=83){
+      const relax=.5+.5*cos((f-50)*PI/8);
+      const peso=ch([[45,0],[49,1],[81,1],[84,0]],f);
+      for(let j=0;j<5;j++)pose[j]=mix(pose[j],(.025+.052*relax)*(1-.17*j),peso);
+    }
+    s.pose=pose;s.modeloMao=tipo;
+
+    g(s.pun[0],s.pun[1],s.ma+PI/2,.305,.305,()=>Forge.hands3D.free(c,s.rightYaw,pose,u2-s.ma-PI/2,tipo));
+    punhoCam(s.pun, u2);
+    c.restore();
+    if (s.v) { // cartola no ar: esticada na velocidade, com cópias de rastro
+      const alvo = rot(s.hat.x * s.hc, -116 * s.hc, 0), vel = abs(1 - 2 * s.v.u);
+      const X = mix(-26, corpo(84).cen[0] + alvo[0], s.v.u), Y0 = (s.v.u < 0.5 ? corpo(41).cen[1] : corpo(84).cen[1] - 16) + alvo[1];
+      const st1 = 1 + 0.22 * vel ** 3, dir = s.v.u < 0.5 ? 1 : -1;
+      for (const [k, a] of vel > 0.68 && f > 43 ? [[2, 0.1], [1, 0.2]] : []) { c.globalAlpha = a; g(X, Y0 + s.v.y + dir * k * 46, 0, 1 / st1, st1, () => { c.scale(1.14 * s.hc, 1.1 * s.hc); chapeu(1); }); }
+      c.globalAlpha = 1;
+      g(X, Y0 + s.v.y, s.v.u < 0.5 ? -0.2 - 9 * s.v.u : 0.12 * (1 - s.v.u) * 2, 1.14 * s.hc / st1, 1.1 * s.hc * st1, () => chapeu(1));
+      if (vel > 0.68 && f > 43) for (const [x, a, l] of [[-150, 0, 100], [-126, 40, 70], [128, 10, 90], [152, 54, 62]]) { const y = Y0 + s.v.y + dir * (70 + a); d(`M${X + x - 3} ${y}L${X + x} ${y + dir * l}L${X + x + 3} ${y}Z`, B); }
+    }
+    const br2 = ch([[0, 0], [106, 0], [110, 1.2, 1], [114, 0.75], [118, 1], [124, 0], [F, 0]], f);
+    if (br2 > 0.01) g(s.cen[0] + 100, s.cen[1] - 50, f * 0.03, br2, br2, () => d("M0 -36C3 -9 9 -3 36 0C9 3 3 9 0 36C-3 9 -9 3 -36 0C-9 -3 -3 -9 0 -36Z", Y));
+    return s;
+  }
+  function audit(p){
+    const avisos=[];
+    if(p.frames!==F)avisos.push({erro:"O aceno tem 144 quadros"});
+    if(p.modeloMao && p.modeloMao!=="original" && !Forge.hands3D.perfil(p.modeloMao))
+      avisos.push({erro:"Perfil de mão desconhecido"});
+    preparar(p).forEach((s,f)=>{
+      if(s.k===1 && hypot(s.brim[0]-s.pun[0]-s.alcance*cos(s.ma),s.brim[1]-s.pun[1]-s.alcance*sin(s.ma))>0.01)
+        avisos.push({f,erro:"Pinça fora da aba"});
+      if(s.tchau && abs(s.rightYaw)>1 && !s.limites.direita.intencional)
+        avisos.push({f,erro:"Palma fora da posição do aceno"});
+      for(const [a,b,tamanho] of [[s.omb,s.cot,126],[s.cot,s.pun,122],[s.ombL,s.cotL,100],[s.cotL,s.punL,96]])
+        if(abs(hypot(a[0]-b[0],a[1]-b[1])-tamanho)>0.01)
+          avisos.push({f,erro:"Segmento do braço fora do comprimento"});
+    });
+    return avisos;
+  }
+  return { draw, corpo, A, F, tempo, preparar, apoioPerfil, audit };
+})();
 /*FIM*/
 </script>
 <script>
@@ -4372,7 +5528,10 @@ function stop(){playing=false;cancelAnimationFrame(raf);$('play').textContent='�
 function load(p,reset=true){
  stop()
  const draw=Forge.load(canvas,p)
+ if(p.adapter==='showman' && !p.ato && p.modeloMao)p.ato='anatomias'
  project=p;render=draw;f=0
+ $('variacoes').hidden=$('tipoBox').hidden=$('lupa').hidden=p.adapter!=='showman'||p.ato!=='anatomias'
+ $('tipoMao').value=p.modeloMao||'original'
  if(reset)historyList=[]
  $('bar').max=p.frames-1;$('repeat').checked=!!p.loop
  $('details').textContent=p.width+' × '+p.height+'　 ·　'+p.fps+' fps　 ·　'+(p.frames/p.fps).toFixed(2)+' s'
@@ -4394,7 +5553,7 @@ function load(p,reset=true){
  $('gait').value=p.style
  for(const k of ['pace','bounce','flex'])$(k).value=p[k]??1
  }
- $('help').textContent=p.adapter==='showman'?'Poses e tempos em avatar/valentino-atos.js. Marque Silhueta e reproduza: a história deve se entender só pela sombra.':p.adapter==='camada'?'Camada extraída do vídeo. Use PNG para preservar a transparência quando background for null.':effects()?'A intensidade ajusta a velocidade do fluxo ou do lançamento. Salve o JSON para reutilizar o efeito.':anatomy()?'Escolha Caminhada • Nina para testar os dez ciclos ou abra uma articulação para ajustar a flexão.':nose()?'Arraste os pontos da perna. A pose se repete a cada 32 quadros.':'Arraste o ponto laranja para girar a peça ou o verde para deslocar o personagem. O giro cria uma chave no quadro atual.'
+ $('help').textContent=p.ato==='anatomias'?'Escolha o modelo em Mãos ou use Anatomias para comparar, girar e flexionar os dedos.':p.adapter==='showman'?'Poses e tempos em avatar/valentino-atos.js. Marque Silhueta e reproduza: a história deve se entender só pela sombra.':p.adapter==='camada'?'Camada extraída do vídeo. Use PNG para preservar a transparência quando background for null.':effects()?'A intensidade ajusta a velocidade do fluxo ou do lançamento. Salve o JSON para reutilizar o efeito.':anatomy()?'Escolha Caminhada • Nina para testar os dez ciclos ou abra uma articulação para ajustar a flexão.':nose()?'Arraste os pontos da perna. A pose se repete a cada 32 quadros.':'Arraste o ponto laranja para girar a peça ou o verde para deslocar o personagem. O giro cria uma chave no quadro atual.'
  options($('actor'),nose()?['Perna F','Perna G']:(p.actors||[]).map(a=>a.id))
  $('ticks').replaceChildren()
  if(p.frames<=400)for(let i=0;i<p.frames;i++){const item=document.createElement('button');item.title='Quadro '+i;item.onclick=()=>seek(i);$('ticks').append(item)}
@@ -4504,8 +5663,304 @@ $('file').onchange=async e=>{const old=project;try{load(JSON.parse(await e.targe
 $('refFile').onchange=e=>{let video=$('ref');video.src=URL.createObjectURL(e.target.files[0]);video.hidden=$('closeRef').hidden=false;$('stage').classList.add('dual');video.onloadedmetadata=()=>seek(f)}
 $('closeRef').onclick=()=>{let v=$('ref');v.pause();URL.revokeObjectURL(v.src);v.removeAttribute('src');v.hidden=$('closeRef').hidden=true;$('stage').classList.remove('dual');$('refFile').value=''}
 document.onkeydown=e=>{if(['INPUT','SELECT','BUTTON'].includes(e.target.tagName))return;let id={ArrowRight:'next',ArrowLeft:'prev',' ':'play'}[e.key];if(id){e.preventDefault();$(id).click()}}
+examples['Valentino • Anatomias']={adapter:'showman',ato:'anatomias',name:'Valentino • Anatomias',width:1080,height:1080,fps:24,frames:144,loop:true,shadow:'#dbdfcd',background:'#f5f0e5',ground:1025,scale:1.34,modeloMao:'original',keyposes:[[0,'Repouso'],[23,'Perfil'],[32,'Pinça'],[43,'Lançamento'],[54,'Aceno'],[62,'Volta'],[85,'Queda'],[98,'Retomada'],[115,'Vitória'],[134,'Fechamento']]}
+$('tipoMao').add(new Option('Valentino','original'));
+for(const [k,h] of Object.entries(Forge.hands3D.perfis))$('tipoMao').add(new Option(h.nome,k));
+$('tipoMao').onchange=()=>{remember();project.modeloMao=$('tipoMao').value;seek(f)};
 options($('projectList'),Object.keys(examples))
 $('projectList').onchange=()=>load(structuredClone(examples[$('projectList').value]))
 $('projectList').value='Valentino • Grande número';$('projectList').onchange()
 window.ToonForge={load,seek,get project(){return project},canvas}
-</script></html>
+</script>
+<!--LUPA-->
+<style>
+#estudo{background:#192b34;color:#fcf7ea;border:1px solid #456374;padding:12px;border-radius:14px;width:min(97vw,129vh);max-height:98vh;max-width:1600px}
+#estudo::backdrop{background:#08121bea}
+#estudo canvas{width:100%;height:auto;display:block;max-width:none;max-height:none;border-radius:6px}
+#estudo div{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+#estudo input{flex:1;min-width:80px}
+#estudo button{background:#284554;border-color:#416170;color:#fff}
+#estudo button:hover,#estudo button:focus-visible,#estudo button.atual,#estudo #rodar{background:#ffce63;color:#253946}
+#estudo #voltar{margin-left:auto}
+#lupa{background:#ffce63;color:#183746}
+#vistas{display:flex;gap:8px;align-items:center}
+#estudo [hidden]{display:none!important}
+#tipoBox{white-space:nowrap}
+#estudo #controlesModelo{gap:14px}
+#estudo #controlesModelo input{flex:1;max-width:380px}
+#estudo select,#tipoMao{background:#274553;color:white;border:1px solid #68818b;border-radius:7px;padding:6px 10px}
+</style>
+<dialog id="estudo">
+<div id="vistas"><button id="individual">Ver no personagem</button><select id="seletor" aria-label="Modelo da mão"></select><button id="comparar">Comparar as quatro</button><button id="girar">Girar e flexionar</button><button id="voltar">Voltar ao editor ×</button></div>
+<div id="transporte"><button id="rodar">Reproduzir</button><button id="recuar" aria-label="Quadro anterior">◀</button><input id="tempoGiro" aria-label="Quadro" type="range" min="0" max="143"><button id="avancar" aria-label="Quadro seguinte">▶</button><select aria-label="Velocidade" id="ritmo"><option value="1">100%</option><option value=".5" selected>50%</option><option value=".25">25%</option></select></div>
+<canvas id="detalhe" width="1600" height="900"></canvas>
+<div id="saltos">Ir para</div>
+<div id="controlesModelo" hidden><button id="palma">Palma</button><button id="perfil">Perfil</button><button id="dorso">Dorso</button><label for="angulo">Giro</label><input id="angulo" type="range" min="-180" max="180" value="0"><label for="flexao">Flexão</label><input type="range" min="0" max="100" id="flexao" value="0"><button id="abrir">Abrir</button><button id="fechar">Fechar</button></div>
+</dialog>
+<script>
+(()=>{
+const dialog=$('estudo'),out=$('detalhe'),c=out.getContext('2d'),film=document.createElement('canvas');
+film.width=film.height=2160;
+const source=film.getContext('2d'),{cos,sin,abs,round}=Math;
+const navy='#193948',cream='#f5f0e5',accent='#ffcd57';
+function rect(x,y,w,h,color){ c.fillStyle=color;c.fillRect(x,y,w,h) }
+function textAt(str,x,y,size,color,align='left',bold=true){
+ c.fillStyle=color;c.font=(bold?'bold ':'')+size+'px Arial,sans-serif';c.textAlign=align;c.fillText(str,x,y)
+}
+function crop(x,y,w,h,u,v,cw){
+ const ch=cw*h/w;
+ rect(x,y,w,h,cream);
+ c.drawImage(film,u-cw/2,v-ch/2,cw,ch,x,y,w,h)
+}
+function draw(frame){
+ const p=ToonForge.project,s=Forge.showman.draw(source,{...p,quality:2},frame);
+ const face=abs(s.rightYaw);
+ const label=s.tchau?'Tchau · palma':s.k>.97?'Pinça na aba':face>145?'Dorso':face>108?'Dorso em ¾':face>72?'Perfil':face>32?'Palma em ¾':'Palma';
+ c.imageSmoothingQuality='high';rect(0,0,1600,900,navy);
+ c.drawImage(film,0,0,894,894);
+ textAt('VALENTINO   /   '+(Forge.hands3D.perfil(p.modeloMao)?.nome||'Original'),36,51,28,navy);
+ textAt('TOON FORGE    /    ACENO E APOIO',36,80,16,'#a4472e');
+ textAt('Q '+String(frame).padStart(3,'0'),856,51,24,navy,'right');
+ const span=s.k>.93?80:75;
+ crop(900,65,700,379,s.focus[0]+span*cos(s.ma),s.focus[1]+span*sin(s.ma),546);
+ crop(900,515,700,379,s.support[0]-20,s.support[1]-46,463);
+ for(const [y,title,caption,angle] of [[0,'DIREITA',label,s.rightYaw],[450,'ESQUERDA','Apoio na bengala',s.leftYaw]]){
+  textAt(title,930,y+42,22,accent);
+  textAt(caption,1100,y+43,29,'#fff9e9');
+  textAt(round(angle)+'°',1570,y+43,28,'#fff9e9','right');
+ }
+ rect(0,894,1600*(frame+1)/144,6,accent);
+ return s
+}
+// Comparativo ao vivo. Recortes do próprio personagem, com a mesma escala para as quatro mãos.
+function comparador(guia, cv) {
+  const g = cv.getContext("2d"),
+    W = cv.width,
+    H = cv.height;
+  const corpo = document.createElement("canvas");
+  corpo.width = corpo.height = 1200;
+  const conjunto = corpo.getContext("2d");
+  const fonte = document.createElement("canvas");
+  fonte.width = fonte.height = 1620;
+  const ctx = fonte.getContext("2d"),
+    perfis = Forge.hands3D.perfis;
+  const azul = "#163746",
+    creme = "#f5f0e5",
+    ouro = "#ffd16a",
+    vermelho = "#a2442a",
+    marfim = "#fffaee";
+  const { sin, cos, PI } = Math;
+  function caixa(x, y, w, h, cor) {
+    g.fillStyle = cor;
+    g.fillRect(x, y, w, h);
+  }
+  function texto(txt, x, y, tam, cor, alinhamento = "left", peso = 700) {
+    g.fillStyle = cor;
+    g.font = peso + " " + tam + "px Arial, sans-serif";
+    g.textAlign = alinhamento;
+    g.fillText(txt, x, y);
+  }
+  function topo(nome, legenda, quadro) {
+    caixa(0, 0, W, H, azul);
+    texto("TOON FORGE", 32, 52, 23, ouro);
+    texto("  /  " + nome, 191, 53, 27, marfim);
+    texto(legenda, 1358, 52, 24, marfim, "right", 500);
+    texto(quadro, W - 32, 52, 25, ouro, "right");
+  }
+  function titulo(i, h) {
+    const x = 400 * i;
+    caixa(x + 3, 86, 394, 76, marfim);
+    texto(h.nome, x + 24, 134, 31, azul);
+    texto(h.descricao, x + 377, 132, 18, vermelho, "right", 600);
+  }
+  function crop(i, y, altura, x0, y0, w) {
+    const a = (altura * w) / 394;
+    caixa(400 * i + 3, y, 394, altura, creme);
+    g.imageSmoothingQuality = "high";
+    g.drawImage(
+      fonte,
+      x0 - w / 2,
+      y0 - a / 2,
+      w,
+      a,
+      400 * i + 3,
+      y,
+      394,
+      altura,
+    );
+  }
+  function comparar(f, exportar = false) {
+    const fase =
+      f < 14
+        ? "Repouso"
+        : f < 29
+          ? "Abertura"
+          : f <= 40
+            ? "Pinça na cartola"
+            : f < 49
+              ? "Lançamento"
+              : f <= 81
+                ? "Tchau"
+                : f < 95
+                  ? "Retorno"
+                  : f <= 103
+                    ? "Pinça na cartola"
+                    : f <= 123
+                      ? "Vitória"
+                      : "Fechamento";
+    topo("Variações anatômicas", fase, "Q " + String(f).padStart(3, "0"));
+    const rows = [];
+    Object.entries(perfis).forEach(([id, h], i) => {
+      const p = { ...ToonForge.project, quality: 1.5, modeloMao: id };
+      const s = Forge.showman.draw(ctx, p, f);
+      titulo(i, h);
+      const span = 55;
+      crop(
+        i,
+        162,
+        390,
+        s.focus[0] + span * cos(s.ma),
+        s.focus[1] + span * sin(s.ma),
+        242,
+      );
+      crop(i, 590, 302, s.support[0] - 12, s.support[1] - 34, 241);
+      if (exportar) {
+        const x = (i % 2) * 600,
+          y = (i >> 1) * 600;
+        conjunto.imageSmoothingQuality = "high";
+        conjunto.drawImage(fonte, x, y, 600, 600);
+        conjunto.fillStyle = azul;
+        conjunto.font = "bold 21px Arial";
+        conjunto.fillText(h.nome, x + 18, y + 32);
+        conjunto.strokeStyle = azul;
+        conjunto.lineWidth = 2;
+        conjunto.strokeRect(x, y, 600, 600);
+        const m = Forge.hands3D.estrutura(id, s.pose);
+        rows.push({
+          id,
+          frame: f,
+          dedos: m.dedos.length + 1,
+          alcance: s.alcance,
+          desvio: s.limites.direita.desvio,
+          apoio: s.limites.esquerda.desvio,
+          pinca:
+            s.k === 1
+              ? Math.hypot(
+                  s.brim[0] - s.pun[0] - s.alcance * cos(s.ma),
+                  s.brim[1] - s.pun[1] - s.alcance * sin(s.ma),
+                )
+              : null,
+          alvo: Math.hypot(
+            s.punL[0] -
+              s.topo[0] +
+              28 * cos((s.leftYaw * PI) / 180) * cos(s.ba) +
+              32 * sin(s.ba),
+            s.punL[1] -
+              s.topo[1] -
+              28 * cos((s.leftYaw * PI) / 180) * sin(s.ba) +
+              32 * cos(s.ba),
+          ),
+        });
+      }
+    });
+    texto("APOIO NA BENGALA", 800, 579, 18, marfim, "center");
+    caixa(0, 894, (1600 * (f + 1)) / 144, 6, ouro);
+    return rows;
+  }
+  function estudo(graus, flex) {
+    topo(
+      "Anatomia em rotação",
+      "Flexão  " + Math.round(100 * flex) + "%",
+      Math.round(graus) + "°",
+    );
+    Object.entries(perfis).forEach(([id, h], i) => {
+      titulo(i, h);
+      const x = i * 400;
+      caixa(x + 3, 162, 394, 728, creme);
+      g.save();
+      g.beginPath();
+      g.rect(x + 3, 162, 394, 640);
+      g.clip();
+      g.translate(
+        x + 200 - 24 * cos((graus * PI) / 180) - 6 * sin((graus * PI) / 180),
+        583,
+      );
+      g.scale(1.39, 1.39);
+      const canais = [1.1, 1.03, 0.97, 0.91, 1].map((k) =>
+        Math.min(1, k * flex + 0.09 * flex * flex),
+      );
+      Forge.hands3D.free(g, graus, [...canais, 0, 0], -PI / 2, id);
+      g.restore();
+      caixa(x + 3, 767, 394, 123, marfim);
+      texto(h.dedos.length + 1 + " dedos", x + 200, 810, 26, azul, "center");
+      const medida = Math.round((100 * h.dedos.at(-2)[3]) / h.palma[1]);
+      texto(
+        "Médio / palma    " + medida + "%",
+        x + 200,
+        851,
+        21,
+        vermelho,
+        "center",
+        500,
+      );
+    });
+  }
+  return { comparar, corpo, estudo };
+}
+const painel=comparador(null,out);
+window.ValentinoGiro={draw,film,...painel};
+let modo='comparar';
+function atualizar(){
+ if(modo==='comparar')painel.comparar(frame);
+ else if(modo==='girar')painel.estudo(+$('angulo').value,+$('flexao').value/100);
+ else draw(frame)
+}
+function mudar(nome){
+ pause();modo=nome;
+ for(const key of ['individual','comparar','girar'])$(key).classList.toggle('atual',key===modo);
+ $('controlesModelo').hidden=modo!=='girar';$('transporte').hidden=$('saltos').hidden=modo==='girar';
+ atualizar()
+}
+for(const key of ['individual','comparar','girar'])$(key).onclick=()=>mudar(key);
+for(const [key,a] of [['palma',0],['perfil',-90],['dorso',-180]])$(key).onclick=()=>{$('angulo').value=a;atualizar()};
+for(const [key,a] of [['abrir',0],['fechar',100]])$(key).onclick=()=>{$('flexao').value=a;atualizar()};
+for(const key of ['angulo','flexao'])$(key).oninput=atualizar;
+$('seletor').innerHTML=$('tipoMao').innerHTML;
+$('seletor').onchange=()=>{remember();project.modeloMao=$('tipoMao').value=$('seletor').value;mudar('individual')};
+
+let frame=0,animation=null;
+function pause(){cancelAnimationFrame(animation);animation=null;$('rodar').textContent='Reproduzir'}
+function showFrame(i){frame=(144+i)%144;$('tempoGiro').value=frame;atualizar();
+ for(const b of $('saltos').querySelectorAll('button'))b.classList.toggle('atual',+b.value===frame)
+}
+function go(i){pause();showFrame(i)}
+function play(){
+ if(animation!==null)return pause();
+ const dt=1000/(24*+$('ritmo').value);
+ let next=performance.now()+dt;
+ $('rodar').textContent='Pausar';
+ const tick=now=>{
+   if(now>=next){
+    showFrame(frame+1);
+    next=Math.max(now,next+dt)
+   }
+   animation=requestAnimationFrame(tick)
+ };
+ animation=requestAnimationFrame(tick)
+}
+for(const [i,name] of [[0,'Repouso'],[32,'Pinça'],[43,'Lançamento'],[53,'Tchau 1'],[62,'Tchau 2'],[70,'Tchau 3'],[78,'Tchau 4'],[98,'Retomada'],[115,'Vitória']]){
+ const button=document.createElement('button');button.textContent=name;button.value=i;button.onclick=()=>go(i);$('saltos').append(button)
+}
+$('rodar').onclick=play;$('ritmo').onchange=()=>{if(animation!==null){pause();play()}};
+$('tempoGiro').oninput=e=>go(+e.target.value);$('recuar').onclick=()=>go(frame-1);$('avancar').onclick=()=>go(frame+1);
+$('voltar').onclick=()=>dialog.close();dialog.onclose=()=>{pause();ToonForge.seek(frame)};
+dialog.addEventListener('keydown',e=>{
+ e.stopPropagation();if(modo==='girar'||e.target.tagName==='SELECT')return;
+ if(['ArrowRight','ArrowLeft',' '].includes(e.key)){e.preventDefault();if(e.key===' ')play();else go(frame+(e.key==='ArrowRight'?1:-1))}
+});
+$('lupa').onclick=()=>{stop();dialog.showModal();$('seletor').value=$('tipoMao').value;frame=f;$('tempoGiro').value=f;mudar('individual')};
+$('variacoes').onclick=()=>{stop();dialog.showModal();$('seletor').value=$('tipoMao').value;frame=57;$('tempoGiro').value=frame;mudar('comparar')};
+})();
+</script>
+<!--FIM_LUPA-->
+</html>

@@ -14,6 +14,18 @@ Estas regras valem para toda animação do projeto, seja desenhada à mão, por 
 
 Edite `avatar/valentino-atos.js` (poses e tempos), `avatar/showman.js` (desenho) ou `revisao.js` (ferramentas) e rode `python montar-forge.py`. Para gravar, use `python gravar.py "Valentino • Grande número" Valentino.mp4`.
 
+## Anatomias das mãos
+
+No [editor](Toon-Forge.html), selecione **Valentino • Anatomias** e clique em **Anatomias** para comparar a mão de bebê, a forte, a idosa e a cartoon de quatro dedos. Use **Girar e flexionar** para inspecionar a palma, o perfil e o dorso. O menu **Mãos** troca o modelo no personagem. A escolha é salva no projeto.
+
+[Comparação em vídeo](maos/Anatomias.mp4) · [Quatro versões do Valentino](maos/Valentino-Quatro.mp4) · [Modelos, testes e API](maos/README.md)
+
+![Comparação do aceno e da pegada na bengala](maos/Comparativo.png)
+
+### Regra para os pulsos
+
+Distribua o giro entre braço e antebraço, preserve a continuidade com a manga e confira a posição do polegar. Mantenha a palma voltada para o público no tchau. Conserve os limites de desvio e velocidade do pulso. Libere exageros somente quando forem intencionais, por mão e por intervalo de quadros. Confira as transições de entrada e saída, a silhueta e o contato de cada dedo com o objeto.
+
 ## Antes de animar
 
 1. Identifique o desenho-base e separe as referências de ação. Para o menino do aro, use o [ciclo de corrida](Corrida.toon.json) como referência de proporção e traço.

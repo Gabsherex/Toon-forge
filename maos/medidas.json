@@ -1,0 +1,5762 @@
+[
+  {
+    "id": "bebe",
+    "frame": 0,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 10.658374045689357,
+    "apoio": 22.775343728709004,
+    "pinca": null,
+    "alvo": 1.2080532582046505e-14
+  },
+  {
+    "id": "forte",
+    "frame": 0,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 10.658374045689357,
+    "apoio": 22.775343728709004,
+    "pinca": null,
+    "alvo": 1.2080532582046505e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 0,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 10.658374045689357,
+    "apoio": 22.775343728709004,
+    "pinca": null,
+    "alvo": 1.2080532582046505e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 0,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 10.658374045689357,
+    "apoio": 22.775343728709004,
+    "pinca": null,
+    "alvo": 1.2080532582046505e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 1,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 10.591096320847555,
+    "apoio": 22.763660167809803,
+    "pinca": null,
+    "alvo": 1.7962296908674955e-14
+  },
+  {
+    "id": "forte",
+    "frame": 1,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 10.591096320847555,
+    "apoio": 22.763660167809803,
+    "pinca": null,
+    "alvo": 1.7962296908674955e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 1,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 10.591096320847555,
+    "apoio": 22.763660167809803,
+    "pinca": null,
+    "alvo": 1.7962296908674955e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 1,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 10.591096320847555,
+    "apoio": 22.763660167809803,
+    "pinca": null,
+    "alvo": 1.7962296908674955e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 2,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 10.406396142375002,
+    "apoio": 22.730708661331846,
+    "pinca": null,
+    "alvo": 3.00540469234687e-14
+  },
+  {
+    "id": "forte",
+    "frame": 2,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 10.406396142375002,
+    "apoio": 22.730708661331846,
+    "pinca": null,
+    "alvo": 3.00540469234687e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 2,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 10.406396142375002,
+    "apoio": 22.730708661331846,
+    "pinca": null,
+    "alvo": 3.00540469234687e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 2,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 10.406396142375002,
+    "apoio": 22.730708661331846,
+    "pinca": null,
+    "alvo": 3.00540469234687e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 3,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 10.13007355115019,
+    "apoio": 22.678916139665716,
+    "pinca": null,
+    "alvo": 1.2080532582046505e-14
+  },
+  {
+    "id": "forte",
+    "frame": 3,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 10.13007355115019,
+    "apoio": 22.678916139665716,
+    "pinca": null,
+    "alvo": 1.2080532582046505e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 3,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 10.13007355115019,
+    "apoio": 22.678916139665716,
+    "pinca": null,
+    "alvo": 1.2080532582046505e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 3,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 10.13007355115019,
+    "apoio": 22.678916139665716,
+    "pinca": null,
+    "alvo": 1.2080532582046505e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 4,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 9.78790569111311,
+    "apoio": 22.610770333163714,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "forte",
+    "frame": 4,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 9.78790569111311,
+    "apoio": 22.610770333163714,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 4,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 9.78790569111311,
+    "apoio": 22.610770333163714,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 4,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 9.78790569111311,
+    "apoio": 22.610770333163714,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 5,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 9.405501933923233,
+    "apoio": 22.529815388460293,
+    "pinca": null,
+    "alvo": 8.747542958250513e-15
+  },
+  {
+    "id": "forte",
+    "frame": 5,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 9.405501933923233,
+    "apoio": 22.529815388460293,
+    "pinca": null,
+    "alvo": 8.747542958250513e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 5,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 9.405501933923233,
+    "apoio": 22.529815388460293,
+    "pinca": null,
+    "alvo": 8.747542958250513e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 5,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 9.405501933923233,
+    "apoio": 22.529815388460293,
+    "pinca": null,
+    "alvo": 8.747542958250513e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 6,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 9.00822030536176,
+    "apoio": 22.44130821404474,
+    "pinca": null,
+    "alvo": 1.6304788408914756e-14
+  },
+  {
+    "id": "forte",
+    "frame": 6,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 9.00822030536176,
+    "apoio": 22.44130821404474,
+    "pinca": null,
+    "alvo": 1.6304788408914756e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 6,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 9.00822030536176,
+    "apoio": 22.44130821404474,
+    "pinca": null,
+    "alvo": 1.6304788408914756e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 6,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 9.00822030536176,
+    "apoio": 22.44130821404474,
+    "pinca": null,
+    "alvo": 1.6304788408914756e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 7,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 8.621143273804705,
+    "apoio": 22.352509220302636,
+    "pinca": null,
+    "alvo": 7.588599744428075e-15
+  },
+  {
+    "id": "forte",
+    "frame": 7,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 8.621143273804705,
+    "apoio": 22.352509220302636,
+    "pinca": null,
+    "alvo": 7.588599744428075e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 7,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 8.621143273804705,
+    "apoio": 22.352509220302636,
+    "pinca": null,
+    "alvo": 7.588599744428075e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 7,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 8.621143273804705,
+    "apoio": 22.352509220302636,
+    "pinca": null,
+    "alvo": 7.588599744428075e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 8,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 8.26911027625863,
+    "apoio": 22.27256263921288,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "forte",
+    "frame": 8,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 8.26911027625863,
+    "apoio": 22.27256263921288,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 8,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 8.26911027625863,
+    "apoio": 22.27256263921288,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 8,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 8.26911027625863,
+    "apoio": 22.27256263921288,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 9,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 7.976804713734737,
+    "apoio": 22.211919144917147,
+    "pinca": null,
+    "alvo": 1.6304788408914756e-14
+  },
+  {
+    "id": "forte",
+    "frame": 9,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 7.976804713734737,
+    "apoio": 22.211919144917147,
+    "pinca": null,
+    "alvo": 1.6304788408914756e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 9,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 7.976804713734737,
+    "apoio": 22.211919144917147,
+    "pinca": null,
+    "alvo": 1.6304788408914756e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 9,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 7.976804713734737,
+    "apoio": 22.211919144917147,
+    "pinca": null,
+    "alvo": 1.6304788408914756e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 10,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 7.768894236702863,
+    "apoio": 22.181269218651664,
+    "pinca": null,
+    "alvo": 1.9479273482635503e-14
+  },
+  {
+    "id": "forte",
+    "frame": 10,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 7.768894236702863,
+    "apoio": 22.181269218651664,
+    "pinca": null,
+    "alvo": 1.9479273482635503e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 10,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 7.768894236702863,
+    "apoio": 22.181269218651664,
+    "pinca": null,
+    "alvo": 1.9479273482635503e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 10,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 7.768894236702863,
+    "apoio": 22.181269218651664,
+    "pinca": null,
+    "alvo": 1.9479273482635503e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 11,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 7.568125334510228,
+    "apoio": 22.205201200116107,
+    "pinca": null,
+    "alvo": 1.9479273482635503e-14
+  },
+  {
+    "id": "forte",
+    "frame": 11,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 7.568125334510228,
+    "apoio": 22.205201200116107,
+    "pinca": null,
+    "alvo": 1.9479273482635503e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 11,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 7.568125334510228,
+    "apoio": 22.205201200116107,
+    "pinca": null,
+    "alvo": 1.9479273482635503e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 11,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 7.568125334510228,
+    "apoio": 22.205201200116107,
+    "pinca": null,
+    "alvo": 1.9479273482635503e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 12,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 7.2961593830737,
+    "apoio": 22.290399176157052,
+    "pinca": null,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "forte",
+    "frame": 12,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 7.2961593830737,
+    "apoio": 22.290399176157052,
+    "pinca": null,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 12,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 7.2961593830737,
+    "apoio": 22.290399176157052,
+    "pinca": null,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 12,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 7.2961593830737,
+    "apoio": 22.290399176157052,
+    "pinca": null,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 13,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 6.976172247917134,
+    "apoio": 22.41922466290964,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "forte",
+    "frame": 13,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 6.976172247917134,
+    "apoio": 22.41922466290964,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 13,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 6.976172247917134,
+    "apoio": 22.41922466290964,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 13,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 6.976172247917134,
+    "apoio": 22.41922466290964,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 14,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 6.631326593599624,
+    "apoio": 22.57423606056875,
+    "pinca": null,
+    "alvo": 2.563437407172453e-14
+  },
+  {
+    "id": "forte",
+    "frame": 14,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 6.631326593599624,
+    "apoio": 22.57423606056875,
+    "pinca": null,
+    "alvo": 2.563437407172453e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 14,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 6.631326593599624,
+    "apoio": 22.57423606056875,
+    "pinca": null,
+    "alvo": 2.563437407172453e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 14,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 6.631326593599624,
+    "apoio": 22.57423606056875,
+    "pinca": null,
+    "alvo": 2.563437407172453e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 15,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 6.284717570221574,
+    "apoio": 22.73929757223391,
+    "pinca": null,
+    "alvo": 1.6304788408914756e-14
+  },
+  {
+    "id": "forte",
+    "frame": 15,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 6.284717570221574,
+    "apoio": 22.73929757223391,
+    "pinca": null,
+    "alvo": 1.6304788408914756e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 15,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 6.284717570221574,
+    "apoio": 22.73929757223391,
+    "pinca": null,
+    "alvo": 1.6304788408914756e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 15,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 6.284717570221574,
+    "apoio": 22.73929757223391,
+    "pinca": null,
+    "alvo": 1.6304788408914756e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 16,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 4.468081778506864,
+    "apoio": 22.90019175062946,
+    "pinca": null,
+    "alvo": 1.4238583238573986e-14
+  },
+  {
+    "id": "forte",
+    "frame": 16,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 4.475645745219997,
+    "apoio": 22.90019175062946,
+    "pinca": null,
+    "alvo": 1.4238583238573986e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 16,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 4.471959903790329,
+    "apoio": 22.90019175062946,
+    "pinca": null,
+    "alvo": 1.4238583238573986e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 16,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 4.471959903790329,
+    "apoio": 22.90019175062946,
+    "pinca": null,
+    "alvo": 1.4238583238573986e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 17,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 2.8492084664204422,
+    "apoio": 23.04476243234535,
+    "pinca": null,
+    "alvo": 1.778575899402738e-14
+  },
+  {
+    "id": "forte",
+    "frame": 17,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 2.8779515399303457,
+    "apoio": 23.04476243234535,
+    "pinca": null,
+    "alvo": 1.778575899402738e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 17,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 2.863945342497608,
+    "apoio": 23.04476243234535,
+    "pinca": null,
+    "alvo": 1.778575899402738e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 17,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 2.863945342497608,
+    "apoio": 23.04476243234535,
+    "pinca": null,
+    "alvo": 1.778575899402738e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 18,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 1.7280891560140161,
+    "apoio": 23.182681620913286,
+    "pinca": null,
+    "alvo": 2.1334777765716796e-14
+  },
+  {
+    "id": "forte",
+    "frame": 18,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 1.789357286390389,
+    "apoio": 23.182681620913286,
+    "pinca": null,
+    "alvo": 2.1334777765716796e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 18,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 1.7595019708100792,
+    "apoio": 23.182681620913286,
+    "pinca": null,
+    "alvo": 2.1334777765716796e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 18,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 1.7595019708100792,
+    "apoio": 23.182681620913286,
+    "pinca": null,
+    "alvo": 2.1334777765716796e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 19,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 1.2820345621693936,
+    "apoio": 23.317943404864423,
+    "pinca": null,
+    "alvo": 2.5011331388797805e-14
+  },
+  {
+    "id": "forte",
+    "frame": 19,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 1.384904509467995,
+    "apoio": 23.317943404864423,
+    "pinca": null,
+    "alvo": 2.5011331388797805e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 19,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 1.3347770660245124,
+    "apoio": 23.317943404864423,
+    "pinca": null,
+    "alvo": 2.5011331388797805e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 19,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 1.3347770660245124,
+    "apoio": 23.317943404864423,
+    "pinca": null,
+    "alvo": 2.5011331388797805e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 20,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 1.5353749354599167,
+    "apoio": 23.429087254371666,
+    "pinca": null,
+    "alvo": 1.0695084443661336e-14
+  },
+  {
+    "id": "forte",
+    "frame": 20,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 1.686654269722565,
+    "apoio": 23.429087254371666,
+    "pinca": null,
+    "alvo": 1.0695084443661336e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 20,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 1.6129374411292083,
+    "apoio": 23.429087254371666,
+    "pinca": null,
+    "alvo": 1.0695084443661336e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 20,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 1.6129374411292083,
+    "apoio": 23.429087254371666,
+    "pinca": null,
+    "alvo": 1.0695084443661336e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 21,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 2.3594600621504656,
+    "apoio": 23.273924037257075,
+    "pinca": null,
+    "alvo": 1.1546319456101628e-14
+  },
+  {
+    "id": "forte",
+    "frame": 21,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 2.5636871634050404,
+    "apoio": 23.273924037257075,
+    "pinca": null,
+    "alvo": 1.1546319456101628e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 21,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 2.464169444804009,
+    "apoio": 23.273924037257075,
+    "pinca": null,
+    "alvo": 1.1546319456101628e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 21,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 2.464169444804009,
+    "apoio": 23.273924037257075,
+    "pinca": null,
+    "alvo": 1.1546319456101628e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 22,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 3.5029589213360164,
+    "apoio": 22.64075913867282,
+    "pinca": null,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "forte",
+    "frame": 22,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 3.7624029795964584,
+    "apoio": 22.64075913867282,
+    "pinca": null,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 22,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 3.6359786185588514,
+    "apoio": 22.64075913867282,
+    "pinca": null,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 22,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 3.6359786185588514,
+    "apoio": 22.64075913867282,
+    "pinca": null,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 23,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 4.646457780521568,
+    "apoio": 21.527577557936752,
+    "pinca": null,
+    "alvo": 3.972054645195637e-15
+  },
+  {
+    "id": "forte",
+    "frame": 23,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 4.961118795787876,
+    "apoio": 21.527577557936752,
+    "pinca": null,
+    "alvo": 3.972054645195637e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 23,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 4.807787792313695,
+    "apoio": 21.527577557936752,
+    "pinca": null,
+    "alvo": 3.972054645195637e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 23,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 4.807787792313695,
+    "apoio": 21.527577557936752,
+    "pinca": null,
+    "alvo": 3.972054645195637e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 24,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 5.470542907212116,
+    "apoio": 19.922075983632112,
+    "pinca": null,
+    "alvo": 1.3322676295501878e-14
+  },
+  {
+    "id": "forte",
+    "frame": 24,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 5.838151689470352,
+    "apoio": 19.922075983632112,
+    "pinca": null,
+    "alvo": 1.3322676295501878e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 24,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 5.6590197959884945,
+    "apoio": 19.922075983632112,
+    "pinca": null,
+    "alvo": 1.3322676295501878e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 24,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 5.6590197959884945,
+    "apoio": 19.922075983632112,
+    "pinca": null,
+    "alvo": 1.3322676295501878e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 25,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 5.7238832805026405,
+    "apoio": 17.8266206598621,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "forte",
+    "frame": 25,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 6.139901449724924,
+    "apoio": 17.8266206598621,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 25,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 5.937180171093193,
+    "apoio": 17.8266206598621,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 25,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 5.937180171093193,
+    "apoio": 17.8266206598621,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 26,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 5.277828686658017,
+    "apoio": 15.280063048398006,
+    "pinca": null,
+    "alvo": 2.220446049250313e-15
+  },
+  {
+    "id": "forte",
+    "frame": 26,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 5.735448672802528,
+    "apoio": 15.280063048398006,
+    "pinca": null,
+    "alvo": 2.220446049250313e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 26,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 5.512455266307624,
+    "apoio": 15.280063048398006,
+    "pinca": null,
+    "alvo": 2.220446049250313e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 26,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 5.512455266307624,
+    "apoio": 15.280063048398006,
+    "pinca": null,
+    "alvo": 2.220446049250313e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 27,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 4.156709376251592,
+    "apoio": 12.374557247474058,
+    "pinca": null,
+    "alvo": 3.794299872214038e-15
+  },
+  {
+    "id": "forte",
+    "frame": 27,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 4.6468544192625725,
+    "apoio": 12.374557247474058,
+    "pinca": null,
+    "alvo": 3.794299872214038e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 27,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 4.408011894620096,
+    "apoio": 12.374557247474058,
+    "pinca": null,
+    "alvo": 3.794299872214038e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 27,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 4.408011894620096,
+    "apoio": 12.374557247474058,
+    "pinca": null,
+    "alvo": 3.794299872214038e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 28,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 2.5378360641651705,
+    "apoio": 9.263739083957603,
+    "pinca": null,
+    "alvo": 1.533876673602434e-14
+  },
+  {
+    "id": "forte",
+    "frame": 28,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 3.0491602139729217,
+    "apoio": 9.263739083957603,
+    "pinca": null,
+    "alvo": 1.533876673602434e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 28,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 2.7999973333273758,
+    "apoio": 9.263739083957603,
+    "pinca": null,
+    "alvo": 1.533876673602434e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 28,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 2.7999973333273758,
+    "apoio": 9.263739083957603,
+    "pinca": null,
+    "alvo": 1.533876673602434e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 29,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 0.721200272450461,
+    "apoio": 6.158956003641379,
+    "pinca": 6.204547701064548e-14,
+    "alvo": 1.4458497151625688e-14
+  },
+  {
+    "id": "forte",
+    "frame": 29,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 1.240088388971345,
+    "apoio": 6.158956003641379,
+    "pinca": 1.2809491335957509e-14,
+    "alvo": 1.4458497151625688e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 29,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 0.9872396668961311,
+    "apoio": 6.158956003641379,
+    "pinca": 1.0098709710996372e-13,
+    "alvo": 1.4458497151625688e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 29,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 0.9872396668961311,
+    "apoio": 6.158956003641379,
+    "pinca": 1.0098709710996372e-13,
+    "alvo": 1.4458497151625688e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 30,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 3.0548810203202947,
+    "apoio": 3.3133563494357077,
+    "pinca": 7.977800312945369e-14,
+    "alvo": 1.464821375527116e-14
+  },
+  {
+    "id": "forte",
+    "frame": 30,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 3.8414655781837155,
+    "apoio": 3.3133563494357077,
+    "pinca": 7.983731028902322e-14,
+    "alvo": 1.464821375527116e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 30,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 3.4815876977233984,
+    "apoio": 3.3133563494357077,
+    "pinca": 1.4210854715202004e-14,
+    "alvo": 1.464821375527116e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 30,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 3.4815876977233984,
+    "apoio": 3.3133563494357077,
+    "pinca": 1.4210854715202004e-14,
+    "alvo": 1.464821375527116e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 31,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 5.505392958199764,
+    "apoio": 0.9978339872536708,
+    "pinca": 3.2171190647067566e-14,
+    "alvo": 2.490465592474669e-14
+  },
+  {
+    "id": "forte",
+    "frame": 31,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 6.552152097771113,
+    "apoio": 0.9978339872536708,
+    "pinca": 2.1316282072803006e-14,
+    "alvo": 2.490465592474669e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 31,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 6.0885153821866425,
+    "apoio": 0.9978339872536708,
+    "pinca": 7.685694801574505e-14,
+    "alvo": 2.490465592474669e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 31,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 6.0885153821866425,
+    "apoio": 0.9978339872536708,
+    "pinca": 7.685694801574505e-14,
+    "alvo": 2.490465592474669e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 32,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 5.329645878544625,
+    "apoio": -0.5253915866212537,
+    "pinca": 6.483094093885688e-14,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "forte",
+    "frame": 32,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 6.457905282814636,
+    "apoio": -0.5253915866212537,
+    "pinca": 3.552713678800501e-14,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 32,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 5.961400296267925,
+    "apoio": -0.5253915866212537,
+    "pinca": 6.28539212249071e-14,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 32,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 5.961400296267925,
+    "apoio": -0.5253915866212537,
+    "pinca": 6.28539212249071e-14,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 33,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 4.939377075740595,
+    "apoio": -1.3592935385119063,
+    "pinca": 5.0242958677880804e-14,
+    "alvo": 1.5694642960426368e-14
+  },
+  {
+    "id": "forte",
+    "frame": 33,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 6.111333304683285,
+    "apoio": -1.3592935385119063,
+    "pinca": 3.8428474007872526e-14,
+    "alvo": 1.5694642960426368e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 33,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 5.597054132493213,
+    "apoio": -1.3592935385119063,
+    "pinca": 2.929642751054232e-14,
+    "alvo": 1.5694642960426368e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 33,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 5.597054132493213,
+    "apoio": -1.3592935385119063,
+    "pinca": 2.929642751054232e-14,
+    "alvo": 1.5694642960426368e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 34,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 4.39547021443866,
+    "apoio": -1.705130870222547,
+    "pinca": 5.6089012204008333e-14,
+    "alvo": 1.0658141036401503e-14
+  },
+  {
+    "id": "forte",
+    "frame": 34,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 5.569258517697335,
+    "apoio": -1.705130870222547,
+    "pinca": 5.560876503273892e-14,
+    "alvo": 1.0658141036401503e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 34,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 5.053984241876151,
+    "apoio": -1.705130870222547,
+    "pinca": 1.5888218580782548e-14,
+    "alvo": 1.0658141036401503e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 34,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 5.053984241876151,
+    "apoio": -1.705130870222547,
+    "pinca": 1.5888218580782548e-14,
+    "alvo": 1.0658141036401503e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 35,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 5.27541703279087,
+    "apoio": -5.785787226278899,
+    "pinca": 2.7056661287843684e-14,
+    "alvo": 1.7763568394002505e-14
+  },
+  {
+    "id": "forte",
+    "frame": 35,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 6.286090552910878,
+    "apoio": -5.785787226278899,
+    "pinca": 2.0097183471152322e-14,
+    "alvo": 1.7763568394002505e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 35,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 5.836875227120117,
+    "apoio": -5.785787226278899,
+    "pinca": 2.2469334198890888e-14,
+    "alvo": 1.7763568394002505e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 35,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 5.836875227120117,
+    "apoio": -5.785787226278899,
+    "pinca": 2.2469334198890888e-14,
+    "alvo": 1.7763568394002505e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 36,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 5.813189939531412,
+    "apoio": -9.581093325435177,
+    "pinca": 3.03543989777123e-14,
+    "alvo": 1.0048591735576161e-14
+  },
+  {
+    "id": "forte",
+    "frame": 36,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 6.647162053295915,
+    "apoio": -9.581093325435177,
+    "pinca": 1.5888218580782548e-14,
+    "alvo": 1.0048591735576161e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 36,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 6.269125420565842,
+    "apoio": -9.581093325435177,
+    "pinca": 4.3220627292571254e-14,
+    "alvo": 1.0048591735576161e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 36,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 6.269125420565842,
+    "apoio": -9.581093325435177,
+    "pinca": 4.3220627292571254e-14,
+    "alvo": 1.0048591735576161e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 37,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 5.853558383118639,
+    "apoio": -12.816751778998423,
+    "pinca": 6.112319729142702e-14,
+    "alvo": 1.464821375527116e-14
+  },
+  {
+    "id": "forte",
+    "frame": 37,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 6.516660829670968,
+    "apoio": -12.816751778998423,
+    "pinca": 4.451537480371452e-14,
+    "alvo": 1.464821375527116e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 37,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 6.207146158557293,
+    "apoio": -12.816751778998423,
+    "pinca": 8.444704010915923e-14,
+    "alvo": 1.464821375527116e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 37,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 6.207146158557293,
+    "apoio": -12.816751778998423,
+    "pinca": 8.444704010915923e-14,
+    "alvo": 1.464821375527116e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 38,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 5.37854461524762,
+    "apoio": -10.79882475073316,
+    "pinca": 4.9387831689024055e-14,
+    "alvo": 3.552713678800501e-15
+  },
+  {
+    "id": "forte",
+    "frame": 38,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 5.9045959821030465,
+    "apoio": -10.79882475073316,
+    "pinca": 5.739584601870545e-14,
+    "alvo": 3.552713678800501e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 38,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 5.649857766935611,
+    "apoio": -10.79882475073316,
+    "pinca": 3.709141974507642e-14,
+    "alvo": 3.552713678800501e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 38,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 5.649857766935611,
+    "apoio": -10.79882475073316,
+    "pinca": 3.709141974507642e-14,
+    "alvo": 3.552713678800501e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 39,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 4.735526508396106,
+    "apoio": -11.633394849802585,
+    "pinca": 1.9131948672901816e-14,
+    "alvo": 1.1234667099445444e-14
+  },
+  {
+    "id": "forte",
+    "frame": 39,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 5.1539880417835775,
+    "apoio": -11.633394849802585,
+    "pinca": 3.623071274882353e-14,
+    "alvo": 1.1234667099445444e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 39,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 4.942192745845432,
+    "apoio": -11.633394849802585,
+    "pinca": 4.278033777464534e-14,
+    "alvo": 1.1234667099445444e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 39,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 4.942192745845432,
+    "apoio": -11.633394849802585,
+    "pinca": 4.278033777464534e-14,
+    "alvo": 1.1234667099445444e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 40,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 4.305400269922643,
+    "apoio": -12.961978074733906,
+    "pinca": 1.0646292071052483e-13,
+    "alvo": 2.2469334198890888e-14
+  },
+  {
+    "id": "forte",
+    "frame": 40,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 4.643138106443985,
+    "apoio": -12.961978074733906,
+    "pinca": 7.140866117879973e-14,
+    "alvo": 2.2469334198890888e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 40,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 4.463569739006289,
+    "apoio": -12.961978074733906,
+    "pinca": 3.776586443654626e-14,
+    "alvo": 2.2469334198890888e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 40,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 4.463569739006289,
+    "apoio": -12.961978074733906,
+    "pinca": 3.776586443654626e-14,
+    "alvo": 2.2469334198890888e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 41,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 5.50768147774723,
+    "apoio": -13.91940770687711,
+    "pinca": null,
+    "alvo": 1.7763568394002505e-14
+  },
+  {
+    "id": "forte",
+    "frame": 41,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 5.792647777312112,
+    "apoio": -13.91940770687711,
+    "pinca": null,
+    "alvo": 1.7763568394002505e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 41,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 5.641136967286556,
+    "apoio": -13.91940770687711,
+    "pinca": null,
+    "alvo": 1.7763568394002505e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 41,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 5.641136967286556,
+    "apoio": -13.91940770687711,
+    "pinca": null,
+    "alvo": 1.7763568394002505e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 42,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 8.152700134961322,
+    "apoio": -14.35234217617392,
+    "pinca": null,
+    "alvo": 2.2748467065386707e-14
+  },
+  {
+    "id": "forte",
+    "frame": 42,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 8.321569053221992,
+    "apoio": -14.35234217617392,
+    "pinca": null,
+    "alvo": 2.2748467065386707e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 42,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 8.231784869503144,
+    "apoio": -14.35234217617392,
+    "pinca": null,
+    "alvo": 2.2748467065386707e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 42,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 8.231784869503144,
+    "apoio": -14.35234217617392,
+    "pinca": null,
+    "alvo": 2.2748467065386707e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 43,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 10.797718792175413,
+    "apoio": -14.02656381065799,
+    "pinca": null,
+    "alvo": 1.4217791915866692e-14
+  },
+  {
+    "id": "forte",
+    "frame": 43,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 10.850490329131873,
+    "apoio": -14.02656381065799,
+    "pinca": null,
+    "alvo": 1.4217791915866692e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 43,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 10.822432771719733,
+    "apoio": -14.02656381065799,
+    "pinca": null,
+    "alvo": 1.4217791915866692e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 43,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 10.822432771719733,
+    "apoio": -14.02656381065799,
+    "pinca": null,
+    "alvo": 1.4217791915866692e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 44,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 12,
+    "apoio": -12.779250741195824,
+    "pinca": null,
+    "alvo": 1.831026719408895e-14
+  },
+  {
+    "id": "forte",
+    "frame": 44,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 12,
+    "apoio": -12.779250741195824,
+    "pinca": null,
+    "alvo": 1.831026719408895e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 44,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 12,
+    "apoio": -12.779250741195824,
+    "pinca": null,
+    "alvo": 1.831026719408895e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 44,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 12,
+    "apoio": -12.779250741195824,
+    "pinca": null,
+    "alvo": 1.831026719408895e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 45,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 10.596392828067483,
+    "apoio": -10.85018855246824,
+    "pinca": null,
+    "alvo": 5.347542221830668e-15
+  },
+  {
+    "id": "forte",
+    "frame": 45,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 10.596392828067483,
+    "apoio": -10.85018855246824,
+    "pinca": null,
+    "alvo": 5.347542221830668e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 45,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 10.596392828067483,
+    "apoio": -10.85018855246824,
+    "pinca": null,
+    "alvo": 5.347542221830668e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 45,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 10.596392828067483,
+    "apoio": -10.85018855246824,
+    "pinca": null,
+    "alvo": 5.347542221830668e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 46,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 6.960727498434988,
+    "apoio": -8.465743657830785,
+    "pinca": null,
+    "alvo": 9.979663786127903e-15
+  },
+  {
+    "id": "forte",
+    "frame": 46,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 6.960727498434988,
+    "apoio": -8.465743657830785,
+    "pinca": null,
+    "alvo": 9.979663786127903e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 46,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 6.960727498434988,
+    "apoio": -8.465743657830785,
+    "pinca": null,
+    "alvo": 9.979663786127903e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 46,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 6.960727498434988,
+    "apoio": -8.465743657830785,
+    "pinca": null,
+    "alvo": 9.979663786127903e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 47,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 2.81737822139062,
+    "apoio": -5.757961097405996,
+    "pinca": null,
+    "alvo": 1.2442425513123379e-14
+  },
+  {
+    "id": "forte",
+    "frame": 47,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 2.81737822139062,
+    "apoio": -5.757961097405996,
+    "pinca": null,
+    "alvo": 1.2442425513123379e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 47,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 2.81737822139062,
+    "apoio": -5.757961097405996,
+    "pinca": null,
+    "alvo": 1.2442425513123379e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 47,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 2.81737822139062,
+    "apoio": -5.757961097405996,
+    "pinca": null,
+    "alvo": 1.2442425513123379e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 48,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 0.37675447253331384,
+    "apoio": -2.790743445721205,
+    "pinca": null,
+    "alvo": 9.441466109136565e-15
+  },
+  {
+    "id": "forte",
+    "frame": 48,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 0.37675447253331384,
+    "apoio": -2.790743445721205,
+    "pinca": null,
+    "alvo": 9.441466109136565e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 48,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 0.37675447253331384,
+    "apoio": -2.790743445721205,
+    "pinca": null,
+    "alvo": 9.441466109136565e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 48,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 0.37675447253331384,
+    "apoio": -2.790743445721205,
+    "pinca": null,
+    "alvo": 9.441466109136565e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 49,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 1.392511722880363,
+    "apoio": 0.41143095291067766,
+    "pinca": null,
+    "alvo": 8.881784197001252e-15
+  },
+  {
+    "id": "forte",
+    "frame": 49,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 1.392511722880363,
+    "apoio": 0.41143095291067766,
+    "pinca": null,
+    "alvo": 8.881784197001252e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 49,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 1.392511722880363,
+    "apoio": 0.41143095291067766,
+    "pinca": null,
+    "alvo": 8.881784197001252e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 49,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 1.392511722880363,
+    "apoio": 0.41143095291067766,
+    "pinca": null,
+    "alvo": 8.881784197001252e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 50,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 5.482105959117199,
+    "apoio": 3.715322621500718,
+    "pinca": null,
+    "alvo": 1.6091724337024826e-14
+  },
+  {
+    "id": "forte",
+    "frame": 50,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 5.482105959117199,
+    "apoio": 3.715322621500718,
+    "pinca": null,
+    "alvo": 1.6091724337024826e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 50,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 5.482105959117199,
+    "apoio": 3.715322621500718,
+    "pinca": null,
+    "alvo": 1.6091724337024826e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 50,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 5.482105959117199,
+    "apoio": 3.715322621500718,
+    "pinca": null,
+    "alvo": 1.6091724337024826e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 51,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 10.442576587986572,
+    "apoio": 6.8917706369370535,
+    "pinca": null,
+    "alvo": 1.2809491335957509e-14
+  },
+  {
+    "id": "forte",
+    "frame": 51,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 10.442576587986572,
+    "apoio": 6.8917706369370535,
+    "pinca": null,
+    "alvo": 1.2809491335957509e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 51,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 10.442576587986572,
+    "apoio": 6.8917706369370535,
+    "pinca": null,
+    "alvo": 1.2809491335957509e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 51,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 10.442576587986572,
+    "apoio": 6.8917706369370535,
+    "pinca": null,
+    "alvo": 1.2809491335957509e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 52,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 14.546192622663916,
+    "apoio": 9.765730436855392,
+    "pinca": null,
+    "alvo": 8.881784197001252e-15
+  },
+  {
+    "id": "forte",
+    "frame": 52,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 14.546192622663916,
+    "apoio": 9.765730436855392,
+    "pinca": null,
+    "alvo": 8.881784197001252e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 52,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 14.546192622663916,
+    "apoio": 9.765730436855392,
+    "pinca": null,
+    "alvo": 8.881784197001252e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 52,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 14.546192622663916,
+    "apoio": 9.765730436855392,
+    "pinca": null,
+    "alvo": 8.881784197001252e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 53,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 17.196487366992297,
+    "apoio": 12.157271382833187,
+    "pinca": null,
+    "alvo": 7.588599744428075e-15
+  },
+  {
+    "id": "forte",
+    "frame": 53,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 17.196487366992297,
+    "apoio": 12.157271382833187,
+    "pinca": null,
+    "alvo": 7.588599744428075e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 53,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 17.196487366992297,
+    "apoio": 12.157271382833187,
+    "pinca": null,
+    "alvo": 7.588599744428075e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 53,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 17.196487366992297,
+    "apoio": 12.157271382833187,
+    "pinca": null,
+    "alvo": 7.588599744428075e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 54,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 17.9899774711294,
+    "apoio": 13.952466695291946,
+    "pinca": null,
+    "alvo": 1.7852165294699933e-14
+  },
+  {
+    "id": "forte",
+    "frame": 54,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 17.9899774711294,
+    "apoio": 13.952466695291946,
+    "pinca": null,
+    "alvo": 1.7852165294699933e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 54,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 17.9899774711294,
+    "apoio": 13.952466695291946,
+    "pinca": null,
+    "alvo": 1.7852165294699933e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 54,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 17.9899774711294,
+    "apoio": 13.952466695291946,
+    "pinca": null,
+    "alvo": 1.7852165294699933e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 55,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 16.805861259726054,
+    "apoio": 15.044741804866703,
+    "pinca": null,
+    "alvo": 7.944109290391274e-15
+  },
+  {
+    "id": "forte",
+    "frame": 55,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 16.805861259726054,
+    "apoio": 15.044741804866703,
+    "pinca": null,
+    "alvo": 7.944109290391274e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 55,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 16.805861259726054,
+    "apoio": 15.044741804866703,
+    "pinca": null,
+    "alvo": 7.944109290391274e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 55,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 16.805861259726054,
+    "apoio": 15.044741804866703,
+    "pinca": null,
+    "alvo": 7.944109290391274e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 56,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 13.824409691928237,
+    "apoio": 15.31461680094742,
+    "pinca": null,
+    "alvo": 2.876656200481457e-14
+  },
+  {
+    "id": "forte",
+    "frame": 56,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 13.824409691928237,
+    "apoio": 15.31461680094742,
+    "pinca": null,
+    "alvo": 2.876656200481457e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 56,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 13.824409691928237,
+    "apoio": 15.31461680094742,
+    "pinca": null,
+    "alvo": 2.876656200481457e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 56,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 13.824409691928237,
+    "apoio": 15.31461680094742,
+    "pinca": null,
+    "alvo": 2.876656200481457e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 57,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 9.499521742007403,
+    "apoio": 15.413609457041389,
+    "pinca": null,
+    "alvo": 7.588599744428075e-15
+  },
+  {
+    "id": "forte",
+    "frame": 57,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 9.499521742007403,
+    "apoio": 15.413609457041389,
+    "pinca": null,
+    "alvo": 7.588599744428075e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 57,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 9.499521742007403,
+    "apoio": 15.413609457041389,
+    "pinca": null,
+    "alvo": 7.588599744428075e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 57,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 9.499521742007403,
+    "apoio": 15.413609457041389,
+    "pinca": null,
+    "alvo": 7.588599744428075e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 58,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 4.489622395132101,
+    "apoio": 15.981765936238503,
+    "pinca": null,
+    "alvo": 1.432144669219779e-14
+  },
+  {
+    "id": "forte",
+    "frame": 58,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 4.489622395132101,
+    "apoio": 15.981765936238503,
+    "pinca": null,
+    "alvo": 1.432144669219779e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 58,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 4.489622395132101,
+    "apoio": 15.981765936238503,
+    "pinca": null,
+    "alvo": 1.432144669219779e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 58,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 4.489622395132101,
+    "apoio": 15.981765936238503,
+    "pinca": null,
+    "alvo": 1.432144669219779e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 59,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -0.4425765879865713,
+    "apoio": 16.908061762272155,
+    "pinca": null,
+    "alvo": 2.6645352591003757e-15
+  },
+  {
+    "id": "forte",
+    "frame": 59,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -0.4425765879865713,
+    "apoio": 16.908061762272155,
+    "pinca": null,
+    "alvo": 2.6645352591003757e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 59,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -0.4425765879865713,
+    "apoio": 16.908061762272155,
+    "pinca": null,
+    "alvo": 2.6645352591003757e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 59,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -0.4425765879865713,
+    "apoio": 16.908061762272155,
+    "pinca": null,
+    "alvo": 2.6645352591003757e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 60,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -4.546192622663916,
+    "apoio": 18.08632794115624,
+    "pinca": null,
+    "alvo": 2.8435583831733384e-14
+  },
+  {
+    "id": "forte",
+    "frame": 60,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -4.546192622663916,
+    "apoio": 18.08632794115624,
+    "pinca": null,
+    "alvo": 2.8435583831733384e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 60,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -4.546192622663916,
+    "apoio": 18.08632794115624,
+    "pinca": null,
+    "alvo": 2.8435583831733384e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 60,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -4.546192622663916,
+    "apoio": 18.08632794115624,
+    "pinca": null,
+    "alvo": 2.8435583831733384e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 61,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -7.1964873669922955,
+    "apoio": 19.415692682216786,
+    "pinca": null,
+    "alvo": 6.217248937900877e-15
+  },
+  {
+    "id": "forte",
+    "frame": 61,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -7.1964873669922955,
+    "apoio": 19.415692682216786,
+    "pinca": null,
+    "alvo": 6.217248937900877e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 61,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -7.1964873669922955,
+    "apoio": 19.415692682216786,
+    "pinca": null,
+    "alvo": 6.217248937900877e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 61,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -7.1964873669922955,
+    "apoio": 19.415692682216786,
+    "pinca": null,
+    "alvo": 6.217248937900877e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 62,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -7.989977471129398,
+    "apoio": 20.80050743634706,
+    "pinca": null,
+    "alvo": 1.0658141036401503e-14
+  },
+  {
+    "id": "forte",
+    "frame": 62,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -7.989977471129398,
+    "apoio": 20.80050743634706,
+    "pinca": null,
+    "alvo": 1.0658141036401503e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 62,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -7.989977471129398,
+    "apoio": 20.80050743634706,
+    "pinca": null,
+    "alvo": 1.0658141036401503e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 62,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -7.989977471129398,
+    "apoio": 20.80050743634706,
+    "pinca": null,
+    "alvo": 1.0658141036401503e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 63,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -6.805861259726054,
+    "apoio": 22.14965964428086,
+    "pinca": null,
+    "alvo": 2.139016888732267e-14
+  },
+  {
+    "id": "forte",
+    "frame": 63,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -6.805861259726054,
+    "apoio": 22.14965964428086,
+    "pinca": null,
+    "alvo": 2.139016888732267e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 63,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -6.805861259726054,
+    "apoio": 22.14965964428086,
+    "pinca": null,
+    "alvo": 2.139016888732267e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 63,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -6.805861259726054,
+    "apoio": 22.14965964428086,
+    "pinca": null,
+    "alvo": 2.139016888732267e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 64,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -3.8244096919282438,
+    "apoio": 23.375171423247707,
+    "pinca": null,
+    "alvo": 1.724530548492318e-14
+  },
+  {
+    "id": "forte",
+    "frame": 64,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -3.8244096919282438,
+    "apoio": 23.375171423247707,
+    "pinca": null,
+    "alvo": 1.724530548492318e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 64,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -3.8244096919282438,
+    "apoio": 23.375171423247707,
+    "pinca": null,
+    "alvo": 1.724530548492318e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 64,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -3.8244096919282438,
+    "apoio": 23.375171423247707,
+    "pinca": null,
+    "alvo": 1.724530548492318e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 65,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 0.5004782579925644,
+    "apoio": 24.29363351377708,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "forte",
+    "frame": 65,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 0.5004782579925644,
+    "apoio": 24.29363351377708,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 65,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 0.5004782579925644,
+    "apoio": 24.29363351377708,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 65,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 0.5004782579925644,
+    "apoio": 24.29363351377708,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 66,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 5.510377604867857,
+    "apoio": 24.68566207801007,
+    "pinca": null,
+    "alvo": 2.8435583831733384e-14
+  },
+  {
+    "id": "forte",
+    "frame": 66,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 5.510377604867857,
+    "apoio": 24.68566207801007,
+    "pinca": null,
+    "alvo": 2.8435583831733384e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 66,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 5.510377604867857,
+    "apoio": 24.68566207801007,
+    "pinca": null,
+    "alvo": 2.8435583831733384e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 66,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 5.510377604867857,
+    "apoio": 24.68566207801007,
+    "pinca": null,
+    "alvo": 2.8435583831733384e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 67,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 10.442576587986538,
+    "apoio": 24.761695736023285,
+    "pinca": null,
+    "alvo": 2.02730493912521e-14
+  },
+  {
+    "id": "forte",
+    "frame": 67,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 10.442576587986538,
+    "apoio": 24.761695736023285,
+    "pinca": null,
+    "alvo": 2.02730493912521e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 67,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 10.442576587986538,
+    "apoio": 24.761695736023285,
+    "pinca": null,
+    "alvo": 2.02730493912521e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 67,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 10.442576587986538,
+    "apoio": 24.761695736023285,
+    "pinca": null,
+    "alvo": 2.02730493912521e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 68,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 14.546192622663888,
+    "apoio": 24.825127010067945,
+    "pinca": null,
+    "alvo": 1.0986160316453369e-14
+  },
+  {
+    "id": "forte",
+    "frame": 68,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 14.546192622663888,
+    "apoio": 24.825127010067945,
+    "pinca": null,
+    "alvo": 1.0986160316453369e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 68,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 14.546192622663888,
+    "apoio": 24.825127010067945,
+    "pinca": null,
+    "alvo": 1.0986160316453369e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 68,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 14.546192622663888,
+    "apoio": 24.825127010067945,
+    "pinca": null,
+    "alvo": 1.0986160316453369e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 69,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 17.196487366992283,
+    "apoio": 24.870593125681353,
+    "pinca": null,
+    "alvo": 1.3322676295501878e-14
+  },
+  {
+    "id": "forte",
+    "frame": 69,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 17.196487366992283,
+    "apoio": 24.870593125681353,
+    "pinca": null,
+    "alvo": 1.3322676295501878e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 69,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 17.196487366992283,
+    "apoio": 24.870593125681353,
+    "pinca": null,
+    "alvo": 1.3322676295501878e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 69,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 17.196487366992283,
+    "apoio": 24.870593125681353,
+    "pinca": null,
+    "alvo": 1.3322676295501878e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 70,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 17.9899774711294,
+    "apoio": 24.891551826677983,
+    "pinca": null,
+    "alvo": 2.5262392450514237e-14
+  },
+  {
+    "id": "forte",
+    "frame": 70,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 17.9899774711294,
+    "apoio": 24.891551826677983,
+    "pinca": null,
+    "alvo": 2.5262392450514237e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 70,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 17.9899774711294,
+    "apoio": 24.891551826677983,
+    "pinca": null,
+    "alvo": 2.5262392450514237e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 70,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 17.9899774711294,
+    "apoio": 24.891551826677983,
+    "pinca": null,
+    "alvo": 2.5262392450514237e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 71,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 16.805861259726075,
+    "apoio": 24.882125210833692,
+    "pinca": null,
+    "alvo": 1.7962296908674955e-14
+  },
+  {
+    "id": "forte",
+    "frame": 71,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 16.805861259726075,
+    "apoio": 24.882125210833692,
+    "pinca": null,
+    "alvo": 1.7962296908674955e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 71,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 16.805861259726075,
+    "apoio": 24.882125210833692,
+    "pinca": null,
+    "alvo": 1.7962296908674955e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 71,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 16.805861259726075,
+    "apoio": 24.882125210833692,
+    "pinca": null,
+    "alvo": 1.7962296908674955e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 72,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 13.824409691928269,
+    "apoio": 24.838552514225967,
+    "pinca": null,
+    "alvo": 2.6122110998465942e-14
+  },
+  {
+    "id": "forte",
+    "frame": 72,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 13.824409691928269,
+    "apoio": 24.838552514225967,
+    "pinca": null,
+    "alvo": 2.6122110998465942e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 72,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 13.824409691928269,
+    "apoio": 24.838552514225967,
+    "pinca": null,
+    "alvo": 2.6122110998465942e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 72,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 13.824409691928269,
+    "apoio": 24.838552514225967,
+    "pinca": null,
+    "alvo": 2.6122110998465942e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 73,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 9.499521742007438,
+    "apoio": 24.76023560501062,
+    "pinca": null,
+    "alvo": 2.3448583132868505e-14
+  },
+  {
+    "id": "forte",
+    "frame": 73,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 9.499521742007438,
+    "apoio": 24.76023560501062,
+    "pinca": null,
+    "alvo": 2.3448583132868505e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 73,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 9.499521742007438,
+    "apoio": 24.76023560501062,
+    "pinca": null,
+    "alvo": 2.3448583132868505e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 73,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 9.499521742007438,
+    "apoio": 24.76023560501062,
+    "pinca": null,
+    "alvo": 2.3448583132868505e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 74,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 4.489622395132133,
+    "apoio": 24.650357937422655,
+    "pinca": null,
+    "alvo": 1.778575899402738e-14
+  },
+  {
+    "id": "forte",
+    "frame": 74,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 4.489622395132133,
+    "apoio": 24.650357937422655,
+    "pinca": null,
+    "alvo": 1.778575899402738e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 74,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 4.489622395132133,
+    "apoio": 24.650357937422655,
+    "pinca": null,
+    "alvo": 1.778575899402738e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 74,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 4.489622395132133,
+    "apoio": 24.650357937422655,
+    "pinca": null,
+    "alvo": 1.778575899402738e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 75,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -0.4425765879865269,
+    "apoio": 24.516065285694026,
+    "pinca": null,
+    "alvo": 1.4238583238573986e-14
+  },
+  {
+    "id": "forte",
+    "frame": 75,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -0.4425765879865269,
+    "apoio": 24.516065285694026,
+    "pinca": null,
+    "alvo": 1.4238583238573986e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 75,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -0.4425765879865269,
+    "apoio": 24.516065285694026,
+    "pinca": null,
+    "alvo": 1.4238583238573986e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 75,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -0.4425765879865269,
+    "apoio": 24.516065285694026,
+    "pinca": null,
+    "alvo": 1.4238583238573986e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 76,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -4.546192622663886,
+    "apoio": 24.368211413342692,
+    "pinca": null,
+    "alvo": 1.9479273482635503e-14
+  },
+  {
+    "id": "forte",
+    "frame": 76,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -4.546192622663886,
+    "apoio": 24.368211413342692,
+    "pinca": null,
+    "alvo": 1.9479273482635503e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 76,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -4.546192622663886,
+    "apoio": 24.368211413342692,
+    "pinca": null,
+    "alvo": 1.9479273482635503e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 76,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -4.546192622663886,
+    "apoio": 24.368211413342692,
+    "pinca": null,
+    "alvo": 1.9479273482635503e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 77,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -6.672419550441834,
+    "apoio": 24.220687959047268,
+    "pinca": null,
+    "alvo": 1.3322676295501878e-14
+  },
+  {
+    "id": "forte",
+    "frame": 77,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -6.672419550441834,
+    "apoio": 24.220687959047268,
+    "pinca": null,
+    "alvo": 1.3322676295501878e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 77,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -6.672419550441834,
+    "apoio": 24.220687959047268,
+    "pinca": null,
+    "alvo": 1.3322676295501878e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 77,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -6.672419550441834,
+    "apoio": 24.220687959047268,
+    "pinca": null,
+    "alvo": 1.3322676295501878e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 78,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -5.960293491265432,
+    "apoio": 24.089368380873907,
+    "pinca": null,
+    "alvo": 5.687116766346677e-15
+  },
+  {
+    "id": "forte",
+    "frame": 78,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -5.960293491265432,
+    "apoio": 24.089368380873907,
+    "pinca": null,
+    "alvo": 5.687116766346677e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 78,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -5.960293491265432,
+    "apoio": 24.089368380873907,
+    "pinca": null,
+    "alvo": 5.687116766346677e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 78,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -5.960293491265432,
+    "apoio": 24.089368380873907,
+    "pinca": null,
+    "alvo": 5.687116766346677e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 79,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -3.0704129705158714,
+    "apoio": 23.990694918544364,
+    "pinca": null,
+    "alvo": 1.0695084443661336e-14
+  },
+  {
+    "id": "forte",
+    "frame": 79,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -3.0704129705158714,
+    "apoio": 23.990694918544364,
+    "pinca": null,
+    "alvo": 1.0695084443661336e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 79,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -3.0704129705158714,
+    "apoio": 23.990694918544364,
+    "pinca": null,
+    "alvo": 1.0695084443661336e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 79,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -3.0704129705158714,
+    "apoio": 23.990694918544364,
+    "pinca": null,
+    "alvo": 1.0695084443661336e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 80,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 0.5877951540358648,
+    "apoio": 23.939922041984687,
+    "pinca": null,
+    "alvo": 1.1546319456101628e-14
+  },
+  {
+    "id": "forte",
+    "frame": 80,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 0.5877951540358648,
+    "apoio": 23.939922041984687,
+    "pinca": null,
+    "alvo": 1.1546319456101628e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 80,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 0.5877951540358648,
+    "apoio": 23.939922041984687,
+    "pinca": null,
+    "alvo": 1.1546319456101628e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 80,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 0.5877951540358648,
+    "apoio": 23.939922041984687,
+    "pinca": null,
+    "alvo": 1.1546319456101628e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 81,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 2.761508384003144,
+    "apoio": 23.894084865434706,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "forte",
+    "frame": 81,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 2.761508384003144,
+    "apoio": 23.894084865434706,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 81,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 2.761508384003144,
+    "apoio": 23.894084865434706,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 81,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 2.761508384003144,
+    "apoio": 23.894084865434706,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 82,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 2.227894648908752,
+    "apoio": 23.81232231059971,
+    "pinca": null,
+    "alvo": 7.160723346098895e-15
+  },
+  {
+    "id": "forte",
+    "frame": 82,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 2.227894648908752,
+    "apoio": 23.81232231059971,
+    "pinca": null,
+    "alvo": 7.160723346098895e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 82,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 2.227894648908752,
+    "apoio": 23.81232231059971,
+    "pinca": null,
+    "alvo": 7.160723346098895e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 82,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 2.227894648908752,
+    "apoio": 23.81232231059971,
+    "pinca": null,
+    "alvo": 7.160723346098895e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 83,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -0.266139287234954,
+    "apoio": 24.62866647118267,
+    "pinca": null,
+    "alvo": 7.32410687763558e-15
+  },
+  {
+    "id": "forte",
+    "frame": 83,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -0.266139287234954,
+    "apoio": 24.62866647118267,
+    "pinca": null,
+    "alvo": 7.32410687763558e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 83,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -0.266139287234954,
+    "apoio": 24.62866647118267,
+    "pinca": null,
+    "alvo": 7.32410687763558e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 83,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -0.266139287234954,
+    "apoio": 24.62866647118267,
+    "pinca": null,
+    "alvo": 7.32410687763558e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 84,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -3.148148148148147,
+    "apoio": 20.699197264723125,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "forte",
+    "frame": 84,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -3.148148148148147,
+    "apoio": 20.699197264723125,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 84,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -3.148148148148147,
+    "apoio": 20.699197264723125,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 84,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -3.148148148148147,
+    "apoio": 20.699197264723125,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 85,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -5.185185185185187,
+    "apoio": 15.233549609784063,
+    "pinca": null,
+    "alvo": 1.9479273482635503e-14
+  },
+  {
+    "id": "forte",
+    "frame": 85,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -5.185185185185187,
+    "apoio": 15.233549609784063,
+    "pinca": null,
+    "alvo": 1.9479273482635503e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 85,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -5.185185185185187,
+    "apoio": 15.233549609784063,
+    "pinca": null,
+    "alvo": 1.9479273482635503e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 85,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -5.185185185185187,
+    "apoio": 15.233549609784063,
+    "pinca": null,
+    "alvo": 1.9479273482635503e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 86,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -6,
+    "apoio": 12.84938079077233,
+    "pinca": null,
+    "alvo": 1.4238583238573986e-14
+  },
+  {
+    "id": "forte",
+    "frame": 86,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -6,
+    "apoio": 12.84938079077233,
+    "pinca": null,
+    "alvo": 1.4238583238573986e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 86,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -6,
+    "apoio": 12.84938079077233,
+    "pinca": null,
+    "alvo": 1.4238583238573986e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 86,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -6,
+    "apoio": 12.84938079077233,
+    "pinca": null,
+    "alvo": 1.4238583238573986e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 87,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -6.312,
+    "apoio": 15.134762230480192,
+    "pinca": null,
+    "alvo": 1.551136925266137e-14
+  },
+  {
+    "id": "forte",
+    "frame": 87,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -6.312,
+    "apoio": 15.134762230480192,
+    "pinca": null,
+    "alvo": 1.551136925266137e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 87,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -6.312,
+    "apoio": 15.134762230480192,
+    "pinca": null,
+    "alvo": 1.551136925266137e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 87,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -6.312,
+    "apoio": 15.134762230480192,
+    "pinca": null,
+    "alvo": 1.551136925266137e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 88,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -7.056,
+    "apoio": 18.407053063538683,
+    "pinca": null,
+    "alvo": 2.5262392450514237e-14
+  },
+  {
+    "id": "forte",
+    "frame": 88,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -7.056,
+    "apoio": 18.407053063538683,
+    "pinca": null,
+    "alvo": 2.5262392450514237e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 88,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -7.056,
+    "apoio": 18.407053063538683,
+    "pinca": null,
+    "alvo": 2.5262392450514237e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 88,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -7.056,
+    "apoio": 18.407053063538683,
+    "pinca": null,
+    "alvo": 2.5262392450514237e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 89,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -7.944,
+    "apoio": 19.221645854377357,
+    "pinca": null,
+    "alvo": 1.778575899402738e-14
+  },
+  {
+    "id": "forte",
+    "frame": 89,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -7.944,
+    "apoio": 19.221645854377357,
+    "pinca": null,
+    "alvo": 1.778575899402738e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 89,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -7.944,
+    "apoio": 19.221645854377357,
+    "pinca": null,
+    "alvo": 1.778575899402738e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 89,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -7.944,
+    "apoio": 19.221645854377357,
+    "pinca": null,
+    "alvo": 1.778575899402738e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 90,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -8.688,
+    "apoio": 17.75693689184118,
+    "pinca": null,
+    "alvo": 2.5121479338940402e-14
+  },
+  {
+    "id": "forte",
+    "frame": 90,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -8.688,
+    "apoio": 17.75693689184118,
+    "pinca": null,
+    "alvo": 2.5121479338940402e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 90,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -8.688,
+    "apoio": 17.75693689184118,
+    "pinca": null,
+    "alvo": 2.5121479338940402e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 90,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -8.688,
+    "apoio": 17.75693689184118,
+    "pinca": null,
+    "alvo": 2.5121479338940402e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 91,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -9,
+    "apoio": 15.295865760078868,
+    "pinca": null,
+    "alvo": 3.972054645195637e-15
+  },
+  {
+    "id": "forte",
+    "frame": 91,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -9,
+    "apoio": 15.295865760078868,
+    "pinca": null,
+    "alvo": 3.972054645195637e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 91,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -9,
+    "apoio": 15.295865760078868,
+    "pinca": null,
+    "alvo": 3.972054645195637e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 91,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -9,
+    "apoio": 15.295865760078868,
+    "pinca": null,
+    "alvo": 3.972054645195637e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 92,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -7.944988618784624,
+    "apoio": 12.415570390719267,
+    "pinca": null,
+    "alvo": 2.9912630806181737e-14
+  },
+  {
+    "id": "forte",
+    "frame": 92,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -7.569068362763037,
+    "apoio": 12.415570390719267,
+    "pinca": null,
+    "alvo": 2.9912630806181737e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 92,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -7.728582655439041,
+    "apoio": 12.415570390719267,
+    "pinca": null,
+    "alvo": 2.9912630806181737e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 92,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -7.728582655439041,
+    "apoio": 12.415570390719267,
+    "pinca": null,
+    "alvo": 2.9912630806181737e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 93,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -5.623963580110797,
+    "apoio": 9.34665107452497,
+    "pinca": null,
+    "alvo": 2.487296051779077e-14
+  },
+  {
+    "id": "forte",
+    "frame": 93,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -4.421018760841719,
+    "apoio": 9.34665107452497,
+    "pinca": null,
+    "alvo": 2.487296051779077e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 93,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -4.9314644974049315,
+    "apoio": 9.34665107452497,
+    "pinca": null,
+    "alvo": 2.487296051779077e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 93,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -4.9314644974049315,
+    "apoio": 9.34665107452497,
+    "pinca": null,
+    "alvo": 2.487296051779077e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 94,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -3.302938541436969,
+    "apoio": 6.521473076967368,
+    "pinca": null,
+    "alvo": 5.687116766346677e-15
+  },
+  {
+    "id": "forte",
+    "frame": 94,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -1.2729691589204002,
+    "apoio": 6.521473076967368,
+    "pinca": null,
+    "alvo": 5.687116766346677e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 94,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -2.134346339370822,
+    "apoio": 6.521473076967368,
+    "pinca": null,
+    "alvo": 5.687116766346677e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 94,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -2.134346339370822,
+    "apoio": 6.521473076967368,
+    "pinca": null,
+    "alvo": 5.687116766346677e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 95,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -2.247927160221593,
+    "apoio": 3.9215728559797753,
+    "pinca": 8.379058453350833e-14,
+    "alvo": 7.444291678311382e-15
+  },
+  {
+    "id": "forte",
+    "frame": 95,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 0.15796247831656274,
+    "apoio": 3.9215728559797753,
+    "pinca": 8.286281022897839e-14,
+    "alvo": 7.444291678311382e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 95,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -0.8629289948098631,
+    "apoio": 3.9215728559797753,
+    "pinca": 8.788928253162695e-14,
+    "alvo": 7.444291678311382e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 95,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -0.8629289948098631,
+    "apoio": 3.9215728559797753,
+    "pinca": 8.788928253162695e-14,
+    "alvo": 7.444291678311382e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 96,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -0.07534188335580438,
+    "apoio": 1.3999112580206656,
+    "pinca": 2.139016888732267e-14,
+    "alvo": 2.5137175360052498e-14
+  },
+  {
+    "id": "forte",
+    "frame": 96,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 2.54984529833348,
+    "apoio": 1.3999112580206656,
+    "pinca": 2.5618982671915017e-14,
+    "alvo": 2.5137175360052498e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 96,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 1.442035858139434,
+    "apoio": 1.3999112580206656,
+    "pinca": 5.549516171688151e-14,
+    "alvo": 2.5137175360052498e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 96,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 1.442035858139434,
+    "apoio": 1.3999112580206656,
+    "pinca": 5.549516171688151e-14,
+    "alvo": 2.5137175360052498e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 97,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 2.193261975441146,
+    "apoio": -0.6529762403166615,
+    "pinca": 2.5121479338940402e-14,
+    "alvo": 1.1382899616642112e-14
+  },
+  {
+    "id": "forte",
+    "frame": 97,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 4.9819543709598975,
+    "apoio": -0.6529762403166615,
+    "pinca": 1.7763568394002505e-14,
+    "alvo": 1.1382899616642112e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 97,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 3.8103330179310433,
+    "apoio": -0.6529762403166615,
+    "pinca": 1.4210854715202004e-14,
+    "alvo": 1.1382899616642112e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 97,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 3.8103330179310433,
+    "apoio": -0.6529762403166615,
+    "pinca": 1.4210854715202004e-14,
+    "alvo": 1.1382899616642112e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 98,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 2.9986975758050676,
+    "apoio": -1.745271904918127,
+    "pinca": 3.826389734580363e-14,
+    "alvo": 2.1610313646285627e-14
+  },
+  {
+    "id": "forte",
+    "frame": 98,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 4.520218970880819,
+    "apoio": -1.745271904918127,
+    "pinca": 2.929642751054232e-14,
+    "alvo": 2.1610313646285627e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 98,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 3.8637183806924895,
+    "apoio": -1.745271904918127,
+    "pinca": 3.275440170573379e-14,
+    "alvo": 2.1610313646285627e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 98,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 3.8637183806924895,
+    "apoio": -1.745271904918127,
+    "pinca": 3.275440170573379e-14,
+    "alvo": 2.1610313646285627e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 99,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 2.0113739895627987,
+    "apoio": -0.11136053953055125,
+    "pinca": 1.0658141036401503e-14,
+    "alvo": 1.464821375527116e-14
+  },
+  {
+    "id": "forte",
+    "frame": 99,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 2.6661484091649754,
+    "apoio": -0.11136053953055125,
+    "pinca": 2.1316282072803006e-14,
+    "alvo": 1.464821375527116e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 99,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 2.358976553485604,
+    "apoio": -0.11136053953055125,
+    "pinca": 3.0145775206728485e-14,
+    "alvo": 1.464821375527116e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 99,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 2.358976553485604,
+    "apoio": -0.11136053953055125,
+    "pinca": 3.0145775206728485e-14,
+    "alvo": 1.464821375527116e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 100,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 0.4102901262164096,
+    "apoio": 1.1782310797051423,
+    "pinca": 4.7829871682254534e-14,
+    "alvo": 8.343678738167853e-15
+  },
+  {
+    "id": "forte",
+    "frame": 100,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 0.44322513091708515,
+    "apoio": 1.1782310797051423,
+    "pinca": 4.278033777464534e-14,
+    "alvo": 8.343678738167853e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 100,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 0.3853079445561889,
+    "apoio": 1.1782310797051423,
+    "pinca": 3.826389734580363e-14,
+    "alvo": 8.343678738167853e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 100,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 0.3853079445561889,
+    "apoio": 1.1782310797051423,
+    "pinca": 3.826389734580363e-14,
+    "alvo": 8.343678738167853e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 101,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -1.0092564259940673,
+    "apoio": 3.238196894114708,
+    "pinca": 2.5433559371059913e-14,
+    "alvo": 8.343678738167853e-15
+  },
+  {
+    "id": "forte",
+    "frame": 101,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -1.385535485338778,
+    "apoio": 3.238196894114708,
+    "pinca": 2.864289338439558e-14,
+    "alvo": 8.343678738167853e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 101,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -1.2799772260706277,
+    "apoio": 3.238196894114708,
+    "pinca": 2.3832327871173822e-14,
+    "alvo": 8.343678738167853e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 101,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -1.2799772260706277,
+    "apoio": 3.238196894114708,
+    "pinca": 2.3832327871173822e-14,
+    "alvo": 8.343678738167853e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 102,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -1.6659037444840123,
+    "apoio": 6.530868495309051,
+    "pinca": 7.230885201553725e-14,
+    "alvo": 6.0402662910232525e-15
+  },
+  {
+    "id": "forte",
+    "frame": 102,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -2.2708075773772407,
+    "apoio": 6.530868495309051,
+    "pinca": 5.1237965343830035e-14,
+    "alvo": 6.0402662910232525e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 102,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -2.07416532477464,
+    "apoio": 6.530868495309051,
+    "pinca": 3.826389734580363e-14,
+    "alvo": 6.0402662910232525e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 102,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -2.07416532477464,
+    "apoio": 6.530868495309051,
+    "pinca": 3.826389734580363e-14,
+    "alvo": 6.0402662910232525e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 103,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -0.9298534109029788,
+    "apoio": 10.493215737701803,
+    "pinca": 8.675098290975413e-14,
+    "alvo": 2.4868995751603507e-14
+  },
+  {
+    "id": "forte",
+    "frame": 103,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -1.627714958762681,
+    "apoio": 10.493215737701803,
+    "pinca": 6.029155041345697e-14,
+    "alvo": 2.4868995751603507e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 103,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -1.3944334203679318,
+    "apoio": 10.493215737701803,
+    "pinca": 4.3366397107056194e-14,
+    "alvo": 2.4868995751603507e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 103,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -1.3944334203679318,
+    "apoio": 10.493215737701803,
+    "pinca": 4.3366397107056194e-14,
+    "alvo": 2.4868995751603507e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 104,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": -0.47658035857196124,
+    "apoio": 14.57643618784482,
+    "pinca": null,
+    "alvo": 1.4210854715202004e-14
+  },
+  {
+    "id": "forte",
+    "frame": 104,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": -1.1505097545846228,
+    "apoio": 14.57643618784482,
+    "pinca": null,
+    "alvo": 1.4210854715202004e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 104,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": -0.9252282689468954,
+    "apoio": 14.57643618784482,
+    "pinca": null,
+    "alvo": 1.4210854715202004e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 104,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": -0.9252282689468954,
+    "apoio": 14.57643618784482,
+    "pinca": null,
+    "alvo": 1.4210854715202004e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 105,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 0.7381914216751659,
+    "apoio": 18.220529061219622,
+    "pinca": null,
+    "alvo": 9.441466109136565e-15
+  },
+  {
+    "id": "forte",
+    "frame": 105,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 0.12840019261257307,
+    "apoio": 18.220529061219622,
+    "pinca": null,
+    "alvo": 9.441466109136565e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 105,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 0.33224153686148283,
+    "apoio": 18.220529061219622,
+    "pinca": null,
+    "alvo": 9.441466109136565e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 105,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 0.33224153686148283,
+    "apoio": 18.220529061219622,
+    "pinca": null,
+    "alvo": 9.441466109136565e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 106,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 2.4968908647195143,
+    "apoio": 19.86139544176922,
+    "pinca": null,
+    "alvo": 1.0986160316453369e-14
+  },
+  {
+    "id": "forte",
+    "frame": 106,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 1.979956384823439,
+    "apoio": 19.86139544176922,
+    "pinca": null,
+    "alvo": 1.0986160316453369e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 106,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 2.152757524375105,
+    "apoio": 19.86139544176922,
+    "pinca": null,
+    "alvo": 1.0986160316453369e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 106,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 2.152757524375105,
+    "apoio": 19.86139544176922,
+    "pinca": null,
+    "alvo": 1.0986160316453369e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 107,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 4.581946905442196,
+    "apoio": 19.720883537324426,
+    "pinca": null,
+    "alvo": 1.3322676295501878e-14
+  },
+  {
+    "id": "forte",
+    "frame": 107,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 4.175100324042507,
+    "apoio": 19.720883537324426,
+    "pinca": null,
+    "alvo": 1.3322676295501878e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 107,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 4.3111012209118735,
+    "apoio": 19.720883537324426,
+    "pinca": null,
+    "alvo": 1.3322676295501878e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 107,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 4.3111012209118735,
+    "apoio": 19.720883537324426,
+    "pinca": null,
+    "alvo": 1.3322676295501878e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 108,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 6.775788478724322,
+    "apoio": 19.631016291458536,
+    "pinca": null,
+    "alvo": 3.66205343881779e-15
+  },
+  {
+    "id": "forte",
+    "frame": 108,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 6.48477351226431,
+    "apoio": 19.631016291458536,
+    "pinca": null,
+    "alvo": 3.66205343881779e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 108,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 6.5820541537896915,
+    "apoio": 19.631016291458536,
+    "pinca": null,
+    "alvo": 3.66205343881779e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 108,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 6.5820541537896915,
+    "apoio": 19.631016291458536,
+    "pinca": null,
+    "alvo": 3.66205343881779e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 109,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 8.860844519447001,
+    "apoio": 19.653080247729804,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "forte",
+    "frame": 109,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 8.679917451483375,
+    "apoio": 19.653080247729804,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 109,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 8.740397850326458,
+    "apoio": 19.653080247729804,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 109,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 8.740397850326458,
+    "apoio": 19.653080247729804,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 110,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 10.61954396249135,
+    "apoio": 19.78967596627774,
+    "pinca": null,
+    "alvo": 2.1773961606419445e-14
+  },
+  {
+    "id": "forte",
+    "frame": 110,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 10.531473643694241,
+    "apoio": 19.78967596627774,
+    "pinca": null,
+    "alvo": 2.1773961606419445e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 110,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 10.560913837840081,
+    "apoio": 19.78967596627774,
+    "pinca": null,
+    "alvo": 2.1773961606419445e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 110,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 10.560913837840081,
+    "apoio": 19.78967596627774,
+    "pinca": null,
+    "alvo": 2.1773961606419445e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 111,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 11.834315742738477,
+    "apoio": 19.995877583533,
+    "pinca": null,
+    "alvo": 1.7962296908674955e-14
+  },
+  {
+    "id": "forte",
+    "frame": 111,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 11.810383590891437,
+    "apoio": 19.995877583533,
+    "pinca": null,
+    "alvo": 1.7962296908674955e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 111,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 11.81838364364846,
+    "apoio": 19.995877583533,
+    "pinca": null,
+    "alvo": 1.7962296908674955e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 111,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 11.81838364364846,
+    "apoio": 19.995877583533,
+    "pinca": null,
+    "alvo": 1.7962296908674955e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 112,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 12.287588795069496,
+    "apoio": 20.25516188107099,
+    "pinca": null,
+    "alvo": 2.1482170038296686e-14
+  },
+  {
+    "id": "forte",
+    "frame": 112,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 12.287588795069496,
+    "apoio": 20.25516188107099,
+    "pinca": null,
+    "alvo": 2.1482170038296686e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 112,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 12.287588795069496,
+    "apoio": 20.25516188107099,
+    "pinca": null,
+    "alvo": 2.1482170038296686e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 112,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 12.287588795069496,
+    "apoio": 20.25516188107099,
+    "pinca": null,
+    "alvo": 2.1482170038296686e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 113,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 10.076085522386165,
+    "apoio": 20.55362220137465,
+    "pinca": null,
+    "alvo": 1.7962296908674955e-14
+  },
+  {
+    "id": "forte",
+    "frame": 113,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 10.076085522386165,
+    "apoio": 20.55362220137465,
+    "pinca": null,
+    "alvo": 1.7962296908674955e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 113,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 10.076085522386165,
+    "apoio": 20.55362220137465,
+    "pinca": null,
+    "alvo": 1.7962296908674955e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 113,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 10.076085522386165,
+    "apoio": 20.55362220137465,
+    "pinca": null,
+    "alvo": 1.7962296908674955e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 114,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 9.295356337498106,
+    "apoio": 20.87697166868952,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "forte",
+    "frame": 114,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 9.295356337498106,
+    "apoio": 20.87697166868952,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 114,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 9.295356337498106,
+    "apoio": 20.87697166868952,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 114,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 9.295356337498106,
+    "apoio": 20.87697166868952,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 115,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 9.222611462402938,
+    "apoio": 21.211022156983745,
+    "pinca": null,
+    "alvo": 3.66205343881779e-15
+  },
+  {
+    "id": "forte",
+    "frame": 115,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 9.222611462402938,
+    "apoio": 21.211022156983745,
+    "pinca": null,
+    "alvo": 3.66205343881779e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 115,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 9.222611462402938,
+    "apoio": 21.211022156983745,
+    "pinca": null,
+    "alvo": 3.66205343881779e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 115,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 9.222611462402938,
+    "apoio": 21.211022156983745,
+    "pinca": null,
+    "alvo": 3.66205343881779e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 116,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 9.649705141833124,
+    "apoio": 21.542072276748286,
+    "pinca": null,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "forte",
+    "frame": 116,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 9.649705141833124,
+    "apoio": 21.542072276748286,
+    "pinca": null,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 116,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 9.649705141833124,
+    "apoio": 21.542072276748286,
+    "pinca": null,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 116,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 9.649705141833124,
+    "apoio": 21.542072276748286,
+    "pinca": null,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 117,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 10.453888252646948,
+    "apoio": 21.857203444272045,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "forte",
+    "frame": 117,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 10.453888252646948,
+    "apoio": 21.857203444272045,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 117,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 10.453888252646948,
+    "apoio": 21.857203444272045,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 117,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 10.453888252646948,
+    "apoio": 21.857203444272045,
+    "pinca": null,
+    "alvo": 2.4884851026246754e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 118,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 11.625865370898737,
+    "apoio": 22.144478502685615,
+    "pinca": null,
+    "alvo": 1.831026719408895e-14
+  },
+  {
+    "id": "forte",
+    "frame": 118,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 11.625865370898737,
+    "apoio": 22.144478502685615,
+    "pinca": null,
+    "alvo": 1.831026719408895e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 118,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 11.625865370898737,
+    "apoio": 22.144478502685615,
+    "pinca": null,
+    "alvo": 1.831026719408895e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 118,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 11.625865370898737,
+    "apoio": 22.144478502685615,
+    "pinca": null,
+    "alvo": 1.831026719408895e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 119,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 13.19483640315184,
+    "apoio": 22.393034919695083,
+    "pinca": null,
+    "alvo": 7.160723346098895e-15
+  },
+  {
+    "id": "forte",
+    "frame": 119,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 13.19483640315184,
+    "apoio": 22.393034919695083,
+    "pinca": null,
+    "alvo": 7.160723346098895e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 119,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 13.19483640315184,
+    "apoio": 22.393034919695083,
+    "pinca": null,
+    "alvo": 7.160723346098895e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 119,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 13.19483640315184,
+    "apoio": 22.393034919695083,
+    "pinca": null,
+    "alvo": 7.160723346098895e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 120,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 15.243473936988266,
+    "apoio": 22.593064188456765,
+    "pinca": null,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "forte",
+    "frame": 120,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 15.243473936988266,
+    "apoio": 22.593064188456765,
+    "pinca": null,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 120,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 15.243473936988266,
+    "apoio": 22.593064188456765,
+    "pinca": null,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 120,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 15.243473936988266,
+    "apoio": 22.593064188456765,
+    "pinca": null,
+    "alvo": 1.0695084443661335e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 121,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 18,
+    "apoio": 22.73567035388487,
+    "pinca": null,
+    "alvo": 1.4458497151625688e-14
+  },
+  {
+    "id": "forte",
+    "frame": 121,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 18,
+    "apoio": 22.73567035388487,
+    "pinca": null,
+    "alvo": 1.4458497151625688e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 121,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 22.73567035388487,
+    "pinca": null,
+    "alvo": 1.4458497151625688e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 121,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 22.73567035388487,
+    "pinca": null,
+    "alvo": 1.4458497151625688e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 122,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 18,
+    "apoio": 22.812603077274048,
+    "pinca": null,
+    "alvo": 2.6719264945447424e-14
+  },
+  {
+    "id": "forte",
+    "frame": 122,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 18,
+    "apoio": 22.812603077274048,
+    "pinca": null,
+    "alvo": 2.6719264945447424e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 122,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 22.812603077274048,
+    "pinca": null,
+    "alvo": 2.6719264945447424e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 122,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 22.812603077274048,
+    "pinca": null,
+    "alvo": 2.6719264945447424e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 123,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 18,
+    "apoio": 22.842971633404886,
+    "pinca": null,
+    "alvo": 8.379058453350832e-15
+  },
+  {
+    "id": "forte",
+    "frame": 123,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 18,
+    "apoio": 22.842971633404886,
+    "pinca": null,
+    "alvo": 8.379058453350832e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 123,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 22.842971633404886,
+    "pinca": null,
+    "alvo": 8.379058453350832e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 123,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 22.842971633404886,
+    "pinca": null,
+    "alvo": 8.379058453350832e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 124,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 18,
+    "apoio": 22.85018542674004,
+    "pinca": null,
+    "alvo": 2.6122110998465942e-14
+  },
+  {
+    "id": "forte",
+    "frame": 124,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 18,
+    "apoio": 22.85018542674004,
+    "pinca": null,
+    "alvo": 2.6122110998465942e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 124,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 22.85018542674004,
+    "pinca": null,
+    "alvo": 2.6122110998465942e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 124,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 22.85018542674004,
+    "pinca": null,
+    "alvo": 2.6122110998465942e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 125,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 18,
+    "apoio": 22.86576564475604,
+    "pinca": null,
+    "alvo": 1.0805156823142814e-14
+  },
+  {
+    "id": "forte",
+    "frame": 125,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 18,
+    "apoio": 22.86576564475604,
+    "pinca": null,
+    "alvo": 1.0805156823142814e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 125,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 22.86576564475604,
+    "pinca": null,
+    "alvo": 1.0805156823142814e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 125,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 22.86576564475604,
+    "pinca": null,
+    "alvo": 1.0805156823142814e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 126,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 18,
+    "apoio": 22.915576577689535,
+    "pinca": null,
+    "alvo": 2.2765799233284225e-14
+  },
+  {
+    "id": "forte",
+    "frame": 126,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 18,
+    "apoio": 22.915576577689535,
+    "pinca": null,
+    "alvo": 2.2765799233284225e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 126,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 22.915576577689535,
+    "pinca": null,
+    "alvo": 2.2765799233284225e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 126,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 22.915576577689535,
+    "pinca": null,
+    "alvo": 2.2765799233284225e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 127,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 18,
+    "apoio": 22.98337936079747,
+    "pinca": null,
+    "alvo": 1.0805156823142814e-14
+  },
+  {
+    "id": "forte",
+    "frame": 127,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 18,
+    "apoio": 22.98337936079747,
+    "pinca": null,
+    "alvo": 1.0805156823142814e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 127,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 22.98337936079747,
+    "pinca": null,
+    "alvo": 1.0805156823142814e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 127,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 22.98337936079747,
+    "pinca": null,
+    "alvo": 1.0805156823142814e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 128,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 18,
+    "apoio": 23.052153447673504,
+    "pinca": null,
+    "alvo": 2.6407442894293542e-14
+  },
+  {
+    "id": "forte",
+    "frame": 128,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 18,
+    "apoio": 23.052153447673504,
+    "pinca": null,
+    "alvo": 2.6407442894293542e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 128,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 23.052153447673504,
+    "pinca": null,
+    "alvo": 2.6407442894293542e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 128,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 23.052153447673504,
+    "pinca": null,
+    "alvo": 2.6407442894293542e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 129,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 18,
+    "apoio": 23.10889238455252,
+    "pinca": null,
+    "alvo": 2.847716647714797e-14
+  },
+  {
+    "id": "forte",
+    "frame": 129,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 18,
+    "apoio": 23.10889238455252,
+    "pinca": null,
+    "alvo": 2.847716647714797e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 129,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 23.10889238455252,
+    "pinca": null,
+    "alvo": 2.847716647714797e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 129,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 23.10889238455252,
+    "pinca": null,
+    "alvo": 2.847716647714797e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 130,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 18,
+    "apoio": 23.142970049211613,
+    "pinca": null,
+    "alvo": 1.464821375527116e-14
+  },
+  {
+    "id": "forte",
+    "frame": 130,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 18,
+    "apoio": 23.142970049211613,
+    "pinca": null,
+    "alvo": 1.464821375527116e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 130,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 23.142970049211613,
+    "pinca": null,
+    "alvo": 1.464821375527116e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 130,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 18,
+    "apoio": 23.142970049211613,
+    "pinca": null,
+    "alvo": 1.464821375527116e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 131,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 15.993277553440041,
+    "apoio": 23.147561537264437,
+    "pinca": null,
+    "alvo": 1.0986160316453369e-14
+  },
+  {
+    "id": "forte",
+    "frame": 131,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 15.993277553440041,
+    "apoio": 23.147561537264437,
+    "pinca": null,
+    "alvo": 1.0986160316453369e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 131,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 15.993277553440041,
+    "apoio": 23.147561537264437,
+    "pinca": null,
+    "alvo": 1.0986160316453369e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 131,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 15.993277553440041,
+    "apoio": 23.147561537264437,
+    "pinca": null,
+    "alvo": 1.0986160316453369e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 132,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 13.548544053433854,
+    "apoio": 23.12058386445176,
+    "pinca": null,
+    "alvo": 1.7852165294699933e-14
+  },
+  {
+    "id": "forte",
+    "frame": 132,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 13.548544053433854,
+    "apoio": 23.12058386445176,
+    "pinca": null,
+    "alvo": 1.7852165294699933e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 132,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 13.548544053433854,
+    "apoio": 23.12058386445176,
+    "pinca": null,
+    "alvo": 1.7852165294699933e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 132,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 13.548544053433854,
+    "apoio": 23.12058386445176,
+    "pinca": null,
+    "alvo": 1.7852165294699933e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 133,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 11.216582868938431,
+    "apoio": 23.06510116924244,
+    "pinca": null,
+    "alvo": 9.441466109136565e-15
+  },
+  {
+    "id": "forte",
+    "frame": 133,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 11.216582868938431,
+    "apoio": 23.06510116924244,
+    "pinca": null,
+    "alvo": 9.441466109136565e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 133,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 11.216582868938431,
+    "apoio": 23.06510116924244,
+    "pinca": null,
+    "alvo": 9.441466109136565e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 133,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 11.216582868938431,
+    "apoio": 23.06510116924244,
+    "pinca": null,
+    "alvo": 9.441466109136565e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 134,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 9.209532266738645,
+    "apoio": 22.989148650807465,
+    "pinca": null,
+    "alvo": 1.2809491335957509e-14
+  },
+  {
+    "id": "forte",
+    "frame": 134,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 9.209532266738645,
+    "apoio": 22.989148650807465,
+    "pinca": null,
+    "alvo": 1.2809491335957509e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 134,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 9.209532266738645,
+    "apoio": 22.989148650807465,
+    "pinca": null,
+    "alvo": 1.2809491335957509e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 134,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 9.209532266738645,
+    "apoio": 22.989148650807465,
+    "pinca": null,
+    "alvo": 1.2809491335957509e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 135,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 7.701122024686793,
+    "apoio": 22.904952513442026,
+    "pinca": null,
+    "alvo": 2.842170943040401e-14
+  },
+  {
+    "id": "forte",
+    "frame": 135,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 7.701122024686793,
+    "apoio": 22.904952513442026,
+    "pinca": null,
+    "alvo": 2.842170943040401e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 135,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 7.701122024686793,
+    "apoio": 22.904952513442026,
+    "pinca": null,
+    "alvo": 2.842170943040401e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 135,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 7.701122024686793,
+    "apoio": 22.904952513442026,
+    "pinca": null,
+    "alvo": 2.842170943040401e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 136,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 6.806858586265804,
+    "apoio": 22.82754954685595,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "forte",
+    "frame": 136,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 6.806858586265804,
+    "apoio": 22.82754954685595,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 136,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 6.806858586265804,
+    "apoio": 22.82754954685595,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 136,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 6.806858586265804,
+    "apoio": 22.82754954685595,
+    "pinca": null,
+    "alvo": 4.440892098500626e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 137,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 6.572073599085657,
+    "apoio": 22.78111285433556,
+    "pinca": null,
+    "alvo": 5.0242958677880805e-15
+  },
+  {
+    "id": "forte",
+    "frame": 137,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 6.572073599085657,
+    "apoio": 22.78111285433556,
+    "pinca": null,
+    "alvo": 5.0242958677880805e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 137,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 6.572073599085657,
+    "apoio": 22.78111285433556,
+    "pinca": null,
+    "alvo": 5.0242958677880805e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 137,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 6.572073599085657,
+    "apoio": 22.78111285433556,
+    "pinca": null,
+    "alvo": 5.0242958677880805e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 138,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 6.969449948414418,
+    "apoio": 22.781677270156706,
+    "pinca": null,
+    "alvo": 5.0242958677880805e-15
+  },
+  {
+    "id": "forte",
+    "frame": 138,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 6.969449948414418,
+    "apoio": 22.781677270156706,
+    "pinca": null,
+    "alvo": 5.0242958677880805e-15
+  },
+  {
+    "id": "idosa",
+    "frame": 138,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 6.969449948414418,
+    "apoio": 22.781677270156706,
+    "pinca": null,
+    "alvo": 5.0242958677880805e-15
+  },
+  {
+    "id": "cartoon",
+    "frame": 138,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 6.969449948414418,
+    "apoio": 22.781677270156706,
+    "pinca": null,
+    "alvo": 5.0242958677880805e-15
+  },
+  {
+    "id": "bebe",
+    "frame": 139,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 7.906359408624244,
+    "apoio": 22.800924765207355,
+    "pinca": null,
+    "alvo": 1.4458497151625688e-14
+  },
+  {
+    "id": "forte",
+    "frame": 139,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 7.906359408624244,
+    "apoio": 22.800924765207355,
+    "pinca": null,
+    "alvo": 1.4458497151625688e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 139,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 7.906359408624244,
+    "apoio": 22.800924765207355,
+    "pinca": null,
+    "alvo": 1.4458497151625688e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 139,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 7.906359408624244,
+    "apoio": 22.800924765207355,
+    "pinca": null,
+    "alvo": 1.4458497151625688e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 140,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 9.241020922065216,
+    "apoio": 22.80909675744283,
+    "pinca": null,
+    "alvo": 2.6407442894293542e-14
+  },
+  {
+    "id": "forte",
+    "frame": 140,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 9.241020922065216,
+    "apoio": 22.80909675744283,
+    "pinca": null,
+    "alvo": 2.6407442894293542e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 140,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 9.241020922065216,
+    "apoio": 22.80909675744283,
+    "pinca": null,
+    "alvo": 2.6407442894293542e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 140,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 9.241020922065216,
+    "apoio": 22.80909675744283,
+    "pinca": null,
+    "alvo": 2.6407442894293542e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 141,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 9.706873267944957,
+    "apoio": 22.806046363010182,
+    "pinca": null,
+    "alvo": 1.0658141036401503e-14
+  },
+  {
+    "id": "forte",
+    "frame": 141,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 9.706873267944957,
+    "apoio": 22.806046363010182,
+    "pinca": null,
+    "alvo": 1.0658141036401503e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 141,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 9.706873267944957,
+    "apoio": 22.806046363010182,
+    "pinca": null,
+    "alvo": 1.0658141036401503e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 141,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 9.706873267944957,
+    "apoio": 22.806046363010182,
+    "pinca": null,
+    "alvo": 1.0658141036401503e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 142,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 10.166562407815036,
+    "apoio": 22.794707474808774,
+    "pinca": null,
+    "alvo": 1.6304788408914756e-14
+  },
+  {
+    "id": "forte",
+    "frame": 142,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 10.166562407815036,
+    "apoio": 22.794707474808774,
+    "pinca": null,
+    "alvo": 1.6304788408914756e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 142,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 10.166562407815036,
+    "apoio": 22.794707474808774,
+    "pinca": null,
+    "alvo": 1.6304788408914756e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 142,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 10.166562407815036,
+    "apoio": 22.794707474808774,
+    "pinca": null,
+    "alvo": 1.6304788408914756e-14
+  },
+  {
+    "id": "bebe",
+    "frame": 143,
+    "dedos": 5,
+    "alcance": 34,
+    "desvio": 10.518181001587891,
+    "apoio": 22.781591409682164,
+    "pinca": null,
+    "alvo": 1.4238583238573986e-14
+  },
+  {
+    "id": "forte",
+    "frame": 143,
+    "dedos": 5,
+    "alcance": 44,
+    "desvio": 10.518181001587891,
+    "apoio": 22.781591409682164,
+    "pinca": null,
+    "alvo": 1.4238583238573986e-14
+  },
+  {
+    "id": "idosa",
+    "frame": 143,
+    "dedos": 5,
+    "alcance": 40,
+    "desvio": 10.518181001587891,
+    "apoio": 22.781591409682164,
+    "pinca": null,
+    "alvo": 1.4238583238573986e-14
+  },
+  {
+    "id": "cartoon",
+    "frame": 143,
+    "dedos": 4,
+    "alcance": 40,
+    "desvio": 10.518181001587891,
+    "apoio": 22.781591409682164,
+    "pinca": null,
+    "alvo": 1.4238583238573986e-14
+  }
+]
