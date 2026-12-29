@@ -202,6 +202,7 @@ Forge.fx = (() => {
   }
   Forge.adapters.set("fx", (cv, p) => (f) => draw(cv.getContext("2d"), p, f));
   function audit(p) {
+    if(p.adapter==="camada")return p.layers.length===p.frames?[]:[{erro:"Faltam camadas"}];
     const issues = [];
     if (!(p.force >= 0.6 && p.force <= 1.1))
       issues.push({ erro: "Intensidade fora da faixa" });
@@ -211,3 +212,22 @@ Forge.fx = (() => {
   }
   return { draw, water, flame, audit };
 })();
+
+// Camadas esparsas RGBA em linhas horizontais. Não dependem de decodificação assíncrona.
+Forge.adapters.set('camada',(cv,p)=>{
+ const c=cv.getContext('2d'),data=c.createImageData(p.width,p.height)
+ return f=>{
+ const raw=atob(p.layers[f]),out=data.data
+ out.fill(0)
+ for(let i=0;i<raw.length;){
+ const byte=()=>raw.charCodeAt(i++),word=()=>byte()+256*byte()
+ const x=word(),y=word(),n=word()
+ if(!n||x+n>p.width||y>=p.height||i+4*n>raw.length)throw Error('Linha inválida')
+ let j=4*(x+y*p.width)
+ for(let k=0;k<4*n;k++)out[j++]=byte()
+ }
+ c.putImageData(data,0,0)
+ if(p.background){c.save();c.globalCompositeOperation='destination-over';c.fillStyle=p.background;c.fillRect(0,0,p.width,p.height);c.restore()}
+ return {chains:[]}
+ }
+})

@@ -3293,6 +3293,7 @@ Forge.fx = (() => {
   }
   Forge.adapters.set("fx", (cv, p) => (f) => draw(cv.getContext("2d"), p, f));
   function audit(p) {
+    if(p.adapter==="camada")return p.layers.length===p.frames?[]:[{erro:"Faltam camadas"}];
     const issues = [];
     if (!(p.force >= 0.6 && p.force <= 1.1))
       issues.push({ erro: "Intensidade fora da faixa" });
@@ -3302,6 +3303,25 @@ Forge.fx = (() => {
   }
   return { draw, water, flame, audit };
 })();
+
+// Camadas esparsas RGBA em linhas horizontais. Não dependem de decodificação assíncrona.
+Forge.adapters.set('camada',(cv,p)=>{
+ const c=cv.getContext('2d'),data=c.createImageData(p.width,p.height)
+ return f=>{
+ const raw=atob(p.layers[f]),out=data.data
+ out.fill(0)
+ for(let i=0;i<raw.length;){
+ const byte=()=>raw.charCodeAt(i++),word=()=>byte()+256*byte()
+ const x=word(),y=word(),n=word()
+ if(!n||x+n>p.width||y>=p.height||i+4*n>raw.length)throw Error('Linha inválida')
+ let j=4*(x+y*p.width)
+ for(let k=0;k<4*n;k++)out[j++]=byte()
+ }
+ c.putImageData(data,0,0)
+ if(p.background){c.save();c.globalCompositeOperation='destination-over';c.fillStyle=p.background;c.fillRect(0,0,p.width,p.height);c.restore()}
+ return {chains:[]}
+ }
+})
 
 Forge.exportMP4 = async (p) => {
   const out = document.createElement("canvas"),
@@ -3709,7 +3729,7 @@ const examples={"Dez movimentos": {"adapter": "anatomia", "kind": "painel", "nam
 let project,render,f=0,playing=false,start,raf,historyList=[],pins=[],drag=null
 const $=id=>document.getElementById(id),canvas=$('cv'),ctx=canvas.getContext('2d')
 const selected=()=>project.actors?.find(a=>a.id===$('actor').value)
-const effects=()=>project.adapter==='fx'
+const effects=()=>['fx','camada'].includes(project.adapter)
 const anatomy=()=>project.adapter==='anatomia'||effects()
 $('force').onpointerdown=remember
 $('force').oninput=()=>{project.force=+$('force').value;seek(f)}
@@ -3740,7 +3760,7 @@ function load(p,reset=true){
  $('general').hidden=nose()||anatomy()
  $('actor').hidden=anatomy()
  $('sectionTitle').textContent=anatomy()?'ACADEMIA  /  '+p.name:'PERSONAGEM'
- $('fxPanel').hidden=!effects()
+ $('fxPanel').hidden=p.adapter!=='fx'
  $('force').value=p.force??1
  $('walk').hidden=p.kind!=='perfil'
  $('flexPanel').hidden=p.flex==null
@@ -3750,7 +3770,7 @@ function load(p,reset=true){
  $('gait').value=p.style
  for(const k of ['pace','bounce','flex'])$(k).value=p[k]??1
  }
- $('help').textContent=effects()?'A intensidade ajusta a velocidade do fluxo ou do lançamento. Salve o JSON para reutilizar o efeito.':anatomy()?'Escolha Caminhada • Nina para testar os dez ciclos ou abra uma articulação para ajustar a flexão.':nose()?'Arraste os pontos da perna. A pose se repete a cada 32 quadros.':'Arraste o ponto laranja para girar a peça ou o verde para deslocar o personagem. O giro cria uma chave no quadro atual.'
+ $('help').textContent=p.adapter==='camada'?'Camada extraída do vídeo. Use PNG para preservar a transparência quando background for null.':effects()?'A intensidade ajusta a velocidade do fluxo ou do lançamento. Salve o JSON para reutilizar o efeito.':anatomy()?'Escolha Caminhada • Nina para testar os dez ciclos ou abra uma articulação para ajustar a flexão.':nose()?'Arraste os pontos da perna. A pose se repete a cada 32 quadros.':'Arraste o ponto laranja para girar a peça ou o verde para deslocar o personagem. O giro cria uma chave no quadro atual.'
  options($('actor'),nose()?['Perna F','Perna G']:(p.actors||[]).map(a=>a.id))
  $('ticks').replaceChildren()
  if(p.frames<=400)for(let i=0;i<p.frames;i++){const item=document.createElement('button');item.title='Quadro '+i;item.onclick=()=>seek(i);$('ticks').append(item)}
