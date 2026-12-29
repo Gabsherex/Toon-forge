@@ -1,0 +1,134 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toon Forge 3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141619;color:#eeeae1;font:14px system-ui;--hot:#ffae70;accent-color:var(--hot)}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 22px;background:#212327}header{border-bottom:1px solid #393b40}strong{font-size:22px;letter-spacing:-1px}b{color:var(--hot)}small,p{color:#bbbcc3;line-height:1.6}button,select,.btn{cursor:pointer;color:inherit;background:#303238;border:1px solid #44464d;border-radius:7px;padding:9px 12px;font:inherit}button:hover,.btn:hover{border-color:var(--hot)}.primary{color:#321c10;background:var(--hot);font-weight:650}.push{margin-left:auto}main{display:grid;grid-template-columns:minmax(0,1fr) 256px}aside{padding:20px;background:#212327;border-left:1px solid #393b40}h4{font-size:11px;letter-spacing:1.8px;color:#c1c2cb;margin:0 0 14px}hr{border:0;border-top:1px solid #41434b;margin:20px 0}aside select,aside input,aside button{width:100%;margin:6px 0}label{display:block;color:#cccfd4}#stage{display:flex;align-items:center;justify-content:center;gap:10px;padding:20px;height:clamp(375px,63vh,860px);background:radial-gradient(#303238 1px,transparent 1px) 0 0/18px 18px}canvas,video{min-width:0;max-width:100%;max-height:100%;touch-action:none}canvas{cursor:crosshair}#stage.dual>*{max-width:49%}#bar{flex:1;min-width:100px}output{font:14px monospace}#msg{white-space:pre-wrap;max-height:190px;overflow:auto}footer{border-top:1px solid #393b40}#ticks{display:flex;gap:2px;padding:10px 20px;background:#222428}#ticks button{flex:1;padding:0;height:26px;border-radius:2px;border:none;min-width:1px}#ticks .key{background:#7fbda9}#ticks .now{background:var(--hot)}#ticks button:nth-child(5n+1){border-top:3px solid #787d87}input[type=file]{display:none}input[type=number]{padding:7px;background:#141619;border:0;color:white} @media(max-width:780px){main{display:block}header,nav{padding:9px}#stage{height:42vh;padding:6px}aside{padding:12px}#ticks{overflow:auto}}
+</style>
+<header><strong><b>◈</b> Toon Forge</strong><small>3.0</small><select id="projectList"></select><label class="btn push">Abrir JSON<input id="file" type=file accept=".json"></label><button id="save">Salvar projeto</button><button id="png">PNG</button><button class="primary" id="exportBtn">↓ Exportar MP4</button></header>
+<main><article><nav><span id="details"></span><label class="btn push">Comparar vídeo<input id="refFile" type=file accept="video/*"></label><button id="closeRef" hidden>Fechar comparação</button></nav>
+<div id="stage"><canvas id="cv"></canvas><video id="ref" muted hidden playsinline></video></div>
+<nav><button id="prev">◀</button><button id="play" class="primary">▶ Reproduzir</button><button id="next">▶</button><output id="frameInfo"></output><input type=range min=0 id="bar"><select id="rate"><option value="1">100%</option><option value=".5">50%</option><option value=".25">25%</option></select><label><input type=checkbox id="repeat"> Loop</label></nav><div id="ticks"></div></article>
+<aside><h4>PERSONAGEM</h4><select id="actor"></select>
+<div id="general"><label>Peça<select id="bone"></select></label><label>Movimento<select id="action"></select></label>
+<label>Início em quadros<input id="startAt" type=number min=0></label><label>Duração em quadros<input id="duration" type=number min=1></label><label>Peso<input id="weight" type=range min=0 max=1.5 step=.05></label><label>Altura do pulo<input id="heightInput" type=range min=0 max=240></label><label>Elasticidade<input id="elastic" type=range min=0 max=1.6 step=.05></label>
+<label>Giro em graus<input type=number id="angle" step=1></label><button id="key">＋ Fixar pose</button><button id="remove">Remover giro e posição</button></div>
+<hr><label><input style="width:auto" type=checkbox id="handles"> Editar articulações</label><p id="help"></p><button id="undo">Desfazer</button><button id="audit">Verificar cena</button><p id="msg" role="status"></p></aside></main><footer><small>Espaço para reproduzir　 ·　 ← → para navegar　 ·　 Salve o JSON antes de trocar de projeto.</small></footer>
+<script>/*LIB*/</script>
+<script>
+const examples=/*EXAMPLES*/
+let project,render,f=0,playing=false,start,raf,historyList=[],pins=[],drag=null
+const $=id=>document.getElementById(id),canvas=$('cv'),ctx=canvas.getContext('2d')
+const selected=()=>project.actors?.find(a=>a.id===$('actor').value)
+const nose=()=>project.adapter==='nariz'
+const statusText=s=>$('msg').textContent=s
+function options(el,items){el.replaceChildren(...items.map(i=>new Option(i,i)))}
+function remember(){historyList.push([structuredClone(project),f,$('actor').value,$('bone').value]);if(historyList.length>30)historyList.shift()}
+function stop(){playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Reproduzir';$('ref').pause()}
+function load(p,reset=true){
+ stop()
+ const draw=Forge.load(canvas,p)
+ project=p;render=draw;f=0
+ if(reset)historyList=[]
+ $('bar').max=p.frames-1;$('repeat').checked=!!p.loop
+ $('details').textContent=p.width+' × '+p.height+'　 ·　'+p.fps+' fps　 ·　'+(p.frames/p.fps).toFixed(2)+' s'
+ $('general').hidden=nose()
+ $('help').textContent=nose()?'Arraste os pontos da perna. A pose se repete a cada 32 quadros.':'Arraste o ponto laranja para girar a peça ou o verde para deslocar o personagem. O giro cria uma chave no quadro atual.'
+ options($('actor'),nose()?['Perna F','Perna G']:p.actors.map(a=>a.id))
+ $('ticks').replaceChildren()
+ if(p.frames<=400)for(let i=0;i<p.frames;i++){const item=document.createElement('button');item.title='Quadro '+i;item.onclick=()=>seek(i);$('ticks').append(item)}
+ statusText('');updateActor()
+}
+function updateActor(){
+ if(!nose()){
+ const a=selected();options($('bone'),project.characters[a.model].parts.map(p=>p.id))
+ const clip=a.clips?.[0]||{};$('startAt').value=clip.start??0;$('duration').value=clip.length??project.frames;$('weight').value=clip.weight??1;$('action').value=clip.move||'parado';$('heightInput').value=clip.height??130;$('elastic').value=clip.elasticity??1
+ }
+ seek(f)
+}
+function show(){
+ let state=render(f);pins=[]
+ $('frameInfo').textContent=f+' / '+(project.frames-1);$('bar').value=f
+ if(nose()){
+ const leg=project.model[$('actor').value.slice(-1)][f%32],k=canvas.width/project.size
+ for(let i=0;i<leg.length;i+=2)pins.push({x:leg[i]*k,y:leg[i+1]*k,leg,i,k})
+ }else{
+ const a=selected(),id=$('bone').value,b=state.states.get(a.id).bones.get(id)
+ let pivot=state.camera.multiply(b.pivot),world=state.camera.multiply(b.matrix)
+ let tip=world.transformPoint(new DOMPoint(...(b.part.tip||[0,-44])))
+ pins.push({x:pivot.e,y:pivot.f,root:true,camera:state.camera},{x:tip.x,y:tip.y,pivot,b})
+ $('angle').value=+Forge.sample(a.poses?.[id],f,'angle').toFixed(1)
+ }
+ if($('handles').checked&&!playing){
+ ctx.save();ctx.resetTransform();ctx.lineWidth=2;ctx.strokeStyle='#172735'
+ ctx.beginPath();for(const pin of pins)ctx.lineTo(pin.x,pin.y);ctx.stroke()
+ for(const pin of pins){ctx.fillStyle=pin.root?'#6efebc':'#ff973d';ctx.beginPath();ctx.arc(pin.x,pin.y,8*canvas.width/Math.max(250,canvas.clientWidth),0,Math.PI*2);ctx.fill();ctx.stroke()}
+ ctx.restore()
+ }
+ const keys=selected()?.poses?.[$('bone').value]||[]
+ Array.from($('ticks').children).forEach((el,i)=>el.className=f===i?'now':keys.some(k=>k.f===i)?'key':'')
+}
+function seek(n){stop();f=(n+project.frames)%project.frames;show();if(!$('ref').hidden)$('ref').currentTime=f/project.fps}
+function tick(now){
+ let n=Math.floor((now-start)*project.fps*+$('rate').value/1000)
+ if(n>=project.frames&&!$('repeat').checked)return seek(project.frames-1)
+ const i=Math.max(0,n)%project.frames
+ if(i!==f){f=i;show();if(!$('ref').hidden&&Math.abs($('ref').currentTime-f/project.fps)>.06)$('ref').currentTime=f/project.fps}
+ raf=requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{if(playing)return seek(f);if(f===project.frames-1)seek(0);playing=true;show()
+ const rate=+$('rate').value;start=performance.now()-1000*f/project.fps/rate
+ if(!$('ref').hidden){$('ref').playbackRate=rate;$('ref').play().catch(()=>{})}
+ $('play').textContent='Ⅱ Pausar';raf=requestAnimationFrame(tick)}
+$('rate').onchange=()=>{if(playing){seek(f);$('play').click()}}
+$('prev').onclick=()=>seek(f-1);$('next').onclick=()=>seek(f+1);$('bar').oninput=e=>seek(+e.target.value)
+$('handles').onchange=$('bone').onchange=()=>seek(f);$('actor').onchange=updateActor
+function key(list,props){
+ let k=list.find(k=>k.f===f)
+ if(!k){k={f};list.push(k)}
+ Object.assign(k,props)
+}
+function rotate(v){const a=selected();a.poses??={};key(a.poses[$('bone').value]??=[],{angle:v});show()}
+$('key').onclick=$('angle').onchange=()=>{stop();remember();rotate(+$('angle').value)}
+$('remove').onclick=()=>{stop();remember();const a=selected(),id=$('bone').value;if(a.poses?.[id])a.poses[id]=a.poses[id].filter(k=>k.f!==f);if(a.keys)a.keys=a.keys.filter(k=>k.f!==f);show()}
+function point(e){const r=canvas.getBoundingClientRect();return new DOMPoint((e.clientX-r.x)*canvas.width/r.width,(e.clientY-r.y)*canvas.height/r.height)}
+canvas.onpointerdown=e=>{
+ if(!$('handles').checked)return
+ stop();const p=point(e),d=q=>Math.hypot(p.x-q.x,p.y-q.y)
+ const pin=pins.sort((a,b)=>d(a)-d(b))[0];if(d(pin)>19*canvas.width/canvas.clientWidth)return
+ remember();canvas.setPointerCapture(e.pointerId)
+ const keys=selected()?.keys
+ drag={pin,p,x:Forge.sample(keys,f,'x'),y:Forge.sample(keys,f,'y'),angle:+$('angle').value}
+}
+canvas.onpointermove=e=>{
+ if(!drag)return
+ const {pin,p,x,y,angle}=drag,q=point(e)
+ if(pin.leg){pin.leg[pin.i]=q.x/pin.k;pin.leg[pin.i+1]=q.y/pin.k}
+ else if(pin.root){const inv=pin.camera.inverse(),u=inv.transformPoint(q),v=inv.transformPoint(p);key(selected().keys??=[],{x:x+u.x-v.x,y:y+u.y-v.y})}
+ else{const dir=v=>{let w=pin.pivot.inverse().transformPoint(v);return Math.atan2(w.y,w.x)},a=dir(q)-dir(p);return rotate(angle+Math.atan2(Math.sin(a),Math.cos(a))*180/Math.PI)}
+ show()
+}
+canvas.onlostpointercapture=()=>drag=null
+$('undo').onclick=()=>{if(!historyList.length)return;let [p,i,a,b]=historyList.pop();load(p,false);$('actor').value=a;updateActor();$('bone').value=b;seek(i)}
+options($('action'),Forge.moves)
+for(const [id,k] of [['action','move'],['duration','length'],['weight','weight'],['startAt','start'],['heightInput','height'],['elastic','elasticity']])$(id).onchange=e=>{
+ stop();remember();let a=selected();a.clips??=[];let clip=a.clips[0]??={move:'parado'};clip[k]=k==='move'?e.target.value:Math.max(k==='length'?1:0,+e.target.value)
+ if(clip.move==='expressao')clip.value='feliz';show()
+}
+$('audit').onclick=()=>{stop();try{const issues=nose()?Forge.auditNose(project):Forge.validate(project);statusText(issues.length?issues.length+' avisos\n'+issues.slice(0,20).map(v=>Object.values(v).join(' · ')).join('\n'):'Sem alertas automáticos. Revise o movimento e o traço.')}catch(e){statusText(e.message)}}
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('save').onclick=()=>download(new Blob([JSON.stringify(project)]),project.name+'.toon.json')
+$('png').onclick=()=>{stop();render(f);canvas.toBlob(blob=>download(blob,project.name+'-'+f+'.png'));show()}
+$('exportBtn').onclick=async()=>{
+ stop();const p=structuredClone(project)
+ $('exportBtn').disabled=true
+ try{
+ download(await Forge.exportMP4(p),p.name+'.mp4')
+ }catch(e){statusText('Use render.py ou um navegador com WebCodecs H.264. '+e.message)}finally{$('exportBtn').disabled=false}
+}
+$('file').onchange=async e=>{const old=project;try{load(JSON.parse(await e.target.files[0].text()))}catch(err){load(old);statusText(err.message)}e.target.value=''}
+$('refFile').onchange=e=>{let video=$('ref');video.src=URL.createObjectURL(e.target.files[0]);video.hidden=$('closeRef').hidden=false;$('stage').classList.add('dual');video.onloadedmetadata=()=>seek(f)}
+$('closeRef').onclick=()=>{let v=$('ref');v.pause();URL.revokeObjectURL(v.src);v.removeAttribute('src');v.hidden=$('closeRef').hidden=true;$('stage').classList.remove('dual');$('refFile').value=''}
+document.onkeydown=e=>{if(['INPUT','SELECT','BUTTON'].includes(e.target.tagName))return;let id={ArrowRight:'next',ArrowLeft:'prev',' ':'play'}[e.key];if(id){e.preventDefault();$(id).click()}}
+options($('projectList'),Object.keys(examples))
+$('projectList').onchange=()=>load(structuredClone(examples[$('projectList').value]))
+$('projectList').onchange()
+window.ToonForge={load,seek,get project(){return project},canvas}
+</script></html>

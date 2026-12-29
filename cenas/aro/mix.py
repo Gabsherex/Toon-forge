@@ -1,7 +1,9 @@
+import json
+config=json.load(open("projeto.json"))
 import numpy as np, soundfile as sf
 from scipy.signal import resample,butter,sosfilt
 R=44100
-mix=np.zeros((13*R,2));rng=np.random.default_rng(15)
+mix=np.zeros((round(config['frames']*R/config['fps']),2));rng=np.random.default_rng(15)
 stems={}
 track='Passos e aro'
 def clip(name):
@@ -57,7 +59,7 @@ for i in range(9):
  fx(t-.112,.135,350,831,.138,.13,.47,1)
  fx(t,.09,519,190,.156,.15,.37)
 for n,(label,x) in enumerate(stems.items()):
- sf.write(str(n)+'.wav',x,R)
+ sf.write('faixa-'+config['tracks'][n]+'.wav',x,R)
  mix+=x
 mix=np.tanh(1.63*mix)
 mix[-8000:]*=np.linspace(1,0,8000)[:,None]

@@ -5,8 +5,8 @@ O-Aro.html toca a cena usando os desenhos vetoriais e seis faixas de áudio loca
 
 Arquivos de produção
 Corrida.toon.json contém o menino e o aro. cena.js contém as poses, a corrida, o cachorro, a nuvem e a coreografia final. No console do navegador, ToonForge.seek(224) exibe uma pose. O índice começa em zero.
-render.py gera os quadros pelo Chromium. mix.py combina os efeitos e cria as seis faixas numeradas. Para ajustar volumes no MP4, altere o terceiro argumento de add em mix.py ou multiplique x pelo ganho desejado no laço de stems antes da soma.
-Em Linux, use Python com numpy, scipy, soundfile e playwright, Chromium em /usr/bin/chromium, FFmpeg e bash. Dentro da pasta, bash montar.sh produz Aro.mp4 e python player.py recompila o HTML. A renderização substitui os arquivos de saída locais.
+render.py gera os quadros pelo Chromium. mix.py combina os efeitos e cria as seis faixas nomeadas. Para ajustar volumes no MP4, altere o terceiro argumento de add em mix.py ou multiplique x pelo ganho desejado no laço de stems antes da soma.
+Em Linux, use Python com numpy, scipy, soundfile e playwright, Chromium detectado pelo runtime, FFmpeg e bash. Execute bash montar.sh na raiz para gerar o MP4 e o HTML. Execute python cenas/aro/montar_player.py para atualizar apenas o HTML. A renderização substitui os arquivos de saída locais.
 As amostras já estão incluídas. Para regenerar com o Stable Audio 3 sm-sfx, instale o runtime TFLite oficial e defina a variável SA3 com o caminho completo de optimized/tflite. Use o ambiente Python da instalação ao chamar bash efeitos.sh. Pesos e runtime não fazem parte do ZIP.
 
 Revisão 2 • Modelo de personagem

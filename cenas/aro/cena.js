@@ -87,8 +87,8 @@ g(258+16*sin(16*t+i),0,7*t,.9,()=>d('M0 -28L7 -8L28 -5L12 7L17 27L0 16L-19 27L-1
 })
 })
 }
-let tempo=0;function draw(f){tempo=f/25;
-let t=f/25;c.lineCap=c.lineJoin='round';c.fillStyle=bg;c.fillRect(0,0,960,640)
+let tempo=0;function draw(f){tempo=f/config.fps;
+let t=f/config.fps;c.lineCap=c.lineJoin='round';c.fillStyle=bg;c.fillRect(0,0,config.width,config.height)
 if(t<6.55){c.save();c.globalAlpha=1-ease((t-6.33)/.20);
 let scare=t>=2.48,v=ease((t-3.02)/1.5),{menino:m,cao:q}=plano.atores(t),j=(f+Math.floor(Math.max(0,t-3.1)*15))%48
 if(scare)for(let i=0;i<8;i++)g(940-(t*1030+i*398)%1090,55+i*62,Math.atan(plano.inclinacao),v,()=>l('M0 0h84',i%3?sh:'#e9c6ab',3))

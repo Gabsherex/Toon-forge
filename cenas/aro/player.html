@@ -2,20 +2,20 @@
 <style>
 *{box-sizing:border-box}body{background:#161b21;color:#faf2e1;font:15px system-ui;margin:3vh auto;width:min(96%,1150px)}header,nav,main{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{margin-bottom:20px}strong{font-size:23px}small{color:#acbac6}b{color:#ffab73}main{align-items:start}article{flex:3;min-width:min(100%,500px)}aside{background:#222b35;padding:20px;flex:1;border-radius:15px;min-width:255px}canvas{display:block;width:100%;border-radius:14px}button{cursor:pointer;border:none;background:#394655;padding:11px;border-radius:7px;color:#fff}button:hover,#play{background:#ffab73;color:#252529}nav{margin:15px 0}input{accent-color:#ffab73}input[type=range]{width:100%;margin:9px 0 16px}#time{flex:1;min-width:100px;margin:0}output{float:right;font-size:13px}h3{margin:0 0 18px}
 </style>
-<header><strong><b>◈</b> Toon Forge</strong>　<small>O aro e o amigo　 /　 25 fps</small></header>
-<main><article><canvas id=cv width=960 height=640></canvas><nav><button id=play>▶ Assistir</button><input type=range id=time min=0 max=324 value=0><span id=pos></span></nav><nav id=cuts></nav><label><input type=checkbox id=guide> Mostrar eixo de corrida e apoios</label></article><aside><h3>Mixagem</h3><div id=panel></div><button id=reset>Restaurar volumes</button></aside></main>
+<header><strong><b>◈</b> Toon Forge</strong>　<small>O aro e o amigo　 /　 FPS fps</small></header>
+<main><article><canvas id=cv width=WIDTH height=HEIGHT></canvas><nav><button id=play>▶ Assistir</button><input type=range id=time min=0 max=LAST value=0><span id=pos></span></nav><nav id=cuts></nav><label><input type=checkbox id=guide> Mostrar eixo de corrida e apoios</label></article><aside><h3>Mixagem</h3><div id=panel></div><button id=reset>Restaurar volumes</button></aside></main>
 <script>
-const p=PROJECT;
+
 SCENE
 const tracks=AUDIO,ctx=new AudioContext(),gains=tracks.map(()=>ctx.createGain()),bus=ctx.createWaveShaper()
 bus.curve=Float32Array.from({length:4097},(_,i)=>.91*Math.tanh(1.63*(i/2048-1)))
 bus.connect(ctx.destination)
 const sounds=Promise.all(tracks.map(src=>ctx.decodeAudioData(Uint8Array.from(atob(src),x=>x.charCodeAt(0)).buffer)))
 let nodes=[],start=0,frame=0,playing=false,raf
-function show(i){frame=i;time.value=i;pos.textContent=(i/25).toFixed(2)+' / 13 s';draw(i);if(guide.checked&&i<164)plano.guia(i/25)}
+function show(i){frame=i;time.value=i;pos.textContent=(i/config.fps).toFixed(2)+" / "+config.frames/config.fps+" s";draw(i);if(guide.checked&&i<164)plano.guia(i/config.fps)}
 function stop(){playing=false;cancelAnimationFrame(raf);nodes.forEach(x=>x.stop());nodes=[];play.textContent='▶ Assistir'}
-function tick(){if(!playing)return;let j=Math.floor((ctx.currentTime-start)*25);if(j>=325){stop();show(324);return}if(frame!==j)show(Math.max(0,j));raf=requestAnimationFrame(tick)}
-async function playNow(){if(playing)return stop();await ctx.resume();const buffers=await sounds;if(frame===324)show(0);let at=ctx.currentTime+.03;start=at-frame/25;nodes=buffers.map((b,i)=>{let s=ctx.createBufferSource();s.buffer=b;s.connect(gains[i]);s.start(at,frame/25);return s});playing=true;play.textContent='Ⅱ Pausar';tick()}
+function tick(){if(!playing)return;let j=Math.floor((ctx.currentTime-start)*config.fps);if(j>=config.frames){stop();show((config.frames-1));return}if(frame!==j)show(Math.max(0,j));raf=requestAnimationFrame(tick)}
+async function playNow(){if(playing)return stop();await ctx.resume();const buffers=await sounds;if(frame===(config.frames-1))show(0);let at=ctx.currentTime+.03;start=at-frame/25;nodes=buffers.map((b,i)=>{let s=ctx.createBufferSource();s.buffer=b;s.connect(gains[i]);s.start(at,frame/25);return s});playing=true;play.textContent='Ⅱ Pausar';tick()}
 function jump(i){stop();show(i)}
 play.onclick=playNow;time.oninput=()=>jump(+time.value)
 ;['Passos e aro','Latido','Susto e salto','Nuvem','Risada','Lambidas'].forEach((label,i)=>{
