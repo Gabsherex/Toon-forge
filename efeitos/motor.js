@@ -35,7 +35,12 @@ Forge.fx = (() => {
       previous.force === p.force &&
       previous.frames === p.frames;
     if (reuse) src.set(previous.src);
-    for (let k = reuse ? f : f - 26; k <= f; k++) {
+    if (p.backend==="cpp" && Forge.cpp) {
+      const core=Forge.cpp
+      new Float32Array(core.memory.buffer,core.input(),w*h).set(src)
+      const out=core.fire(reuse?f:f-26,f,p.frames,p.force)
+      src.set(new Float32Array(core.memory.buffer,out,w*h))
+    } else for (let k = reuse ? f : f - 26; k <= f; k++) {
       const t = (T * k) / p.frames;
       const cx = 240 + 108 * sin(2 * t),
         cy = 154 + 38 * sin(4 * t + 0.35);
@@ -127,9 +132,17 @@ Forge.fx = (() => {
       );
     if (t < 1.35) {
       c.globalAlpha = min(1, (1.35 - t) * 6);
+      const mesh=p.backend==="cpp" && Forge.cpp ?
+        new Float64Array(Forge.cpp.memory.buffer,Forge.cpp.water(t,p.force,radius),6*361*4):null
       for (const side of [-1, 1]) {
         for (let layer = 0; layer < 3; layer++) {
           const path = new Path2D();
+          if(mesh){
+            const start=((side<0?0:3)+layer)*361*4
+            path.moveTo(mesh[start],mesh[start+1])
+            for(let n=start+4;n<=start+1440;n+=4)path.lineTo(mesh[n],mesh[n+1])
+            for(let n=start+1440;n>=start;n-=4)path.lineTo(mesh[n+2],mesh[n+3])
+          }else{
           for (let i = 0; i <= 360; i++) {
             const a = (side * PI * i) / 360;
             const z = height(a) * (1 - 0.16 * layer) * (1 - 0.46 * sin(a) ** 2);
@@ -142,6 +155,7 @@ Forge.fx = (() => {
           for (let i = 360; i >= 0; i--) {
             const a = (side * PI * i) / 360;
             path.lineTo(480 + radius * cos(a), base + sin(a) * radius * 0.094);
+          }
           }
           path.closePath();
           const shade = c.createLinearGradient(0, 200, 0, 420);

@@ -1,0 +1,13 @@
+{
+  "adapter": "fx",
+  "kind": "agua",
+  "name": "Água • Impacto C++",
+  "width": 960,
+  "height": 540,
+  "frames": 72,
+  "fps": 24,
+  "loop": true,
+  "force": 1,
+  "background": "#000000",
+  "backend": "cpp"
+}
