@@ -1,0 +1,32 @@
+{
+  "adapter": "fx",
+  "kind": "fogo",
+  "name": "Fogo • Feitiço",
+  "width": 960,
+  "height": 540,
+  "frames": 72,
+  "fps": 24,
+  "loop": true,
+  "force": 1,
+  "background": "#5e5e5e",
+  "palette": [
+    [
+      158,
+      158,
+      158,
+      255
+    ],
+    [
+      215,
+      215,
+      215,
+      255
+    ],
+    [
+      255,
+      255,
+      255,
+      255
+    ]
+  ]
+}

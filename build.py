@@ -9,5 +9,8 @@ for name in ('painel','perfil','estudos','braco','joelho','ombro','brisa'):
 for name in ('trio','nariz','passeio'):
     p=json.loads(read('exemplos/'+name+'.toon.json'))
     examples[p['name']]=p
-libs='\n'.join(read(k) for k in ['muxer.js','motor.js','anatomia.js','exportar.js','cenas/nariz/adaptador.js'])
+for k in ['agua','fogo']:
+    p=json.loads(read('efeitos/'+k+'.toon.json'))
+    examples[p['name']]=p
+libs='\n'.join(read(k) for k in ['muxer.js','motor.js','anatomia.js','efeitos/motor.js','exportar.js','cenas/nariz/adaptador.js'])
 (root/'ToonForge.html').write_text(read('estudio.html').replace('/*LIB*/',libs).replace('/*EXAMPLES*/',json.dumps(examples)),encoding='utf8')

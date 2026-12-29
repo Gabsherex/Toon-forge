@@ -7,7 +7,7 @@
 <div id="stage"><canvas id="cv"></canvas><video id="ref" muted hidden playsinline></video></div>
 <nav><button id="prev">◀</button><button id="play" class="primary">▶ Reproduzir</button><button id="next">▶</button><output id="frameInfo"></output><input type=range min=0 id="bar"><select id="rate"><option value="1">100%</option><option value=".5">50%</option><option value=".25">25%</option></select><label><input type=checkbox id="repeat"> Loop</label></nav><div id="ticks"></div></article>
 <aside><h4 id="sectionTitle">PERSONAGEM</h4>
-<div id="walk"><label>Movimento<select id="gait"></select></label>
+<div id="fxPanel"><label>Intensidade<input id="force" type="range" min=".6" max="1.1" step=".02"></label></div><div id="walk"><label>Movimento<select id="gait"></select></label>
 <label>Passada<input type=range id="pace" min=".65" max="1.1" step=".01"></label>
 <label>Oscilação<input type=range id="bounce" min=".5" max="1.1" step=".01"></label></div>
 <label id="flexPanel">Flexão máxima<input type=range min="0" max="150" id="flex"></label><select id="actor"></select>
@@ -21,7 +21,10 @@ const examples=/*EXAMPLES*/
 let project,render,f=0,playing=false,start,raf,historyList=[],pins=[],drag=null
 const $=id=>document.getElementById(id),canvas=$('cv'),ctx=canvas.getContext('2d')
 const selected=()=>project.actors?.find(a=>a.id===$('actor').value)
-const anatomy=()=>project.adapter==='anatomia'
+const effects=()=>project.adapter==='fx'
+const anatomy=()=>project.adapter==='anatomia'||effects()
+$('force').onpointerdown=remember
+$('force').oninput=()=>{project.force=+$('force').value;seek(f)}
 for(const [id,[name]] of Object.entries(Forge.anatomia.styles))$('gait').add(new Option(name,id))
 $('gait').onchange=()=>{
  remember()
@@ -49,15 +52,17 @@ function load(p,reset=true){
  $('general').hidden=nose()||anatomy()
  $('actor').hidden=anatomy()
  $('sectionTitle').textContent=anatomy()?'ACADEMIA  /  '+p.name:'PERSONAGEM'
+ $('fxPanel').hidden=!effects()
+ $('force').value=p.force??1
  $('walk').hidden=p.kind!=='perfil'
  $('flexPanel').hidden=p.flex==null
- $('handles').parentElement.hidden=['painel','estudos'].includes(p.kind)
+ $('handles').parentElement.hidden=effects()||['painel','estudos'].includes(p.kind)
  $('handles').nextSibling.textContent=anatomy()?' Exibir esqueleto':' Editar articulações'
  if(anatomy()){
  $('gait').value=p.style
  for(const k of ['pace','bounce','flex'])$(k).value=p[k]??1
  }
- $('help').textContent=anatomy()?'Escolha Caminhada • Nina para testar os dez ciclos ou abra uma articulação para ajustar a flexão.':nose()?'Arraste os pontos da perna. A pose se repete a cada 32 quadros.':'Arraste o ponto laranja para girar a peça ou o verde para deslocar o personagem. O giro cria uma chave no quadro atual.'
+ $('help').textContent=effects()?'A intensidade ajusta a velocidade do fluxo ou do lançamento. Salve o JSON para reutilizar o efeito.':anatomy()?'Escolha Caminhada • Nina para testar os dez ciclos ou abra uma articulação para ajustar a flexão.':nose()?'Arraste os pontos da perna. A pose se repete a cada 32 quadros.':'Arraste o ponto laranja para girar a peça ou o verde para deslocar o personagem. O giro cria uma chave no quadro atual.'
  options($('actor'),nose()?['Perna F','Perna G']:(p.actors||[]).map(a=>a.id))
  $('ticks').replaceChildren()
  if(p.frames<=400)for(let i=0;i<p.frames;i++){const item=document.createElement('button');item.title='Quadro '+i;item.onclick=()=>seek(i);$('ticks').append(item)}
@@ -147,7 +152,7 @@ for(const [id,k] of [['action','move'],['duration','length'],['weight','weight']
  stop();remember();let a=selected();a.clips??=[];let clip=a.clips[0]??={move:'parado'};clip[k]=k==='move'?e.target.value:Math.max(k==='length'?1:0,+e.target.value)
  if(clip.move==='expressao')clip.value='feliz';show()
 }
-$('audit').onclick=()=>{stop();try{const issues=anatomy()?Forge.anatomia.audit(project):nose()?Forge.auditNose(project):Forge.validate(project);statusText(issues.length?issues.length+' avisos\n'+issues.slice(0,20).map(v=>Object.values(v).join(' · ')).join('\n'):'Sem alertas automáticos. Revise o movimento e o traço.')}catch(e){statusText(e.message)}}
+$('audit').onclick=()=>{stop();try{const issues=effects()?Forge.fx.audit(project):anatomy()?Forge.anatomia.audit(project):nose()?Forge.auditNose(project):Forge.validate(project);statusText(issues.length?issues.length+' avisos\n'+issues.slice(0,20).map(v=>Object.values(v).join(' · ')).join('\n'):'Sem alertas automáticos. Revise o movimento e o traço.')}catch(e){statusText(e.message)}}
 function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('save').onclick=()=>download(new Blob([JSON.stringify(project)]),project.name+'.toon.json')
 $('png').onclick=()=>{stop();render(f);canvas.toBlob(blob=>download(blob,project.name+'-'+f+'.png'));show()}
