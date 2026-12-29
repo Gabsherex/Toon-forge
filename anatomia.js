@@ -183,6 +183,83 @@ Forge.anatomia = (() => {
     saltitar: ["Saltito", 106, 137, 62, -5, 1, 0.14],
   };
   const clamp = (x) => min(1, max(0, x));
+  function acting(p, f) {
+    const t = (turn * f) / p.frames;
+    const pulse = (center, width) => {
+      const u = clamp(1 - abs(t - center) / width);
+      return u * u * (3 - 2 * u);
+    };
+    const look = clamp(1.45 * pulse(2.3, 1.27));
+    const gust = p.wind * (0.38 + 0.5 * pulse(4.53, 1.1) + 0.18 * sin(3 * t));
+    return {
+      t,
+      look,
+      gust,
+      blink: max(pulse(1.36, 0.14), pulse(3.13, 0.15), pulse(4.69, 0.21)),
+      smile: pulse(2.51, 0.92),
+      tilt:
+        0.15 * gust -
+        0.14 * look -
+        0.16 * pulse(0.77, 0.65) +
+        0.1 * pulse(5.18, 0.43),
+    };
+  }
+  function park(c, p, f) {
+    const t = f / p.frames,
+      w = p.width,
+      h = p.ground;
+    const sky = c.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, "#bce3df");
+    sky.addColorStop(1, "#fff3cf");
+    c.fillStyle = sky;
+    c.fillRect(0, 0, w, h);
+    oval(c, 998, 126, 71, 71, "#fff7da");
+    for (let i = -1; i <= 4; i++) {
+      const x = (i - t) * 475;
+      group(c, x, h, 0, () => {
+        shape(
+          c,
+          "M-4 0V-130 Q117 -347 306 -194 Q411 -143 479 -130 V0Z",
+          "#afd3b5",
+          null,
+        );
+      });
+    }
+    for (let i = -1; i <= 5; i++) {
+      group(c, (i - 2 * t) * 530, h - 24, 0, () => {
+        shape(
+          c,
+          "M-5 0V-85 Q85 -187 148 -113 Q244 -263 377 -74 Q461 -147 535 -85V0Z",
+          "#77b8a0",
+          null,
+        );
+        shape(
+          c,
+          "M-5 0V-43Q50 -92 107 -52 Q178 -112 228 -51 Q331 -149 425 -44Q465 -93 535 -43V0Z",
+          "#529888",
+          null,
+        );
+        for (let j = 0; j < 8; j++)
+          oval(c, 65 * j, -24 - 17 * sin(j * 4), 5, 10, "#9fc878", j);
+      });
+    }
+    c.fillStyle = "#d4d98e";
+    c.fillRect(0, h - 27, w, 34);
+    c.fillStyle = "#f5dfb6";
+    c.fillRect(0, h - 5, w, p.height - h + 5);
+    for (let i = 0; i < 15; i++) {
+      const x = w + 80 - ((t * 2 + i * 0.317) % 1) * (w + 160);
+      const y = 60 + ((i * 113) % 480) + 38 * sin(turn * t * 3 + i);
+      group(c, x, y, turn * t * 4 + i, () =>
+        shape(
+          c,
+          "M-16 0 Q-4 -13 16 0Q-3 14 -16 0",
+          i % 2 ? "#e7a547" : "#85ab51",
+          null,
+        ),
+      );
+    }
+  }
   function gait(p, f) {
     const style = p.style,
       cycle = p.period,
@@ -213,7 +290,10 @@ Forge.anatomia = (() => {
     const hip = [0, -base + bounce * p.bounce];
     const legs = [],
       arms = [];
+    const act = p.wind ? acting(p, f) : null;
     const torsoAngle =
+      (act?.tilt || 0) +
+      (act ? 0.065 * sin(phase - 0.6) : 0) +
       rad * (lean + 3 * sin(2 * phase) + (hop ? 13 * cos(2 * phase) : 0));
     const chest = add(hip, torsoAngle - PI / 2, 77);
     for (const side of [1, -1]) {
@@ -258,7 +338,8 @@ Forge.anatomia = (() => {
         t,
       });
       const shoulder = [
-        chest[0] - 11 * side * cos(phase),
+        chest[0] -
+          side * (11 * cos(phase) + (act ? 10 * act.look + 4 * sin(phase) : 0)),
         chest[1] + 5 * side * wave,
       ];
       const arc = side * cos(phase),
@@ -278,6 +359,10 @@ Forge.anatomia = (() => {
         lower = upper - 26;
       }
       if (style === "arrastar") lower = 17 * lag - 7;
+      if (act) {
+        upper += 8 * sin(phase - 0.4) * side;
+        lower -= 12 * act.look + 7 * act.gust;
+      }
       const elbow = add(shoulder, PI / 2 + rad * upper, p.arm[0]);
       const forearm = PI / 2 + rad * lower;
       arms.push({
@@ -287,30 +372,61 @@ Forge.anatomia = (() => {
     }
     return { hip, legs, arms, phase, chest, torsoAngle, airborne };
   }
-  function face(c, p, phase, view) {
+  function face(c, p, phase, view, act) {
     const { hair, cap, skin, shirt } = p.palette,
       light = "#ffb348";
     const front = view === "frente",
       back = view === "costas" || view === "costas34",
       three = view === "tres";
     const turnHead = three ? 1 : front ? 0 : 0.95 * max(0, -sin(phase));
-    const eye = front ? 0 : three ? 20 : 43 - 6 * turnHead;
-    group(c, -47, -16, 0.22 * sin(2 * phase - 0.65), () => {
-      shape(
-        c,
-        "M0 4 C-49 -38 -64 28 -120 5 Q-110 28 -93 30 L-106 36 Q-70 70 -31 36 Q-9 18 0 23Z",
-        hair,
-      );
-      shape(c, "M-94 23 Q-61 34 -38 10 Q-56 40 -94 23", "#f38b4a", null);
-      oval(c, -9, 12, 7, 17, shirt, 0.4);
-    });
+    const yaw = act?.look || 0;
+    const eye = act
+      ? 43 - 49 * yaw
+      : front
+        ? 0
+        : three
+          ? 20
+          : 43 - 6 * turnHead;
+    group(
+      c,
+      -47,
+      -16,
+      (act ? 0.13 : 0.22) * sin(2 * phase - 0.65) + (act?.gust || 0) * 0.16,
+      () => {
+        if (act) {
+          const wave = 17 * sin(phase * 2 - 1.8) + 15 * sin(7 * act.t);
+          const tip =
+            19 * sin(phase * 2 - 3) + 13 * sin(7 * act.t - 1.1) - 12 * act.gust;
+          shape(
+            c,
+            `M0 4 C-49 -38 -74 ${32 + wave} -138 ${4 + tip} Q-128 ${23 + tip} -109 ${29 + tip} L-121 ${36 + tip} Q-75 ${75 + wave} -31 36 Q-9 18 0 23Z`,
+            hair,
+          );
+          shape(
+            c,
+            `M-106 ${24 + tip} Q-75 ${39 + wave} -38 10 Q-65 ${54 + wave} -106 ${24 + tip}`,
+            "#f38b4a",
+            null,
+          );
+          oval(c, -9, 12, 7, 17, shirt, 0.4);
+          return;
+        }
+        shape(
+          c,
+          "M0 4 C-49 -38 -64 28 -120 5 Q-110 28 -93 30 L-106 36 Q-70 70 -31 36 Q-9 18 0 23Z",
+          hair,
+        );
+        shape(c, "M-94 23 Q-61 34 -38 10 Q-56 40 -94 23", "#f38b4a", null);
+        oval(c, -9, 12, 7, 17, shirt, 0.4);
+      },
+    );
     shape(
       c,
       "M-68 -10 C-71 -97 61 -86 65 -12 Q65 0 70 13 C82 62 -25 76 -57 39 Q-72 23 -68 -10Z",
       skin,
     );
     if (!front && !back) {
-      const x = three ? 22 : 62 - 7 * turnHead;
+      const x = act ? 62 - 41 * yaw : three ? 22 : 62 - 7 * turnHead;
       group(c, x, 4, 0, () => {
         shape(c, "M-3 -7 Q26 3 16 12 Q11 16 -4 14", skin);
       });
@@ -325,27 +441,53 @@ Forge.anatomia = (() => {
       hair,
     );
     if (!back) {
-      const x = front ? -62 : three ? -43 : -25;
+      const x = front ? -62 : act ? -25 - 22 * yaw : three ? -43 : -25;
       group(c, x, 13, 0, () => {
         shape(c, "M10 -8 C-15 -33 -29 14 -4 15Q6 17 9 9", skin);
         shape(c, "M-10 5 Q-7 -9 2 -1", null, ink, 2);
         oval(c, -1, 15, 4, 5, light);
       });
-      for (const u of front ? [-23, 23] : three ? [-4, 49] : [eye]) {
-        if (phase > 4.39 && phase < 4.68)
+      for (const u of front
+        ? [-23, 23]
+        : three
+          ? [-4, 49]
+          : yaw > 0.57
+            ? [eye, 64 - 15 * yaw]
+            : [eye]) {
+        c.save();
+        c.translate(u, 3);
+        const reveal = u === eye || !act ? 1 : clamp((yaw - 0.57) / 0.43);
+        c.scale(reveal, reveal * (1 - 0.96 * (act?.blink || 0)));
+        c.translate(-u, -3);
+        if (!act && phase > 4.39 && phase < 4.68)
           shape(c, "M" + (u - 6) + " 4q6 6 13 0", null, ink, 3);
         else {
           oval(c, u, 3, 5.3, 10, ink);
           oval(c, u + 1, 0, 1.8, 2.8, "white");
         }
+        c.restore();
+        c.save();
+        c.translate(u, -11 - 5 * (act?.smile || 0));
+        c.scale(reveal, 1);
+        c.translate(-u, 11);
         shape(c, "M" + (u - 9) + " -11q8 -6 15 -2", null, ink, 2.6);
+        c.restore();
       }
-      const r = front ? -34 : three ? -18 : 17;
+      const r = front ? -34 : act ? 17 - 36 * yaw : three ? -18 : 17;
       oval(c, r, 22, 15, 8, "#f58a66", -0.16);
       for (let j = 0; j < 3; j++)
         oval(c, r + 7 * j - 7, 20 + 3 * (j % 2), 1.4, 1.5, "#a34139");
-      const mouth = front ? 0 : three ? 21 : 45;
-      shape(c, "M" + (mouth - 12) + " 31q11 13 24 -2", null, ink, 3);
+      const mouth = front ? 0 : act ? 45 - 25 * yaw : three ? 21 : 45;
+      if (act) {
+        const open = act.smile * 17;
+        shape(
+          c,
+          `M${mouth - 12} 31q11 13 24 -2 q-10 ${15 + open} -24 2Z`,
+          ink,
+          ink,
+          2.5,
+        );
+      } else shape(c, "M" + (mouth - 12) + " 31q11 13 24 -2", null, ink, 3);
     }
     group(c, 0, -46, 0.04 * sin(phase * 2 - 1), () => {
       shape(
@@ -355,6 +497,8 @@ Forge.anatomia = (() => {
       );
       shape(c, "M-21 -32 Q-25 -51 -8 -42 L-7 -32Z", cap);
       shape(c, "M-48 6Q-25 -2 3 -6", null, "#58bbb0", 4);
+      c.save();
+      if (act) c.translate(-31 * yaw, 0);
       if (!back)
         shape(
           c,
@@ -363,8 +507,10 @@ Forge.anatomia = (() => {
             : "M-9 7Q44 -8 85 5Q110 20 39 15Z",
           "#124957",
         );
+      c.restore();
       shape(
         c,
+
         "M-45 -8L-40 -1L-31 -3L-37 4L-35 13L-43 8L-50 13L-49 4L-56 -1L-47 -1Z",
         light,
         null,
@@ -397,6 +543,7 @@ Forge.anatomia = (() => {
         c.restore();
       }
     }
+    const act = p.wind ? acting(p, f) : null;
     arm(1);
     leg(1);
     leg(0);
@@ -407,21 +554,33 @@ Forge.anatomia = (() => {
         "M-17 -99 C-48 -88 -26 -52 -46 -14 Q-10 4 41 -12 C31 -36 48 -81 14 -96Z",
         shirt,
       );
+      if (act) {
+        const seam = 24 - 22 * act.look + 6 * cos(phase);
+        shape(c, `M${seam} -79q7 32 -2 61`, null, "#d87430", 2);
+        for (let y of [-64, -43]) oval(c, seam + 2, y, 3, 3, ivory);
+      }
       shape(c, "M-43 -23Q-3 -7 39 -21", null, "#ffe29a", 4);
       shape(c, "M-14 -114V-86H15V-114", skin);
-      group(c, -16, -86, 0.15 * sin(2 * phase - 0.9), () => {
-        shape(c, "M8 -4Q-43 -13 -83 26L-61 26L-66 39Q-22 10 8 13Z", shoe);
-        shape(c, "M-51 12L-44 23", null, ivory, 4);
-      });
+      group(
+        c,
+        -16,
+        -86,
+        0.15 * sin(2 * phase - 0.9) +
+          (act ? act.gust * 0.64 + 0.14 * sin(7 * act.t) : 0),
+        () => {
+          shape(c, "M8 -4Q-43 -13 -83 26L-61 26L-66 39Q-22 10 8 13Z", shoe);
+          shape(c, "M-51 12L-44 23", null, ivory, 4);
+        },
+      );
       shape(c, "M-28 -99Q0 -106 32 -97L32 -80Q19 -72 -27 -79Z", shoe);
     });
     arm(0);
     group(
       c,
-      chest[0] + 6,
+      chest[0] + 6 + (act ? 23 * sin(torsoAngle) : 0),
       chest[1] - 62,
-      0.088 * sin(phase) + torsoAngle * 0.46,
-      () => face(c, p, phase, view),
+      (act?.tilt || 0) * 0.68 + 0.088 * sin(phase) + torsoAngle * 0.46,
+      () => face(c, p, phase, view, act),
     );
     return state;
   }
@@ -535,7 +694,8 @@ Forge.anatomia = (() => {
       ground = p.ground,
       speed = (2 * p.pace * styles[p.style][1]) / p.period;
     const offset = (speed * f) % (2 * p.pace * styles[p.style][1]);
-    c.fillStyle = "#e4ddc8";
+    if (p.wind) park(c, p, f);
+    c.fillStyle = p.wind ? "#f5dfb6" : "#e4ddc8";
     c.fillRect(0, ground, p.width, 4);
     for (let i = -6; i <= 6; i++)
       oval(

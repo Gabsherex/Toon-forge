@@ -3,7 +3,7 @@ import json
 root=Path(__file__).resolve().parent
 def read(name):return (root/name).read_text(encoding='utf8')
 examples={}
-for name in ('painel','perfil','estudos','braco','joelho','ombro'):
+for name in ('painel','perfil','estudos','braco','joelho','ombro','brisa'):
     p=json.loads(read('academia/'+name+'.toon.json'))
     examples[p['name']]=p
 for name in ('trio','nariz','passeio'):

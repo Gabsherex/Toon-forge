@@ -23,3 +23,7 @@ Na raiz, com dependências do README, execute
 O gerador substitui os seis exemplos da Academia. Para os demais vídeos use perfil e estudos como nomes de entrada e saída.
 
 O adaptador anatomia usa comprimentos, raios e paleta do JSON. Forge.anatomia.gait calcula as cadeias e Forge.anatomia.envelope cria o perímetro. O painel testa alcance, comprimento, período e deslizamento no trecho plano do apoio marcado. Ponta dos pés e salto ficam fora do teste de deslizamento. O teste em pixels usa os três estudos isolados, 72 quadros cada, e injeta dois defeitos de controle. Não avalia oclusões complexas, naturalidade nem a qualidade artística. As vistas de cabeça são estudos estáticos. A locomoção é de perfil. A adaptação das referências é manual e os projetos antigos conservam seus desenhos.
+
+## Brisa de outono
+
+Abra **Nina • Brisa de outono** no editor ou veja [o vídeo](Brisa.mp4). O projeto brisa.toon.json acrescenta atuação ao ciclo de 24 quadros. O parâmetro wind controla a intensidade da rajada. A cena de seis segundos repete a passada seis vezes. A caminhada original permanece em perfil.toon.json.
